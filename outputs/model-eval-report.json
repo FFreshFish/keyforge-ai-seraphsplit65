@@ -1,0 +1,76 @@
+{
+  "toolVersion": "1.0.0",
+  "generatedAt": "2026-12-17T14:28:50.646Z",
+  "benchmarkCases": [
+    "case1-wingsplit65",
+    "case2-crispypad12",
+    "case3-eco-fault-heal"
+  ],
+  "liveVerifiedVendorCount": 0,
+  "configuredVendorCount": 0,
+  "providers": [
+    {
+      "vendor": "Google",
+      "model": "gemini-2.5-pro",
+      "status": "SKIPPED_NO_API_KEY",
+      "requiredEnv": "GEMINI_API_KEY",
+      "casesPassed": 0,
+      "totalCases": 3,
+      "reproCommand": "GEMINI_API_KEY=<YOUR_KEY> npm run eval:models"
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-4-20250514",
+      "status": "SKIPPED_NO_API_KEY",
+      "requiredEnv": "ANTHROPIC_API_KEY",
+      "casesPassed": 0,
+      "totalCases": 3,
+      "reproCommand": "ANTHROPIC_API_KEY=<YOUR_KEY> npm run eval:models"
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-4.1",
+      "status": "SKIPPED_NO_API_KEY",
+      "requiredEnv": "OPENAI_API_KEY",
+      "casesPassed": 0,
+      "totalCases": 3,
+      "reproCommand": "OPENAI_API_KEY=<YOUR_KEY> npm run eval:models"
+    },
+    {
+      "vendor": "DeepSeek",
+      "model": "deepseek-chat",
+      "status": "SKIPPED_NO_API_KEY",
+      "requiredEnv": "DEEPSEEK_API_KEY",
+      "casesPassed": 0,
+      "totalCases": 3,
+      "reproCommand": "DEEPSEEK_API_KEY=<YOUR_KEY> npm run eval:models"
+    },
+    {
+      "vendor": "Alibaba Qwen",
+      "model": "qwen-plus",
+      "status": "SKIPPED_NO_API_KEY",
+      "requiredEnv": "DASHSCOPE_API_KEY",
+      "casesPassed": 0,
+      "totalCases": 3,
+      "reproCommand": "DASHSCOPE_API_KEY=<YOUR_KEY> npm run eval:models"
+    },
+    {
+      "vendor": "Moonshot Kimi",
+      "model": "kimi-k2-0711-preview",
+      "status": "SKIPPED_NO_API_KEY",
+      "requiredEnv": "MOONSHOT_API_KEY",
+      "casesPassed": 0,
+      "totalCases": 3,
+      "reproCommand": "MOONSHOT_API_KEY=<YOUR_KEY> npm run eval:models"
+    },
+    {
+      "vendor": "Zhipu GLM",
+      "model": "glm-4-plus",
+      "status": "SKIPPED_NO_API_KEY",
+      "requiredEnv": "ZHIPU_API_KEY",
+      "casesPassed": 0,
+      "totalCases": 3,
+      "reproCommand": "ZHIPU_API_KEY=<YOUR_KEY> npm run eval:models"
+    }
+  ]
+}

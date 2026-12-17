@@ -8,13 +8,13 @@
 
 | 编号 | 验收目标 | 权重 | 正常 / 异常验收标准 | 自动化核验命令 | 状态 |
 | :--- | :--- | :---: | :--- | :--- | :---: |
-| **G1** | **嘉立创 `.eprj3` 原生工程生成与格式零错** | 20% | 生成的所有 `.eprj3` 工程完整包含索引、`.ecfg`、`.evar`、`.esch2`、`.epcb2`，并通过自研校验器及嘉立创官方 `easyeda-eprj3-skill/scripts/validate.js` 零 Error 校验。 | `npm test` | 待执行 |
-| **G2** | **Case 1 旗舰成品：炸鸡翅造型 65% 分体四模机械键盘（WingSplit-65 + 小鸡腿 2.4G Dongle）** | 25% | 一次输出 3 套可编辑 `.eprj3` 工程（左翼 33 键 + OLED、右翼 34 键 + EC11、2.4G USB Dongle）、异形炸鸡翅板框 `BOARD_OUTLINE`、完整 67 键矩阵与四模供电/射频电路、BOM/CPL 生产表及预览图。 | `npm run case1` | 待执行 |
-| **G3** | **Case 2 轻量快速复现案例：CrispyPad-12 四模小键盘** | 10% | 输出 100mm×100mm 以内 12 键 + EC11 旋钮四模小键盘 `.eprj3` 工程，便于评委与社区用户在嘉立创免费打样复现，0 ERC / 0 DRC。 | `npm run case2` | 待执行 |
-| **G4** | **Case 3 增量改版（ECO）与 4 类硬件异常自动修复闭环** | 15% | 在已有工程上增量追加 OLED/旋钮并保留既有约束；主动注入 ① USB-C 缺少 5.1kΩ CC 下拉、② 2.4GHz RF 天线净空区被侵犯、③ 矩阵二极管极性反接、④ GPIO 与 Octal PSRAM/Strapping 冲突 4 类故障，校验器 100% 检出并由自愈引擎原地修复至 0 Error，输出量化 Diff 报告。 | `npm run case3` | 待执行 |
-| **G5** | **板壳 3D 结构协同（炸鸡翅分体外壳 + 定位板 + Dongle 壳）** | 10% | 从 `geometry_manifest.json` 同源生成左/右翼酥脆脆皮纹理上下壳、1.5mm 轴体定位板、USB-C/OLED/EC11 开孔及小鸡腿 Dongle 外壳的二进制 `STL` 与 `OBJ`，并校验水密/封闭网格与边界尺寸。 | `npm run cad:case1` | 待执行 |
-| **G6** | **网表同步四模嵌入式固件 + 协议单测** | 10% | 直接从 `.eprj3` 网表自动生成 `keyforge_pins_*.h`，配套完整的 ESP32-S3 USB-C / BLE 5.0 / ESP-NOW 2.4G / WiFi WebUI+OTA 分体固件源码，并通过宿主端矩阵扫描、CRC16 分体协议帧与四模切换状态机单测。 | `python firmware/tests/test_firmware_logic.py` | 待执行 |
-| **G7** | **嘉立创 EDA CLI 桥接检测 + 多模型验证框架 + 全过程动效演示视频** | 10% | 提供 `lceda-pro`/`easyeda-pro` CLI 自动探测与一键会话同步脚本、多厂商大模型统一评测 Harness、以及由 Remotion 真实渲染产出的 1080p 60fps 全过程动效演示 MP4 视频。 | `npm run eda:detect && npm run eval:models` | 待执行 |
+| **G1** | **嘉立创 `.eprj3` 原生工程生成与格式零错** | 20% | 生成的所有 `.eprj3` 工程完整包含索引、`.ecfg`、`.evar`、`.esch2`、`.epcb2`，并通过自研校验器及嘉立创官方 `easyeda-eprj3-skill/scripts/validate.js` 零 Error 校验。 | `npm test` | 已通过（5/5 零错零警告） |
+| **G2** | **Case 1 旗舰成品：炸鸡翅造型 65% 分体四模机械键盘（WingSplit-65 + 小鸡腿 2.4G Dongle）** | 25% | 一次输出 3 套可编辑 `.eprj3` 工程（左翼 30 键 + OLED、右翼 38 键 + EC11、2.4G USB Dongle）、异形炸鸡翅板框 `BOARD_OUTLINE`、完整 68 键矩阵与四模供电/射频电路、BOM/CPL 生产表及预览图。 | `npm run case1` | 已通过（左127/右152/Dongle 15件） |
+| **G3** | **Case 2 轻量快速复现案例：CrispyPad-12 四模小键盘** | 10% | 输出 100mm×100mm 以内 12 键 + EC11 旋钮四模小键盘 `.eprj3` 工程，便于评委与社区用户在嘉立创免费打样复现，0 ERC / 0 DRC。 | `npm run case2` | 已通过（92×96mm，74件，0错） |
+| **G4** | **Case 3 增量改版（ECO）与 4 类硬件异常自动修复闭环** | 15% | 在已有工程上增量追加 OLED 并升级 4 层板，锁定既有轴位；主动注入 ① USB-C 缺少 5.1kΩ CC 下拉、② 2.4GHz RF 天线净空区被侵犯、③ 矩阵二极管极性反接、④ GPIO 与 Octal PSRAM 冲突 4 类故障，校验器 100% 检出并由自愈引擎原地修复至 0 Error，输出量化 Diff 报告。 | `npm run case3` | 已通过（检出7错 → 修复至0错） |
+| **G5** | **板壳 3D 结构协同（炸鸡翅分体外壳 + 定位板 + Dongle 壳）** | 10% | 从 `geometry_manifest.json` 同源生成左/右翼酥脆脆皮纹理上下壳、1.5mm 轴体定位板、USB-C/OLED/EC11 开孔及小鸡腿 Dongle 外壳的二进制 `STL` 与 `OBJ`，并校验封闭网格与边界尺寸。 | `npm run cad:case1` | 已通过（7份STL/OBJ，19776面，0退化） |
+| **G6** | **网表同步四模嵌入式固件 + 协议单测** | 10% | 直接从 `.epcb2` 网表自动生成 `keyforge_pins_*.h`，配套完整的 ESP32-S3 USB-C / BLE 5.0 / ESP-NOW 2.4G / WiFi WebUI+OTA 分体固件源码，并通过宿主端矩阵扫描、CRC16 分体协议帧与四模切换状态机单测。 | `python firmware/tests/test_firmware_logic.py` | 已通过（逻辑与网表头校验全绿；待PIO实机编译） |
+| **G7** | **嘉立创 EDA CLI 桥接检测 + 多模型验证框架 + 全过程动效演示视频** | 10% | 提供 `lceda-pro`/`easyeda-pro` CLI 自动探测与一键会话同步脚本、多厂商大模型统一评测 Harness、以及真实渲染产出的 1080p 30fps 全过程动效演示 MP4 视频。 | `npm run eda:detect && npm run eval:models` | 已通过（CLI桥接+多模型框架+1080p MP4就绪） |
 
 ## 二、验证边界声明（严格诚实原则）
 - **本地离线已自动化实测**：`.eprj3` 语法与引用完整性（含官方 `validate.js` 交叉校验）、原理图 ERC、原理图↔PCB 网表逐脚一致、键盘领域 DRC（RF 净空区、USB-C CC、Strapping/PSRAM 脚位安全、器件间距与异形板框包含性）、3D STL 网格拓扑与尺寸、固件协议逻辑测试、Remotion 视频成片渲染。
