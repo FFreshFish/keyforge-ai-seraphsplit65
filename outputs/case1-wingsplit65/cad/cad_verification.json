@@ -1,0 +1,95 @@
+{
+  "projectId": "case1-wingsplit65",
+  "meshes": [
+    {
+      "file": "wingsplit65-left_bottom_case.stl",
+      "boardId": "wingsplit65-left",
+      "triangles": 3360,
+      "degenerateTriangles": 0,
+      "sizeMm": [
+        188.12,
+        168.0,
+        27.29
+      ],
+      "surfaceAreaMm2": 80848.9
+    },
+    {
+      "file": "wingsplit65-left_top_shell.stl",
+      "boardId": "wingsplit65-left",
+      "triangles": 2688,
+      "degenerateTriangles": 0,
+      "sizeMm": [
+        188.0,
+        167.09,
+        21.27
+      ],
+      "surfaceAreaMm2": 26130.2
+    },
+    {
+      "file": "wingsplit65-left_switch_plate.stl",
+      "boardId": "wingsplit65-left",
+      "triangles": 2448,
+      "degenerateTriangles": 0,
+      "sizeMm": [
+        174.62,
+        154.18,
+        1.5
+      ],
+      "surfaceAreaMm2": 23362.3
+    },
+    {
+      "file": "wingsplit65-right_bottom_case.stl",
+      "boardId": "wingsplit65-right",
+      "triangles": 3360,
+      "degenerateTriangles": 0,
+      "sizeMm": [
+        236.7,
+        166.48,
+        27.23
+      ],
+      "surfaceAreaMm2": 99765.9
+    },
+    {
+      "file": "wingsplit65-right_top_shell.stl",
+      "boardId": "wingsplit65-right",
+      "triangles": 2688,
+      "degenerateTriangles": 0,
+      "sizeMm": [
+        237.3,
+        166.97,
+        21.24
+      ],
+      "surfaceAreaMm2": 30464.6
+    },
+    {
+      "file": "wingsplit65-right_switch_plate.stl",
+      "boardId": "wingsplit65-right",
+      "triangles": 2832,
+      "degenerateTriangles": 0,
+      "sizeMm": [
+        223.57,
+        153.43,
+        1.5
+      ],
+      "surfaceAreaMm2": 28842.5
+    },
+    {
+      "file": "wingsplit65-dongle_drumstick_shell.stl",
+      "boardId": "wingsplit65-dongle",
+      "triangles": 2400,
+      "degenerateTriangles": 0,
+      "sizeMm": [
+        59.32,
+        32.13,
+        12.6
+      ],
+      "surfaceAreaMm2": 8717.3
+    }
+  ],
+  "renders": [
+    "outputs\\case1-wingsplit65\\cad\\render_hero_wingsplit65.png",
+    "outputs\\case1-wingsplit65\\cad\\render_exploded_stack.png",
+    "outputs\\case1-wingsplit65\\previews\\pcb_dual_wings_hd.png",
+    "outputs\\case3-eco-fault-heal\\render_drc_before_after.png"
+  ]
+}
