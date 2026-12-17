@@ -1,0 +1,20 @@
+{
+  "name": "keyforge-wingsplit65-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion & Procedural 3D Motion-Graphics Video Project for KeyForge AI x WingSplit-65",
+  "scripts": {
+    "studio": "npx remotion studio src/index.ts",
+    "render:remotion": "npx remotion render src/index.ts KeyForgeShowcase out/KeyForge_WingSplit65_Remotion.mp4",
+    "render:fast": "python render_motion_video.py --out out/KeyForge_WingSplit65_Showcase.mp4"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.240"
+  },
+  "devDependencies": {
+    "@remotion/cli": "^4.0.240",
+    "typescript": "^5.7.2"
+  }
+}
