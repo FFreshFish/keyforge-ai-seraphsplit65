@@ -357,12 +357,12 @@ function architectBoard(boardSpec) {
     addPart({
       ref: 'R_SCL', deviceKey: 'R0603', value: '4.7k', block: 'PERIPH',
       pins: { '1': '3V3', '2': 'OLED_SCL' },
-      pcb: { xMm: p.oled.x - 8, yMm: p.oled.y + 8, angle: 0 }
+      pcb: { xMm: p.oled.x - 5, yMm: p.oled.y - 7.5, angle: 0 }
     });
     addPart({
       ref: 'R_SDA', deviceKey: 'R0603', value: '4.7k', block: 'PERIPH',
       pins: { '1': '3V3', '2': 'OLED_SDA' },
-      pcb: { xMm: p.oled.x - 3, yMm: p.oled.y + 8, angle: 0 }
+      pcb: { xMm: p.oled.x + 5, yMm: p.oled.y - 7.5, angle: 0 }
     });
   }
 

@@ -1,0 +1,328 @@
+{
+  "projectId": "case2-crispypad12",
+  "projectName": "CrispyPad-12 轻量快速复现四模桌面小键盘",
+  "connectivity": [
+    "USB-C",
+    "BLE 5.0",
+    "2.4GHz ESP-NOW",
+    "WiFi"
+  ],
+  "boards": [
+    {
+      "id": "crispypad12",
+      "title": "CrispyPad-12 Quad-Mode Macropad (92x96mm)",
+      "role": "macropad",
+      "side": "single",
+      "shape": "macropad_rounded",
+      "splayDeg": 0,
+      "bboxMm": {
+        "minX": 0,
+        "minY": 0,
+        "maxX": 92,
+        "maxY": 96,
+        "widthMm": 92,
+        "heightMm": 96
+      },
+      "outlineMm": [
+        [
+          5,
+          0
+        ],
+        [
+          87,
+          0
+        ],
+        [
+          92,
+          5
+        ],
+        [
+          92,
+          91
+        ],
+        [
+          87,
+          96
+        ],
+        [
+          5,
+          96
+        ],
+        [
+          0,
+          91
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "keys": [
+        {
+          "index": 1,
+          "ref": "SW1",
+          "row": 0,
+          "col": 0,
+          "label": "M1",
+          "code": "M1",
+          "widthU": 1,
+          "xMm": 19.52,
+          "yMm": 68
+        },
+        {
+          "index": 2,
+          "ref": "SW2",
+          "row": 0,
+          "col": 1,
+          "label": "M2",
+          "code": "M2",
+          "widthU": 1,
+          "xMm": 38.58,
+          "yMm": 68
+        },
+        {
+          "index": 3,
+          "ref": "SW3",
+          "row": 0,
+          "col": 2,
+          "label": "M3",
+          "code": "M3",
+          "widthU": 1,
+          "xMm": 57.63,
+          "yMm": 68
+        },
+        {
+          "index": 4,
+          "ref": "SW4",
+          "row": 1,
+          "col": 0,
+          "label": "M4",
+          "code": "M4",
+          "widthU": 1,
+          "xMm": 19.52,
+          "yMm": 48.95
+        },
+        {
+          "index": 5,
+          "ref": "SW5",
+          "row": 1,
+          "col": 1,
+          "label": "M5",
+          "code": "M5",
+          "widthU": 1,
+          "xMm": 38.58,
+          "yMm": 48.95
+        },
+        {
+          "index": 6,
+          "ref": "SW6",
+          "row": 1,
+          "col": 2,
+          "label": "M6",
+          "code": "M6",
+          "widthU": 1,
+          "xMm": 57.63,
+          "yMm": 48.95
+        },
+        {
+          "index": 7,
+          "ref": "SW7",
+          "row": 2,
+          "col": 0,
+          "label": "M7",
+          "code": "M7",
+          "widthU": 1,
+          "xMm": 19.52,
+          "yMm": 29.9
+        },
+        {
+          "index": 8,
+          "ref": "SW8",
+          "row": 2,
+          "col": 1,
+          "label": "M8",
+          "code": "M8",
+          "widthU": 1,
+          "xMm": 38.58,
+          "yMm": 29.9
+        },
+        {
+          "index": 9,
+          "ref": "SW9",
+          "row": 2,
+          "col": 2,
+          "label": "M9",
+          "code": "M9",
+          "widthU": 1,
+          "xMm": 57.63,
+          "yMm": 29.9
+        },
+        {
+          "index": 10,
+          "ref": "SW10",
+          "row": 3,
+          "col": 0,
+          "label": "MODE",
+          "code": "MODE",
+          "widthU": 1,
+          "xMm": 19.52,
+          "yMm": 10.85
+        },
+        {
+          "index": 11,
+          "ref": "SW11",
+          "row": 3,
+          "col": 1,
+          "label": "WIFI",
+          "code": "WIFI",
+          "widthU": 1,
+          "xMm": 38.58,
+          "yMm": 10.85
+        },
+        {
+          "index": 12,
+          "ref": "SW12",
+          "row": 3,
+          "col": 2,
+          "label": "PAIR",
+          "code": "PAIR",
+          "widthU": 1,
+          "xMm": 57.63,
+          "yMm": 10.85
+        }
+      ],
+      "placementsMm": {
+        "mcu": {
+          "x": 76,
+          "y": 72,
+          "angle": 0
+        },
+        "usb": {
+          "x": 42,
+          "y": 90,
+          "angle": 0
+        },
+        "esd": {
+          "x": 42,
+          "y": 81,
+          "angle": 0
+        },
+        "cc1": {
+          "x": 34,
+          "y": 84,
+          "angle": 90
+        },
+        "cc2": {
+          "x": 50,
+          "y": 84,
+          "angle": 90
+        },
+        "charger": {
+          "x": 20,
+          "y": 86,
+          "angle": 0
+        },
+        "ldo": {
+          "x": 58,
+          "y": 83,
+          "angle": 0
+        },
+        "pmosPwr": {
+          "x": 28,
+          "y": 82,
+          "angle": 0
+        },
+        "schottky": {
+          "x": 14,
+          "y": 80,
+          "angle": 0
+        },
+        "pmosRgb": {
+          "x": 58,
+          "y": 76,
+          "angle": 0
+        },
+        "batt": {
+          "x": 10,
+          "y": 88,
+          "angle": 0
+        },
+        "pwrSw": {
+          "x": 6,
+          "y": 76,
+          "angle": 0
+        },
+        "rstBtn": {
+          "x": 64,
+          "y": 50,
+          "angle": 0
+        },
+        "bootBtn": {
+          "x": 64,
+          "y": 40,
+          "angle": 0
+        },
+        "encoder": {
+          "x": 76,
+          "y": 24,
+          "angle": 0
+        },
+        "oled": null,
+        "statLed": {
+          "x": 64,
+          "y": 60,
+          "angle": 0
+        },
+        "mountingHoles": [
+          {
+            "x": 6,
+            "y": 6
+          },
+          {
+            "x": 86,
+            "y": 6
+          },
+          {
+            "x": 6,
+            "y": 90
+          },
+          {
+            "x": 86,
+            "y": 90
+          }
+        ]
+      },
+      "rfKeepout": {
+        "name": "RF_ANT_KEEPOUT",
+        "polygonMm": [
+          [
+            65.5,
+            77.5
+          ],
+          [
+            86.5,
+            77.5
+          ],
+          [
+            86.5,
+            88.5
+          ],
+          [
+            65.5,
+            88.5
+          ]
+        ],
+        "bboxMm": {
+          "minX": 65.5,
+          "minY": 77.5,
+          "maxX": 86.5,
+          "maxY": 88.5
+        }
+      },
+      "hasOled": false,
+      "hasEncoder": true,
+      "hasRgb": true,
+      "hasBattery": true
+    }
+  ]
+}

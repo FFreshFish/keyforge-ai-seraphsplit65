@@ -1,0 +1,58 @@
+{
+  "specId": "case2-crispypad12",
+  "name": "CrispyPad-12 轻量快速复现四模桌面小键盘",
+  "boards": [
+    {
+      "boardId": "crispypad12",
+      "projectDir": "F:\\AI\\PCB\\outputs\\case2-crispypad12\\crispypad12",
+      "indexFile": "F:\\AI\\PCB\\outputs\\case2-crispypad12\\crispypad12\\crispypad12.eprj3",
+      "svgPreview": "F:\\AI\\PCB\\outputs\\case2-crispypad12\\previews\\crispypad12_pcb.svg",
+      "firmwareHeader": null,
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "stats": {
+          "components": 74,
+          "nets": 55,
+          "tracks": 39,
+          "rfKeepoutLayers": 2,
+          "outlineVertices": 9
+        }
+      },
+      "bomUniqueLines": 36,
+      "totalComponents": 74,
+      "matrix": {
+        "rows": 4,
+        "cols": 3,
+        "keyCount": 12
+      },
+      "gpioMap": {
+        "rows": [
+          "IO4",
+          "IO5",
+          "IO6",
+          "IO7"
+        ],
+        "cols": [
+          "IO16",
+          "IO17",
+          "IO18"
+        ],
+        "usbDn": "IO19_DN",
+        "usbDp": "IO20_DP",
+        "boot": "IO0",
+        "vbatAdc": "IO1",
+        "chgStat": "IO2",
+        "oledSda": null,
+        "oledScl": null,
+        "encA": "IO12",
+        "encB": "IO13",
+        "encSw": "IO14",
+        "rgbData": "IO21",
+        "rgbPwrEn": "IO38",
+        "statLed": "IO39"
+      }
+    }
+  ]
+}

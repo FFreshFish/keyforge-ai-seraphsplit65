@@ -1,0 +1,165 @@
+{
+  "specId": "case1-wingsplit65",
+  "name": "WingSplit-65 酥脆双翼四模分体机械键盘 + 小鸡腿 2.4G 接收器",
+  "boards": [
+    {
+      "boardId": "wingsplit65-left",
+      "projectDir": "F:\\AI\\PCB\\outputs\\case1-wingsplit65\\wingsplit65-left",
+      "indexFile": "F:\\AI\\PCB\\outputs\\case1-wingsplit65\\wingsplit65-left\\wingsplit65-left.eprj3",
+      "svgPreview": "F:\\AI\\PCB\\outputs\\case1-wingsplit65\\previews\\wingsplit65-left_pcb.svg",
+      "firmwareHeader": "F:\\AI\\PCB\\firmware\\include\\keyforge_pins_left.h",
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "stats": {
+          "components": 127,
+          "nets": 95,
+          "tracks": 88,
+          "rfKeepoutLayers": 4,
+          "outlineVertices": 85
+        }
+      },
+      "bomUniqueLines": 55,
+      "totalComponents": 127,
+      "matrix": {
+        "rows": 5,
+        "cols": 7,
+        "keyCount": 30
+      },
+      "gpioMap": {
+        "rows": [
+          "IO4",
+          "IO5",
+          "IO6",
+          "IO7",
+          "IO15"
+        ],
+        "cols": [
+          "IO16",
+          "IO17",
+          "IO18",
+          "IO8",
+          "IO9",
+          "IO10",
+          "IO11"
+        ],
+        "usbDn": "IO19_DN",
+        "usbDp": "IO20_DP",
+        "boot": "IO0",
+        "vbatAdc": "IO1",
+        "chgStat": "IO2",
+        "oledSda": "IO12",
+        "oledScl": "IO13",
+        "encA": null,
+        "encB": null,
+        "encSw": null,
+        "rgbData": "IO14",
+        "rgbPwrEn": "IO21",
+        "statLed": "IO38"
+      }
+    },
+    {
+      "boardId": "wingsplit65-right",
+      "projectDir": "F:\\AI\\PCB\\outputs\\case1-wingsplit65\\wingsplit65-right",
+      "indexFile": "F:\\AI\\PCB\\outputs\\case1-wingsplit65\\wingsplit65-right\\wingsplit65-right.eprj3",
+      "svgPreview": "F:\\AI\\PCB\\outputs\\case1-wingsplit65\\previews\\wingsplit65-right_pcb.svg",
+      "firmwareHeader": "F:\\AI\\PCB\\firmware\\include\\keyforge_pins_right.h",
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "stats": {
+          "components": 152,
+          "nets": 114,
+          "tracks": 110,
+          "rfKeepoutLayers": 4,
+          "outlineVertices": 85
+        }
+      },
+      "bomUniqueLines": 62,
+      "totalComponents": 152,
+      "matrix": {
+        "rows": 5,
+        "cols": 9,
+        "keyCount": 38
+      },
+      "gpioMap": {
+        "rows": [
+          "IO4",
+          "IO5",
+          "IO6",
+          "IO7",
+          "IO15"
+        ],
+        "cols": [
+          "IO16",
+          "IO17",
+          "IO18",
+          "IO8",
+          "IO9",
+          "IO10",
+          "IO11",
+          "IO12",
+          "IO13"
+        ],
+        "usbDn": "IO19_DN",
+        "usbDp": "IO20_DP",
+        "boot": "IO0",
+        "vbatAdc": "IO1",
+        "chgStat": "IO2",
+        "oledSda": null,
+        "oledScl": null,
+        "encA": "IO14",
+        "encB": "IO21",
+        "encSw": "IO38",
+        "rgbData": "IO39",
+        "rgbPwrEn": "IO40",
+        "statLed": "IO41"
+      }
+    },
+    {
+      "boardId": "wingsplit65-dongle",
+      "projectDir": "F:\\AI\\PCB\\outputs\\case1-wingsplit65\\wingsplit65-dongle",
+      "indexFile": "F:\\AI\\PCB\\outputs\\case1-wingsplit65\\wingsplit65-dongle\\wingsplit65-dongle.eprj3",
+      "svgPreview": "F:\\AI\\PCB\\outputs\\case1-wingsplit65\\previews\\wingsplit65-dongle_pcb.svg",
+      "firmwareHeader": "F:\\AI\\PCB\\firmware\\include\\keyforge_pins_dongle.h",
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "stats": {
+          "components": 15,
+          "nets": 13,
+          "tracks": 8,
+          "rfKeepoutLayers": 4,
+          "outlineVertices": 61
+        }
+      },
+      "bomUniqueLines": 12,
+      "totalComponents": 15,
+      "matrix": {
+        "rows": 0,
+        "cols": 0,
+        "keyCount": 0
+      },
+      "gpioMap": {
+        "rows": [],
+        "cols": [],
+        "usbDn": "IO19_DN",
+        "usbDp": "IO20_DP",
+        "boot": "IO0",
+        "vbatAdc": null,
+        "chgStat": null,
+        "oledSda": null,
+        "oledScl": null,
+        "encA": null,
+        "encB": null,
+        "encSw": null,
+        "rgbData": null,
+        "rgbPwrEn": null,
+        "statLed": "IO12"
+      }
+    }
+  ]
+}

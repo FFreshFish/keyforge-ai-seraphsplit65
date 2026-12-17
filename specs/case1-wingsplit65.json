@@ -1,0 +1,47 @@
+{
+  "id": "case1-wingsplit65",
+  "name": "WingSplit-65 酥脆双翼四模分体机械键盘 + 小鸡腿 2.4G 接收器",
+  "description": "旗舰成品测试案例：68键 65% 分体人体工学炸鸡翅外观（左翼 30 键 + 0.96寸 OLED，右翼 38 键 + EC11 金属旋钮）配迷你小鸡腿 2.4G USB Dongle，基于 ESP32-S3-WROOM-1 原生实现有线 USB-C / 蓝牙 BLE 5.0 / 2.4GHz ESP-NOW / WiFi WebUI+OTA 四模全无线连接。",
+  "connectivity": ["USB-C 1000Hz", "BLE 5.0 Multi-Host", "2.4GHz ESP-NOW Split+Dongle", "WiFi WebUI & OTA"],
+  "boards": [
+    {
+      "id": "wingsplit65-left",
+      "title": "WingSplit-65 Left Crispy Wing (30 Keys + OLED)",
+      "role": "keyboard_master",
+      "shape": "chicken_wing_left",
+      "layers": 4,
+      "hasBattery": true,
+      "hasRgb": true,
+      "hasOled": true,
+      "hasEncoder": false,
+      "connectivity": ["USB-C", "BLE 5.0", "2.4GHz ESP-NOW", "WiFi"],
+      "firmwareHeaderOut": "firmware/include/keyforge_pins_left.h"
+    },
+    {
+      "id": "wingsplit65-right",
+      "title": "WingSplit-65 Right Crispy Wing (38 Keys + EC11)",
+      "role": "keyboard_slave",
+      "shape": "chicken_wing_right",
+      "layers": 4,
+      "hasBattery": true,
+      "hasRgb": true,
+      "hasOled": false,
+      "hasEncoder": true,
+      "connectivity": ["USB-C", "BLE 5.0", "2.4GHz ESP-NOW", "WiFi"],
+      "firmwareHeaderOut": "firmware/include/keyforge_pins_right.h"
+    },
+    {
+      "id": "wingsplit65-dongle",
+      "title": "WingSplit-65 Mini Drumstick 2.4GHz USB Dongle",
+      "role": "dongle",
+      "shape": "drumstick_dongle",
+      "layers": 4,
+      "hasBattery": false,
+      "hasRgb": false,
+      "hasOled": false,
+      "hasEncoder": false,
+      "connectivity": ["USB-C 1000Hz HID", "2.4GHz ESP-NOW"],
+      "firmwareHeaderOut": "firmware/include/keyforge_pins_dongle.h"
+    }
+  ]
+}

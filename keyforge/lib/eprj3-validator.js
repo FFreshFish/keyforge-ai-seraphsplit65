@@ -346,6 +346,7 @@ function validateEprj3Project(projectDir, arch = null) {
 
 module.exports = {
   validateEprj3Project,
+  segmentIntersectsRect,
   parseRecord,
   splitDocs
 };

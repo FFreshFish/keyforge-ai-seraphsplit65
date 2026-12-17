@@ -1,0 +1,164 @@
+{
+  "caseId": "case3-eco-fault-heal",
+  "title": "Case 3: Incremental ECO Upgrade + 4-Fault Hardware Self-Healing Loop",
+  "stage1_eco": {
+    "changelog": [
+      "ECO_ADD_OLED: Added 0.96-inch SSD1306 I2C OLED display + 4.7k pullups on safe auxiliary GPIOs",
+      "ECO_STACKUP: Upgraded PCB stackup from 2-layer to 4-layer (GND/PWR planes)"
+    ],
+    "preservedSwitches": 13,
+    "addedParts": [
+      "DISP1",
+      "R_SCL",
+      "R_SDA"
+    ],
+    "validationOk": true,
+    "errorCount": 0
+  },
+  "stage2_fault_injection": {
+    "injectedFaults": [
+      {
+        "id": "FAULT_1_MISSING_USB_CC",
+        "description": "Removed R1/R2 5.1kΩ USB-C CC1/CC2 pulldown resistors"
+      },
+      {
+        "id": "FAULT_2_RF_KEEPOUT_VIOLATION",
+        "description": "Placed C4 at (76, 83)mm inside RF_ANT_KEEPOUT and routed a 3V3 copper trace across the 2.4GHz antenna"
+      },
+      {
+        "id": "FAULT_3_REVERSED_MATRIX_DIODES",
+        "description": "Inverted Pin 1 (Cathode) and Pin 2 (Anode) on matrix diodes D1, D2, D3"
+      },
+      {
+        "id": "FAULT_4_OCTAL_PSRAM_CONFLICT",
+        "description": "Re-mapped ROW_0 onto U1 Pin 28 (IO35_PSRAM), colliding with internal Octal PSRAM bus"
+      }
+    ],
+    "detectedErrorCount": 7,
+    "detectedCodes": [
+      "KF_ERC_PSRAM_CONFLICT",
+      "KF_ERC_USB_CC",
+      "KF_ERC_DIODE_POLARITY",
+      "KF_ERC_DIODE_POLARITY",
+      "KF_ERC_DIODE_POLARITY",
+      "KF_DRC_RF_KEEPOUT_COMP",
+      "KF_DRC_RF_KEEPOUT_TRACK"
+    ],
+    "errors": [
+      {
+        "code": "KF_ERC_PSRAM_CONFLICT",
+        "message": "U1 Pin 28 (Octal PSRAM IO35/36/37) is illegally bound to net \"ROW_0\"",
+        "detail": {
+          "ref": "U1",
+          "pin": "28",
+          "net": "ROW_0"
+        }
+      },
+      {
+        "code": "KF_ERC_USB_CC",
+        "message": "USB-C CC pulldown resistor missing (CC1=false, CC2=false); USB-C C-to-C hosts will not supply 5V VBUS",
+        "detail": {
+          "cc1": false,
+          "cc2": false
+        }
+      },
+      {
+        "code": "KF_ERC_DIODE_POLARITY",
+        "message": "Matrix diode D1 polarity inverted or miswired (Pin1/K=\"KNET_1\", Pin2/A=\"ROW_0\"; expected K->ROW_*, A->KNET_*)",
+        "detail": {
+          "ref": "D1",
+          "pin1": "KNET_1",
+          "pin2": "ROW_0"
+        }
+      },
+      {
+        "code": "KF_ERC_DIODE_POLARITY",
+        "message": "Matrix diode D2 polarity inverted or miswired (Pin1/K=\"KNET_2\", Pin2/A=\"ROW_0\"; expected K->ROW_*, A->KNET_*)",
+        "detail": {
+          "ref": "D2",
+          "pin1": "KNET_2",
+          "pin2": "ROW_0"
+        }
+      },
+      {
+        "code": "KF_ERC_DIODE_POLARITY",
+        "message": "Matrix diode D3 polarity inverted or miswired (Pin1/K=\"KNET_3\", Pin2/A=\"ROW_0\"; expected K->ROW_*, A->KNET_*)",
+        "detail": {
+          "ref": "D3",
+          "pin1": "KNET_3",
+          "pin2": "ROW_0"
+        }
+      },
+      {
+        "code": "KF_DRC_RF_KEEPOUT_COMP",
+        "message": "Component C4 at (76.0, 83.0)mm intrudes into RF_ANT_KEEPOUT",
+        "detail": {
+          "ref": "C4",
+          "xMm": 76.00010200030401,
+          "yMm": 83.000088000332,
+          "keepout": {
+            "minX": 65.499996000262,
+            "minY": 77.49997200031,
+            "maxX": 86.49995400034601,
+            "maxY": 88.499950000354
+          }
+        }
+      },
+      {
+        "code": "KF_DRC_RF_KEEPOUT_TRACK",
+        "message": "Copper track on net \"3V3\" (layer 1) crosses RF_ANT_KEEPOUT",
+        "detail": {
+          "net": "3V3",
+          "layerId": 1,
+          "keepout": {
+            "minX": 65.499996000262,
+            "minY": 77.49997200031,
+            "maxX": 86.49995400034601,
+            "maxY": 88.499950000354
+          }
+        }
+      }
+    ]
+  },
+  "stage3_closed_loop_repair": {
+    "repairActions": [
+      {
+        "targetCode": "KF_ERC_PSRAM_CONFLICT",
+        "fix": "Freed Octal PSRAM Pin 28 -> NC and reassigned \"ROW_0\" to safe Pin 4 (IO4)"
+      },
+      {
+        "targetCode": "KF_ERC_USB_CC",
+        "fix": "Restored R1 (USB_CC1 -> GND 5.1kΩ) and R2 (USB_CC2 -> GND 5.1kΩ) next to J1 USB-C receptacle"
+      },
+      {
+        "targetCode": "KF_ERC_DIODE_POLARITY",
+        "fix": "Corrected COL2ROW polarity on D1: Pin1(K)=ROW_0, Pin2(A)=KNET_1"
+      },
+      {
+        "targetCode": "KF_ERC_DIODE_POLARITY",
+        "fix": "Corrected COL2ROW polarity on D2: Pin1(K)=ROW_0, Pin2(A)=KNET_2"
+      },
+      {
+        "targetCode": "KF_ERC_DIODE_POLARITY",
+        "fix": "Corrected COL2ROW polarity on D3: Pin1(K)=ROW_0, Pin2(A)=KNET_3"
+      },
+      {
+        "targetCode": "KF_DRC_RF_KEEPOUT_COMP",
+        "fix": "Relocated C4 out of RF_ANT_KEEPOUT back to safe decoupling coordinates (64, 66)mm"
+      },
+      {
+        "targetCode": "KF_DRC_RF_KEEPOUT_TRACK",
+        "fix": "Removed 1 copper track(s) intersecting RF_ANT_KEEPOUT"
+      }
+    ],
+    "validationOk": true,
+    "remainingErrors": 0,
+    "stats": {
+      "components": 77,
+      "nets": 57,
+      "tracks": 39,
+      "rfKeepoutLayers": 4,
+      "outlineVertices": 9
+    }
+  }
+}

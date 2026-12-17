@@ -1,0 +1,20 @@
+{
+  "id": "case2-crispypad12",
+  "name": "CrispyPad-12 轻量快速复现四模桌面小键盘",
+  "description": "面向评委与社区玩家的 <100x100mm 低成本免费打样级测试案例：12 键热插拔 RGB + EC11 旋钮 + ESP32-S3 四模架构，一键生成完整 .eprj3 与 BOM/CPL。",
+  "connectivity": ["USB-C", "BLE 5.0", "2.4GHz ESP-NOW", "WiFi"],
+  "boards": [
+    {
+      "id": "crispypad12",
+      "title": "CrispyPad-12 Quad-Mode Macropad (92x96mm)",
+      "role": "macropad",
+      "shape": "macropad_rounded",
+      "layers": 2,
+      "hasBattery": true,
+      "hasRgb": true,
+      "hasOled": false,
+      "hasEncoder": true,
+      "connectivity": ["USB-C", "BLE 5.0", "2.4GHz ESP-NOW", "WiFi"]
+    }
+  ]
+}

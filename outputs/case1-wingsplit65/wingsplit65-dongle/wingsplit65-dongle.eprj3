@@ -1,0 +1,72 @@
+{
+  "name": "wingsplit65-dongle",
+  "owner_uuid": "fae44f0ac3c04e5faf2235176d430e0d",
+  "creator_uuid": "fae44f0ac3c04e5faf2235176d430e0d",
+  "created_at": "2026-12-17 22:15:00",
+  "updated_at": "2026-12-17 22:15:00",
+  "modifier_uuid": "fae44f0ac3c04e5faf2235176d430e0d",
+  "content": "WingSplit-65 Mini Drumstick 2.4GHz USB Dongle",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "cc237c19a215c9e4": {
+        "uuid": "cc237c19a215c9e4",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "ecd3b0fefaebcbe9": {
+        "uuid": "ecd3b0fefaebcbe9",
+        "name": "Schematic1",
+        "board": "cc237c19a215c9e4",
+        "source": "",
+        "version": "1797516000000",
+        "updateTime": 1797516000000
+      }
+    },
+    "sheets": {
+      "b1c3438306e0dd73": {
+        "uuid": "b1c3438306e0dd73",
+        "title": "P1",
+        "schematic_uuid": "ecd3b0fefaebcbe9",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797516000000",
+        "updateTime": 1797516000000
+      }
+    },
+    "pcbs": {
+      "c15f04e305a8d6f1": {
+        "uuid": "c15f04e305a8d6f1",
+        "title": "PCB1",
+        "board": "cc237c19a215c9e4",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797516000000",
+        "updateTime": 1797516000000
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "fae44f0ac3c04e5faf2235176d430e0d"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

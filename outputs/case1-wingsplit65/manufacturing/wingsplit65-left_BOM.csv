@@ -1,0 +1,56 @@
+Comment,Designator,Footprint,MPN,Manufacturer,LCSC Part #,Qty,Description
+ESP32-S3-WROOM-1-N16R8,U1,ESP32-S3-WROOM-1_41P,ESP32-S3-WROOM-1-N16R8,Espressif Systems,VERIFY_IN_LCSC_BY_MPN,1,2.4GHz Wi-Fi + BLE 5.0 + Native USB-OTG + ESP-NOW MCU Module (16MB Flash / 8MB Octal PSRAM)
+TYPE-C-31-M-12,J1,USB-C-SMD_TYPE-C-31-M-12,TYPE-C-31-M-12,Korean Hroparts Elec,VERIFY_IN_LCSC_BY_MPN,1,USB 2.0 Type-C 16-Pin Receptacle with CC1/CC2 & D+/D-
+USBLC6-2SC6,U2,SOT-23-6L,USBLC6-2SC6,STMicroelectronics,VERIFY_IN_LCSC_BY_MPN,1,Low-Capacitance USB 2.0 ESD Protection Array (SOT-23-6L)
+5.1k,R1 R2,R0603,RC0603FR-07,YAGEO / UNI-ROYAL,VERIFY_IN_LCSC_BY_MPN,2,0603 SMD Chip Resistor (1%)
+AP2112K-3.3TRG1,U4,SOT-23-5,AP2112K-3.3TRG1,Diodes Incorporated,VERIFY_IN_LCSC_BY_MPN,1,600mA Low-Dropout 3.3V Voltage Regulator for ESP32-S3 TX Bursts
+10uF,C1 C3 C2,C0603,CL10B104KB8NNNC,Samsung Electro-Mechanics,VERIFY_IN_LCSC_BY_MPN,3,0603 SMD Multilayer Ceramic Capacitor
+100nF,C4 C6,C0603,CL10B104KB8NNNC,Samsung Electro-Mechanics,VERIFY_IN_LCSC_BY_MPN,2,0603 SMD Multilayer Ceramic Capacitor
+1uF,C5,C0603,CL10B104KB8NNNC,Samsung Electro-Mechanics,VERIFY_IN_LCSC_BY_MPN,1,0603 SMD Multilayer Ceramic Capacitor
+10k,R6 R7 R4 R10,R0603,RC0603FR-07,YAGEO / UNI-ROYAL,VERIFY_IN_LCSC_BY_MPN,4,0603 SMD Chip Resistor (1%)
+BOOT,BTN_BOOT,SW_SMD_5.1X5.1,TS-1187A-B-A-B,XKB,VERIFY_IN_LCSC_BY_MPN,1,SMD Tactile Push Button (Reset / Boot / Pair)
+RESET,BTN_RST,SW_SMD_5.1X5.1,TS-1187A-B-A-B,XKB,VERIFY_IN_LCSC_BY_MPN,1,SMD Tactile Push Button (Reset / Boot / Pair)
+1k,R11,R0603,RC0603FR-07,YAGEO / UNI-ROYAL,VERIFY_IN_LCSC_BY_MPN,1,0603 SMD Chip Resistor (1%)
+AMBER_LED,D_STAT,LED0603,KT-0603R,KENTO,VERIFY_IN_LCSC_BY_MPN,1,0603 SMD Status Indicator LED
+TP4056,U3,ESOP-8,TP4056,Top Power ASIC,VERIFY_IN_LCSC_BY_MPN,1,1A Standalone Linear Li-Ion Battery Charger (ESOP-8)
+2k,R3,R0603,RC0603FR-07,YAGEO / UNI-ROYAL,VERIFY_IN_LCSC_BY_MPN,1,0603 SMD Chip Resistor (1%)
+LIPO_3V7,J2,JST_PH_2P_2.0MM,S2B-PH-K-S,JST,VERIFY_IN_LCSC_BY_MPN,1,2-Pin 2.0mm Pitch 3.7V LiPo Battery Connector
+PWR_SW,SW_PWR,SW_SLIDE_SPDT_SMD,MSK-12C02,SHOU HAN,VERIFY_IN_LCSC_BY_MPN,1,SMD SPDT Battery Power Toggle Switch
+SS34,D_PWR,SMA,SS34,JSCJ / ON,VERIFY_IN_LCSC_BY_MPN,1,3A 40V Schottky Barrier Diode for USB Power Path
+SI2301,Q1 Q2,SOT-23,SI2301,Vishay / JSCJ,VERIFY_IN_LCSC_BY_MPN,2,P-Channel MOSFET for USB/Battery Power Path & RGB Sleep Cutoff
+100k,R5 R8 R9,R0603,RC0603FR-07,YAGEO / UNI-ROYAL,VERIFY_IN_LCSC_BY_MPN,3,0603 SMD Chip Resistor (1%)
+SSD1306_0.96_I2C,DISP1,HDR_1X4_2.54MM_OLED,SSD1306-0.96-I2C,Generic OLED Module,VERIFY_IN_LCSC_BY_MPN,1,0.96-inch 128x64 I2C OLED Display Header (GND/VCC/SCL/SDA)
+4.7k,R_SCL R_SDA,R0603,RC0603FR-07,YAGEO / UNI-ROYAL,VERIFY_IN_LCSC_BY_MPN,2,0603 SMD Chip Resistor (1%)
+ESC,SW1,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+1N4148W,D1 D2 D3 D4 D5 D6 D7 D8 D9 D10 D11 D12 D13 D14 D15 D16 D17 D18 D19 D20 D21 D22 D23 D24 D25 D26 D27 D28 D29 D30,SOD-123,1N4148W,JSCJ / Vishay,VERIFY_IN_LCSC_BY_MPN,30,Fast Switching Matrix Anti-Ghosting Diode (75V 150mA SOD-123)
+SK6812MINI-E,LED1 LED2 LED3 LED4 LED5 LED6 LED7 LED8 LED9 LED10 LED11 LED12 LED13 LED14 LED15 LED16 LED17 LED18 LED19 LED20 LED21 LED22 LED23 LED24 LED25 LED26 LED27 LED28 LED29 LED30,LED_SK6812MINI_E,SK6812MINI-E,OPSCO,VERIFY_IN_LCSC_BY_MPN,30,Reverse-Mount Addressable Per-Key RGB LED (3.2x2.8mm)
+1,SW2,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+2,SW3,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+3,SW4,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+4,SW5,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+5,SW6,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+6,SW7,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+TAB,SW8,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+Q,SW9,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+W,SW10,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+E,SW11,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+R,SW12,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+T,SW13,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+CAPS,SW14,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+A,SW15,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+S,SW16,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+D,SW17,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+F,SW18,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+G,SW19,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+LSHFT,SW20,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+Z,SW21,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+X,SW22,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+C,SW23,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+V,SW24,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+B,SW25,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+LCTL,SW26,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+LGUI,SW27,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+LALT,SW28,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+SPC_L,SW29,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+FN_L,SW30,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+M2.5_GND,H1 H2 H3 H4,M2.5_STANDOFF,NPTH-M2.5,Mechanical,NOT_SMT,4,M2.5 Gasket/Standoff Mounting Hole (GND Shield Pad)

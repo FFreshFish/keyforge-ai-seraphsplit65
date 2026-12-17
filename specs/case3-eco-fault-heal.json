@@ -1,0 +1,22 @@
+{
+  "id": "case3-eco-fault-heal",
+  "title": "Case 3: Incremental ECO Upgrade + 4-Fault Hardware Self-Healing Loop",
+  "description": "在 CrispyPad-12 基线工程上执行自然语言增量改版（追加 0.96寸 OLED 并升级至 4 层板，100% 锁定既有 12 颗轴体坐标），随后注入 4 类典型键盘硬件致命缺陷（缺 USB-C CC 5.1kΩ、RF 净空区器件与走线入侵、矩阵二极管极性反接、ESP32-S3 Octal PSRAM IO35 冲突）并验证自动诊断与原地修复闭环。",
+  "baseBoard": {
+    "id": "crispypad12-eco",
+    "title": "CrispyPad-12 ECO Baseline",
+    "role": "macropad",
+    "shape": "macropad_rounded",
+    "layers": 2,
+    "hasBattery": true,
+    "hasRgb": true,
+    "hasOled": false,
+    "hasEncoder": true,
+    "connectivity": ["USB-C", "BLE 5.0", "2.4GHz ESP-NOW", "WiFi"]
+  },
+  "ecoChanges": {
+    "addOled": true,
+    "addEncoder": false,
+    "upgradeLayers": 4
+  }
+}

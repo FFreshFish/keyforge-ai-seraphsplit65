@@ -1,0 +1,72 @@
+{
+  "name": "crispypad12-eco",
+  "owner_uuid": "cc74c5432435861e6c035f6bab486713",
+  "creator_uuid": "cc74c5432435861e6c035f6bab486713",
+  "created_at": "2026-12-17 22:15:00",
+  "updated_at": "2026-12-17 22:15:00",
+  "modifier_uuid": "cc74c5432435861e6c035f6bab486713",
+  "content": "CrispyPad-12 ECO Baseline",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "b8c3bb28c98e0687": {
+        "uuid": "b8c3bb28c98e0687",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "f68686a4e79ef285": {
+        "uuid": "f68686a4e79ef285",
+        "name": "Schematic1",
+        "board": "b8c3bb28c98e0687",
+        "source": "",
+        "version": "1797516000000",
+        "updateTime": 1797516000000
+      }
+    },
+    "sheets": {
+      "03235b624ee64d27": {
+        "uuid": "03235b624ee64d27",
+        "title": "P1",
+        "schematic_uuid": "f68686a4e79ef285",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797516000000",
+        "updateTime": 1797516000000
+      }
+    },
+    "pcbs": {
+      "98d58eb429ee1223": {
+        "uuid": "98d58eb429ee1223",
+        "title": "PCB1",
+        "board": "b8c3bb28c98e0687",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797516000000",
+        "updateTime": 1797516000000
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "cc74c5432435861e6c035f6bab486713"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

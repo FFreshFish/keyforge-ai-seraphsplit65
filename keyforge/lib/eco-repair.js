@@ -9,8 +9,8 @@ const fs = require('fs');
 const path = require('path');
 const { architectBoard } = require('./keyboard-architect');
 const { writeEprj3Project } = require('./eprj3-writer');
-const { validateEprj3Project } = require('./eprj3-validator');
-const { mm } = require('./footprints');
+const { validateEprj3Project, segmentIntersectsRect } = require('./eprj3-validator');
+const { mm, MM_TO_MIL } = require('./footprints');
 
 function clone(obj) {
   return JSON.parse(JSON.stringify(obj));
@@ -161,18 +161,26 @@ function repairFaultyArchitecture(faultyArch, diagnostics, cleanBaseline) {
       const kb = repaired.rfKeepout.bboxMm;
       const beforeLen = repaired.tracks.length;
       repaired.tracks = repaired.tracks.filter((tr) => {
-        const y1 = tr.startY / 39.37007874;
-        const y2 = tr.endY / 39.37007874;
-        const x1 = tr.startX / 39.37007874;
-        const x2 = tr.endX / 39.37007874;
-        const inY = (y1 >= kb.minY && y1 <= kb.maxY) || (y2 >= kb.minY && y2 <= kb.maxY);
-        const spansX = Math.max(x1, x2) >= kb.minX && Math.min(x1, x2) <= kb.maxX;
-        return !(inY && spansX);
+        const x1 = tr.startX / MM_TO_MIL;
+        const y1 = tr.startY / MM_TO_MIL;
+        const x2 = tr.endX / MM_TO_MIL;
+        const y2 = tr.endY / MM_TO_MIL;
+        return !segmentIntersectsRect(x1, y1, x2, y2, kb);
       });
       if (repaired.tracks.length < beforeLen) {
         actions.push({
           targetCode: err.code,
-          fix: `Removed ${beforeLen - repaired.tracks.length} copper track(s) intruding into RF_ANT_KEEPOUT`
+          fix: `Removed ${beforeLen - repaired.tracks.length} copper track(s) intersecting RF_ANT_KEEPOUT`
+        });
+      }
+    } else if (err.code === 'KF_DRC_OUTLINE') {
+      const part = repaired.parts.find((p) => p.ref === err.detail.ref);
+      const orig = cleanBaseline.parts.find((p) => p.ref === err.detail.ref);
+      if (part && orig) {
+        part.pcb = clone(orig.pcb);
+        actions.push({
+          targetCode: err.code,
+          fix: `Relocated out-of-outline part ${part.ref} back inside BOARD_OUTLINE (${orig.pcb.xMm}, ${orig.pcb.yMm})mm`
         });
       }
     } else if (err.code === 'KF_ERC_DIODE_POLARITY') {
