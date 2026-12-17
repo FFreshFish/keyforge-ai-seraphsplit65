@@ -119,16 +119,16 @@ function renderBoardSvg(arch, outSvgPath) {
 <svg xmlns="http://www.w3.org/2000/svg" width="${viewW}" height="${viewH}" viewBox="0 0 ${viewW} ${viewH}">
   <defs>
     <linearGradient id="crispyGold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#92400E"/>
-      <stop offset="50%" stop-color="#B45309"/>
-      <stop offset="100%" stop-color="#78350F"/>
+      <stop offset="0%" stop-color="#1A1B20"/>
+      <stop offset="50%" stop-color="#111216"/>
+      <stop offset="100%" stop-color="#0B0C0F"/>
     </linearGradient>
     <pattern id="rfHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="8" stroke="#EF4444" stroke-width="2" opacity="0.7"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#EA580C" stroke-width="1.8" opacity="0.65"/>
     </pattern>
   </defs>
-  <rect width="100%" height="100%" fill="#0B0F17"/>
-  <polygon points="${outlinePts}" fill="url(#crispyGold)" stroke="#FBBF24" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect width="100%" height="100%" fill="#09090B"/>
+  <polygon points="${outlinePts}" fill="url(#crispyGold)" stroke="#E5B95C" stroke-width="3.2" stroke-linejoin="round"/>
   <rect x="${kx}" y="${ky}" width="${kw}" height="${kh}" fill="url(#rfHatch)" stroke="#EF4444" stroke-width="2" stroke-dasharray="6 4"/>
   <text x="${(kx + kw / 2).toFixed(1)}" y="${(ky - 5).toFixed(1)}" text-anchor="middle" fill="#FCA5A5" font-family="Consolas,monospace" font-size="11" font-weight="700">2.4GHz RF KEEPOUT</text>
   ${tracksSvg.join('\n  ')}

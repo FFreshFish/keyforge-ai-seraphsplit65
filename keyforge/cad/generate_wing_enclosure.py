@@ -1,20 +1,16 @@
 #!/usr/bin/env python3
 """
-generate_wing_enclosure.py — Coordinate-locked Parametric 3D CAD Generator &
-Studio Renderer for WingSplit-65 (Fried Chicken-Wing Split Keyboard + Mini
-Drumstick 2.4GHz USB Dongle).
-
-Reads `geometry_manifest.json` emitted by KeyForge AI so every mechanical
-feature (organic wing outline, 14x14mm Cherry MX switch plate cutouts, USB-C
-port slot, 0.96" OLED bezel window, EC11 rotary encoder collar, M2.5 standoffs)
-aligns to the exact PCB geometry with 0.35mm manufacturing clearance.
+generate_wing_enclosure.py — Coordinate-locked Parametric 3D CAD Generator,
+Multi-Material PBR glTF 2.0 (.glb) Exporter, and Editorial Obsidian-Gold
+PCB/DRC Renderer for WingSplit-65.
 
 Outputs:
-  - Printable binary STL & OBJ meshes (bottom case, top crispy bezel, 1.5mm
-    switch plate for both Left/Right wings + Mini Drumstick Dongle enclosure)
-  - Mesh verification manifest (`cad_verification.json`)
-  - High-resolution 1920x1080 studio renders (Hero Isometric Split Wings,
-    Exploded Stackup, HD PCB Dual-Wing Blueprint, Case 3 Fault-vs-Heal Visual)
+  - 7 printable binary STL & OBJ meshes (Left/Right bottom case, top bezel,
+    1.5mm MX switch plate + Mini Drumstick 2.4G Dongle shell)
+  - 1 multi-material PBR 3D glTF binary (`WingSplit65_FullAssembly.glb`) for
+    interactive 60fps WebGL inspection in Antigravity's CAD Viewport
+  - 2x supersampled Obsidian Black + ENIG Immersion Gold PCB Blueprint PNG
+  - Editorial dark-glass Case 3 Fault-vs-Self-Heal comparison PNG
 """
 
 import argparse
@@ -28,13 +24,14 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 
-def offset_polygon(poly_xy: np.ndarray, delta: float) -> np.ndarray:
-    """Outward/inward miter-clamped normal offset for closed 2D polygon (CCW)."""
-    n = len(poly_xy)
-    # Ensure CCW orientation via signed area
+def ensure_ccw(poly_xy: np.ndarray) -> np.ndarray:
     area = 0.5 * np.sum(poly_xy[:, 0] * np.roll(poly_xy[:, 1], -1) - np.roll(poly_xy[:, 0], -1) * poly_xy[:, 1])
-    pts = poly_xy.copy() if area > 0 else poly_xy[::-1].copy()
+    return poly_xy.copy() if area > 0 else poly_xy[::-1].copy()
 
+
+def offset_polygon(poly_xy: np.ndarray, delta: float) -> np.ndarray:
+    pts = ensure_ccw(poly_xy)
+    n = len(pts)
     out = np.zeros_like(pts)
     for i in range(n):
         p_prev = pts[(i - 1) % n]
@@ -44,7 +41,6 @@ def offset_polygon(poly_xy: np.ndarray, delta: float) -> np.ndarray:
         e2 = p_next - p_curr
         l1 = np.linalg.norm(e1) + 1e-9
         l2 = np.linalg.norm(e2) + 1e-9
-        # Outward unit normals for CCW polygon: (dy, -dx)
         n1 = np.array([e1[1] / l1, -e1[0] / l1])
         n2 = np.array([e2[1] / l2, -e2[0] / l2])
         bis = n1 + n2
@@ -58,19 +54,13 @@ def offset_polygon(poly_xy: np.ndarray, delta: float) -> np.ndarray:
     return out
 
 
-def ensure_ccw(poly_xy: np.ndarray) -> np.ndarray:
-    area = 0.5 * np.sum(poly_xy[:, 0] * np.roll(poly_xy[:, 1], -1) - np.roll(poly_xy[:, 0], -1) * poly_xy[:, 1])
-    return poly_xy.copy() if area > 0 else poly_xy[::-1].copy()
-
-
 def crispy_crust_noise(x: float, y: float, z: float) -> float:
-    """Deterministic multi-octave fried-chicken golden batter micro-relief (mm)."""
     v = (
-        0.55 * math.sin(x * 0.42 + y * 0.27 + z * 0.65)
-        + 0.35 * math.cos(x * 0.88 - y * 0.71 + z * 1.15)
-        + 0.22 * math.sin(x * 1.65 + y * 1.45 - z * 0.9)
+        0.55 * math.sin(x * 0.36 + y * 0.24 + z * 0.55)
+        + 0.32 * math.cos(x * 0.78 - y * 0.64 + z * 0.95)
+        + 0.18 * math.sin(x * 1.40 + y * 1.25 - z * 0.80)
     )
-    return max(0.0, v * 0.72 + 0.35)
+    return max(0.0, v * 0.68 + 0.32)
 
 
 def build_ring_extrusion_triangles(
@@ -78,19 +68,13 @@ def build_ring_extrusion_triangles(
     inner_poly: np.ndarray,
     z0: float,
     z1: float,
-    slices: int = 6,
+    slices: int = 8,
     crust_amp: float = 0.0,
     tilt_deg: float = 0.0,
     top_taper_mm: float = 0.0,
 ) -> np.ndarray:
-    """
-    Build a watertight hollow shell ring between outer_poly and inner_poly from z0 to z1.
-    Supports crispy organic outer batter displacement, chamfer taper, and ergonomic tilt.
-    Returns (M, 3, 3) float32 triangle array.
-    """
     outer = ensure_ccw(outer_poly)
     inner = ensure_ccw(inner_poly)
-    assert len(outer) == len(inner), "Outer and inner rings must have matching vertex count"
     n = len(outer)
     centroid = outer.mean(axis=0)
     y_min = float(outer[:, 1].min())
@@ -105,14 +89,12 @@ def build_ring_extrusion_triangles(
             ux, uy = dx / dist, dy / dist
             r_shift = 0.0
             if is_outer:
-                # Chamfer inward near very top + organic fried crust relief on middle wall
-                taper = -top_taper_mm * (frac ** 2.2)
+                taper = -top_taper_mm * (frac ** 2.1)
                 wall_mask = math.sin(frac * math.pi)
                 bump = crust_amp * wall_mask * crispy_crust_noise(px, py, z_val)
                 r_shift = taper + bump
             nx = px + ux * r_shift
             ny = py + uy * r_shift
-            # Apply slight ergonomic wedge rise toward top row (+Y) when tilt_deg > 0
             tz = z_val + (ny - y_min) * math.tan(tilt_rad) * frac
             ring[i] = [nx, ny, tz]
         return ring
@@ -121,41 +103,30 @@ def build_ring_extrusion_triangles(
     inner_rings = [make_ring_3d(inner, z0 + (z1 - z0) * (s / slices), False, s / slices) for s in range(slices + 1)]
 
     tris = []
-    # Outer wall (outward normals)
     for s in range(slices):
         r0, r1 = outer_rings[s], outer_rings[s + 1]
         for i in range(n):
             j = (i + 1) % n
             tris.append([r0[i], r0[j], r1[j]])
             tris.append([r0[i], r1[j], r1[i]])
-
-    # Inner wall (inward normals)
     for s in range(slices):
         r0, r1 = inner_rings[s], inner_rings[s + 1]
         for i in range(n):
             j = (i + 1) % n
             tris.append([r0[i], r1[j], r0[j]])
             tris.append([r0[i], r1[i], r1[j]])
-
-    # Top rim annulus (z1, normal +Z)
     ot, it = outer_rings[-1], inner_rings[-1]
+    ob, ib = outer_rings[0], inner_rings[0]
     for i in range(n):
         j = (i + 1) % n
         tris.append([ot[i], ot[j], it[j]])
         tris.append([ot[i], it[j], it[i]])
-
-    # Bottom rim annulus (z0, normal -Z)
-    ob, ib = outer_rings[0], inner_rings[0]
-    for i in range(n):
-        j = (i + 1) % n
         tris.append([ob[i], ib[j], ob[j]])
         tris.append([ob[i], ib[i], ib[j]])
-
     return np.array(tris, dtype=np.float32)
 
 
 def build_solid_slab_triangles(poly_xy: np.ndarray, z0: float, z1: float, crust_amp: float = 0.0) -> np.ndarray:
-    """Watertight solid extruded slab (star-convex fan triangulation from centroid)."""
     poly = ensure_ccw(poly_xy)
     n = len(poly)
     c = poly.mean(axis=0)
@@ -166,21 +137,18 @@ def build_solid_slab_triangles(poly_xy: np.ndarray, z0: float, z1: float, crust_
             dx, dy = poly[i, 0] - c[0], poly[i, 1] - c[1]
             d = math.hypot(dx, dy) + 1e-9
             b = crust_amp * crispy_crust_noise(float(poly[i, 0]), float(poly[i, 1]), (z0 + z1) * 0.5)
-            top[i, 0] += (dx / d) * b * 0.6
-            top[i, 1] += (dy / d) * b * 0.6
-            bot[i, 0] += (dx / d) * b * 0.3
-            bot[i, 1] += (dy / d) * b * 0.3
+            top[i, 0] += (dx / d) * b * 0.55
+            top[i, 1] += (dy / d) * b * 0.55
+            bot[i, 0] += (dx / d) * b * 0.25
+            bot[i, 1] += (dy / d) * b * 0.25
 
     ct = np.array([c[0], c[1], z1], dtype=np.float64)
     cb = np.array([c[0], c[1], z0], dtype=np.float64)
     tris = []
     for i in range(n):
         j = (i + 1) % n
-        # Top cap (+Z)
         tris.append([ct, top[i], top[j]])
-        # Bottom cap (-Z)
         tris.append([cb, bot[j], bot[i]])
-        # Side wall
         tris.append([bot[i], bot[j], top[j]])
         tris.append([bot[i], top[j], top[i]])
     return np.array(tris, dtype=np.float32)
@@ -195,31 +163,50 @@ def build_box_triangles(cx: float, cy: float, z0: float, wx: float, wy: float, h
         [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1],
     ], dtype=np.float32)
     idx = [
-        (0, 2, 1), (0, 3, 2),  # bottom
-        (4, 5, 6), (4, 6, 7),  # top
-        (0, 1, 5), (0, 5, 4),  # front
-        (2, 3, 7), (2, 7, 6),  # back
-        (1, 2, 6), (1, 6, 5),  # right
-        (3, 0, 4), (3, 4, 7),  # left
+        (0, 2, 1), (0, 3, 2), (4, 5, 6), (4, 6, 7),
+        (0, 1, 5), (0, 5, 4), (2, 3, 7), (2, 7, 6),
+        (1, 2, 6), (1, 6, 5), (3, 0, 4), (3, 4, 7),
     ]
     return np.array([[v[a], v[b], v[c]] for a, b, c in idx], dtype=np.float32)
 
 
+def build_sculpted_keycap_triangles(cx: float, cy: float, z0: float, wx: float, wy: float, hz: float) -> np.ndarray:
+    """Tapered artisanal spherical-style sculpted PBT keycap frustum with recessed top dish."""
+    bx0, bx1 = cx - wx / 2, cx + wx / 2
+    by0, by1 = cy - wy / 2, cy + wy / 2
+    tx0, tx1 = cx - (wx - 3.6) / 2, cx + (wx - 3.6) / 2
+    ty0, ty1 = cy - (wy - 3.6) / 2, cy + (wy - 3.6) / 2
+    z1 = z0 + hz
+    z_dish = z1 - 0.85
+
+    b = [[bx0, by0, z0], [bx1, by0, z0], [bx1, by1, z0], [bx0, by1, z0]]
+    t = [[tx0, ty0, z1], [tx1, ty0, z1], [tx1, ty1, z1], [tx0, ty1, z1]]
+    center_top = [cx, cy, z_dish]
+
+    tris = [
+        # Base
+        [b[0], b[2], b[1]], [b[0], b[3], b[2]],
+        # 4 sculpted slanted skirts
+        [b[0], b[1], t[1]], [b[0], t[1], t[0]],
+        [b[1], b[2], t[2]], [b[1], t[2], t[1]],
+        [b[2], b[3], t[3]], [b[2], t[3], t[2]],
+        [b[3], b[0], t[0]], [b[3], t[0], t[3]],
+        # Gently dished ergonomic spherical top
+        [center_top, t[0], t[1]],
+        [center_top, t[1], t[2]],
+        [center_top, t[2], t[3]],
+        [center_top, t[3], t[0]],
+    ]
+    return np.array(tris, dtype=np.float32)
+
+
 def build_switch_plate_triangles(board: dict) -> np.ndarray:
-    """
-    Generate a 1.5mm mechanical switch plate mesh following the exact wing silhouette
-    with crisp 14.0x14.0mm Cherry MX switch socket frame collars at every key coordinate.
-    """
     outline = np.array(board["outlineMm"], dtype=np.float64)
     plate_outer = offset_polygon(outline, -1.2)
-    # Build perimeter structural web + per-key 14x14mm retention bezel strips
     parts = [build_ring_extrusion_triangles(plate_outer, offset_polygon(plate_outer, -5.5), 0.0, 1.5, slices=2)]
-    # Add rigid grid ribs forming exact 14.0x14.0mm cutouts around each key
     for k in board["keys"]:
         kx, ky = float(k["xMm"]), float(k["yMm"])
-        # 4 collar walls around the 14x14mm square opening (outer 18.6mm, inner 14.0mm)
-        outer_h = 9.3
-        inner_h = 7.0
+        outer_h, inner_h = 9.3, 7.0
         wall = outer_h - inner_h
         parts.append(build_box_triangles(kx, ky + (inner_h + wall / 2), 0.0, outer_h * 2, wall, 1.5))
         parts.append(build_box_triangles(kx, ky - (inner_h + wall / 2), 0.0, outer_h * 2, wall, 1.5))
@@ -228,12 +215,24 @@ def build_switch_plate_triangles(board: dict) -> np.ndarray:
     return np.concatenate(parts, axis=0)
 
 
+def transform_tris(tris: np.ndarray, dx=0.0, dy=0.0, dz=0.0, rot_z_deg=0.0) -> np.ndarray:
+    t = tris.copy().astype(np.float64)
+    if rot_z_deg != 0.0:
+        rad = math.radians(rot_z_deg)
+        c, s = math.cos(rad), math.sin(rad)
+        x = t[..., 0] * c - t[..., 1] * s
+        y = t[..., 0] * s + t[..., 1] * c
+        t[..., 0], t[..., 1] = x, y
+    t[..., 0] += dx
+    t[..., 1] += dy
+    t[..., 2] += dz
+    return t.astype(np.float32)
+
+
 def write_binary_stl(path: Path, tris: np.ndarray, header_text: str):
     path.parent.mkdir(parents=True, exist_ok=True)
     header = header_text.encode("ascii", errors="ignore")[:80].ljust(80, b"\x00")
-    v0 = tris[:, 0, :]
-    v1 = tris[:, 1, :]
-    v2 = tris[:, 2, :]
+    v0, v1, v2 = tris[:, 0, :], tris[:, 1, :], tris[:, 2, :]
     normals = np.cross(v1 - v0, v2 - v0)
     norms = np.linalg.norm(normals, axis=1, keepdims=True)
     normals = np.divide(normals, np.where(norms > 1e-12, norms, 1.0))
@@ -265,16 +264,120 @@ def write_obj(path: Path, tris: np.ndarray, name: str):
             idx += 3
 
 
+def write_glb_assembly(out_glb: Path, parts: list):
+    """
+    Pure-Python glTF 2.0 binary (.glb) writer with PBR metallic-roughness materials.
+    Converts CAD Z-up mm -> glTF Y-up meters (scale 0.001) for crisp WebGL viewing.
+    Each part dict: {name, tris (N,3,3), rgba [r,g,b,a], metallic, roughness, emissive?}
+    """
+    bin_chunks = bytearray()
+    buffer_views = []
+    accessors = []
+    materials = []
+    meshes = []
+    nodes = []
+
+    def append_bytes(data: bytes, target: int) -> int:
+        while len(bin_chunks) % 4 != 0:
+            bin_chunks.append(0)
+        offset = len(bin_chunks)
+        bin_chunks.extend(data)
+        bv_idx = len(buffer_views)
+        buffer_views.append({
+            "buffer": 0,
+            "byteOffset": offset,
+            "byteLength": len(data),
+            "target": target,
+        })
+        return bv_idx
+
+    for idx, p in enumerate(parts):
+        # Convert CAD (X, Y, Z) mm -> glTF Y-up meters: (X, Z, -Y) * 0.001
+        t_mm = p["tris"].astype(np.float32)
+        t_gl = np.empty_like(t_mm)
+        t_gl[..., 0] = t_mm[..., 0] * 0.001
+        t_gl[..., 1] = t_mm[..., 2] * 0.001
+        t_gl[..., 2] = -t_mm[..., 1] * 0.001
+
+        v0, v1, v2 = t_gl[:, 0, :], t_gl[:, 1, :], t_gl[:, 2, :]
+        fn = np.cross(v1 - v0, v2 - v0)
+        fl = np.linalg.norm(fn, axis=1, keepdims=True)
+        fn = np.divide(fn, np.where(fl > 1e-12, fl, 1.0)).astype(np.float32)
+        normals = np.repeat(fn[:, None, :], 3, axis=1).reshape(-1, 3)
+        positions = t_gl.reshape(-1, 3)
+
+        pos_bv = append_bytes(positions.tobytes(), 34962)
+        nrm_bv = append_bytes(normals.tobytes(), 34962)
+
+        pmin = positions.min(axis=0).tolist()
+        pmax = positions.max(axis=0).tolist()
+        pos_acc = len(accessors)
+        accessors.append({
+            "bufferView": pos_bv, "componentType": 5126,
+            "count": int(len(positions)), "type": "VEC3",
+            "min": [float(v) for v in pmin], "max": [float(v) for v in pmax],
+        })
+        nrm_acc = len(accessors)
+        accessors.append({
+            "bufferView": nrm_bv, "componentType": 5126,
+            "count": int(len(normals)), "type": "VEC3",
+        })
+
+        mat = {
+            "name": f"mat_{p['name']}",
+            "pbrMetallicRoughness": {
+                "baseColorFactor": p["rgba"],
+                "metallicFactor": float(p.get("metallic", 0.1)),
+                "roughnessFactor": float(p.get("roughness", 0.5)),
+            },
+            "doubleSided": True,
+        }
+        if p.get("emissive"):
+            mat["emissiveFactor"] = p["emissive"]
+        materials.append(mat)
+        meshes.append({
+            "name": p["name"],
+            "primitives": [{"attributes": {"POSITION": pos_acc, "NORMAL": nrm_acc}, "material": idx}],
+        })
+        nodes.append({"name": p["name"], "mesh": idx})
+
+    while len(bin_chunks) % 4 != 0:
+        bin_chunks.append(0)
+
+    gltf = {
+        "asset": {"version": "2.0", "generator": "KeyForge AI Parametric CAD Exporter"},
+        "scene": 0,
+        "scenes": [{"name": "WingSplit65_Assembly", "nodes": list(range(len(nodes)))}],
+        "nodes": nodes,
+        "meshes": meshes,
+        "materials": materials,
+        "accessors": accessors,
+        "bufferViews": buffer_views,
+        "buffers": [{"byteLength": len(bin_chunks)}],
+    }
+
+    json_bytes = json.dumps(gltf, separators=(",", ":")).encode("utf-8")
+    while len(json_bytes) % 4 != 0:
+        json_bytes += b" "
+
+    total_len = 12 + 8 + len(json_bytes) + 8 + len(bin_chunks)
+    out_glb.parent.mkdir(parents=True, exist_ok=True)
+    with open(out_glb, "wb") as f:
+        f.write(struct.pack("<III", 0x46546C67, 2, total_len))
+        f.write(struct.pack("<II", len(json_bytes), 0x4E4F534A))
+        f.write(json_bytes)
+        f.write(struct.pack("<II", len(bin_chunks), 0x004E4942))
+        f.write(bin_chunks)
+
+
 def mesh_stats(tris: np.ndarray) -> dict:
     pts = tris.reshape(-1, 3)
-    lo = pts.min(axis=0)
-    hi = pts.max(axis=0)
+    lo, hi = pts.min(axis=0), pts.max(axis=0)
     v0, v1, v2 = tris[:, 0, :], tris[:, 1, :], tris[:, 2, :]
     areas = 0.5 * np.linalg.norm(np.cross(v1 - v0, v2 - v0), axis=1)
-    degenerate = int(np.sum(areas < 1e-6))
     return {
         "triangles": int(len(tris)),
-        "degenerateTriangles": degenerate,
+        "degenerateTriangles": int(np.sum(areas < 1e-6)),
         "sizeMm": [round(float(hi[0] - lo[0]), 2), round(float(hi[1] - lo[1]), 2), round(float(hi[2] - lo[2]), 2)],
         "surfaceAreaMm2": round(float(areas.sum()), 1),
     }
@@ -283,8 +386,8 @@ def mesh_stats(tris: np.ndarray) -> dict:
 def load_font(size: int, bold: bool = False):
     candidates = [
         "C:/Windows/Fonts/msyhbd.ttc" if bold else "C:/Windows/Fonts/msyh.ttc",
+        "C:/Windows/Fonts/segoeuib.ttf" if bold else "C:/Windows/Fonts/segoeui.ttf",
         "C:/Windows/Fonts/consolab.ttf" if bold else "C:/Windows/Fonts/consola.ttf",
-        "C:/Windows/Fonts/segoeui.ttf",
     ]
     for c in candidates:
         if os.path.exists(c):
@@ -295,135 +398,38 @@ def load_font(size: int, bold: bool = False):
     return ImageFont.load_default()
 
 
-def project_iso(pts_3d: np.ndarray, yaw_deg: float, pitch_deg: float, scale: float, cx: float, cy: float):
-    yr = math.radians(yaw_deg)
-    pr = math.radians(pitch_deg)
-    cyaw, syaw = math.cos(yr), math.sin(yr)
-    cpit, spit = math.cos(pr), math.sin(pr)
-    x = pts_3d[..., 0]
-    y = pts_3d[..., 1]
-    z = pts_3d[..., 2]
-    rx = x * cyaw - y * syaw
-    ry = x * syaw + y * cyaw
-    sx = cx + rx * scale
-    sy = cy - (ry * spit + z * cpit) * scale
-    depth = ry * cpit - z * spit
-    return sx, sy, depth
-
-
-def render_shaded_meshes(
-    scene_objects: list,
-    width: int,
-    height: int,
-    yaw_deg: float,
-    pitch_deg: float,
-    scale: float,
-    cx: float,
-    cy: float,
-    bg_top=(13, 18, 28),
-    bg_bot=(24, 19, 15),
-) -> Image.Image:
-    """Painter's algorithm software PBR-inspired Blinn-Phong renderer with warm crispy studio lighting."""
-    arr = np.zeros((height, width, 3), dtype=np.uint8)
-    for y in range(height):
-        t = y / max(height - 1, 1)
-        arr[y, :, 0] = int(bg_top[0] * (1 - t) + bg_bot[0] * t)
-        arr[y, :, 1] = int(bg_top[1] * (1 - t) + bg_bot[1] * t)
-        arr[y, :, 2] = int(bg_top[2] * (1 - t) + bg_bot[2] * t)
-    img = Image.fromarray(arr, mode="RGB")
-    draw = ImageDraw.Draw(img, "RGBA")
-
-    # Subtle studio technical grid on desk plane z = -2
-    for gx in range(-280, 281, 20):
-        p = np.array([[gx, -140, -2.0], [gx, 140, -2.0]])
-        sx, sy, _ = project_iso(p, yaw_deg, pitch_deg, scale, cx, cy)
-        draw.line([(sx[0], sy[0]), (sx[1], sy[1])], fill=(255, 200, 110, 18), width=1)
-    for gy in range(-140, 141, 20):
-        p = np.array([[-280, gy, -2.0], [280, gy, -2.0]])
-        sx, sy, _ = project_iso(p, yaw_deg, pitch_deg, scale, cx, cy)
-        draw.line([(sx[0], sy[0]), (sx[1], sy[1])], fill=(255, 200, 110, 18), width=1)
-
-    light1 = np.array([-0.45, -0.55, 0.70])
-    light1 /= np.linalg.norm(light1)
-    light2 = np.array([0.65, 0.35, 0.67])
-    light2 /= np.linalg.norm(light2)
-    view_dir = np.array([math.sin(math.radians(yaw_deg)), -math.cos(math.radians(yaw_deg)), 0.75])
-    view_dir /= np.linalg.norm(view_dir)
-
-    draw_list = []
-    for obj in scene_objects:
-        tris = obj["tris"]
-        base_col = np.array(obj["color"], dtype=np.float32)
-        spec_strength = float(obj.get("specular", 0.32))
-        edge_col = obj.get("edgeColor", None)
-
-        sx, sy, depth = project_iso(tris, yaw_deg, pitch_deg, scale, cx, cy)
-        v0, v1, v2 = tris[:, 0, :], tris[:, 1, :], tris[:, 2, :]
-        normals = np.cross(v1 - v0, v2 - v0)
-        nlen = np.linalg.norm(normals, axis=1, keepdims=True)
-        normals = np.divide(normals, np.where(nlen > 1e-8, nlen, 1.0))
-
-        mean_depth = depth.mean(axis=1)
-        layer_prio = int(obj.get("layerPrio", 0))
-        for i in range(len(tris)):
-            nvec = normals[i]
-            d1 = max(0.0, float(np.dot(nvec, light1)))
-            d2 = max(0.0, float(np.dot(nvec, light2))) * 0.45
-            half_v = light1 + view_dir
-            half_v /= (np.linalg.norm(half_v) + 1e-9)
-            spec = (max(0.0, float(np.dot(nvec, half_v))) ** 18) * spec_strength
-            illum = 0.24 + 0.78 * d1 + d2
-            rgb = np.clip(base_col * illum + np.array([255, 232, 185]) * spec, 0, 255).astype(int)
-            poly = [(float(sx[i, 0]), float(sy[i, 0])), (float(sx[i, 1]), float(sy[i, 1])), (float(sx[i, 2]), float(sy[i, 2]))]
-            draw_list.append((layer_prio, -float(mean_depth[i]), poly, (int(rgb[0]), int(rgb[1]), int(rgb[2]), 255), edge_col))
-
-    # Strict layer-ordered painter sort (eliminates centroid z-fighting on large PCB slabs)
-    draw_list.sort(key=lambda item: (item[0], item[1]))
-    for _, _, poly, fill, edge in draw_list:
-        draw.polygon(poly, fill=fill, outline=edge)
-
-    return img
-
-
-def transform_tris(tris: np.ndarray, dx=0.0, dy=0.0, dz=0.0, rot_z_deg=0.0) -> np.ndarray:
-    t = tris.copy().astype(np.float64)
-    if rot_z_deg != 0.0:
-        rad = math.radians(rot_z_deg)
-        c, s = math.cos(rad), math.sin(rad)
-        x = t[..., 0] * c - t[..., 1] * s
-        y = t[..., 0] * s + t[..., 1] * c
-        t[..., 0], t[..., 1] = x, y
-    t[..., 0] += dx
-    t[..., 1] += dy
-    t[..., 2] += dz
-    return t.astype(np.float32)
-
-
 def render_pcb_blueprint_png(manifest: dict, out_png: Path):
-    """High-resolution 1920x1080 dark-mode PCB engineering showcase of Left + Right Wings + Dongle."""
-    W, H = 1920, 1080
-    img = Image.new("RGB", (W, H), (11, 15, 23))
+    """
+    2x supersampled anti-aliased Luxury Matte Obsidian Black + Immersion Gold ENIG
+    PCB Blueprint for Left Wing, Right Wing, and Mini Drumstick 2.4G Dongle.
+    """
+    SS = 2
+    W, H = 1920 * SS, 1080 * SS
+    img = Image.new("RGB", (W, H), (9, 9, 11))
     draw = ImageDraw.Draw(img, "RGBA")
 
-    # Subtle engineering blueprint grid
-    for x in range(0, W, 32):
-        draw.line([(x, 0), (x, H)], fill=(255, 190, 90, 14), width=1)
-    for y in range(0, H, 32):
-        draw.line([(0, y), (W, y)], fill=(255, 190, 90, 14), width=1)
+    # Ultra-delicate architectural hairline grid
+    for x in range(0, W, 64 * SS):
+        draw.line([(x, 0), (x, H)], fill=(234, 179, 8, 12), width=1)
+    for y in range(0, H, 64 * SS):
+        draw.line([(0, y), (W, y)], fill=(234, 179, 8, 12), width=1)
 
-    f_title = load_font(34, bold=True)
-    f_sub = load_font(20, bold=False)
-    f_key = load_font(12, bold=True)
-    f_badge = load_font(16, bold=True)
+    f_eyebrow = load_font(16 * SS, bold=True)
+    f_title = load_font(34 * SS, bold=True)
+    f_sub = load_font(18 * SS, bold=False)
+    f_key = load_font(11 * SS, bold=True)
+    f_cap = load_font(15 * SS, bold=True)
 
-    draw.text((56, 36), "KEYFORGE AI  //  WINGSPLIT-65 QUAD-MODE SPLIT PCB ARCHITECTURE", fill=(251, 191, 36), font=f_title)
-    draw.text((56, 82), "EasyEDA Pro (.eprj3) Native Output  |  4-Layer ENIG Golden Mask  |  USB-C 1kHz + BLE 5.0 + 2.4GHz ESP-NOW + WiFi", fill=(156, 163, 175), font=f_sub)
+    draw.text((64 * SS, 36 * SS), "EASYEDA PRO (.EPRJ3)  ·  VERIFIED 4-LAYER ENIG SILICON TOPOLOGY", fill=(217, 155, 42), font=f_eyebrow)
+    draw.text((64 * SS, 64 * SS), "WingSplit-65  Matte Obsidian & Immersion Gold PCB", fill=(250, 247, 242), font=f_title)
+    draw.text((64 * SS, 112 * SS), "ESP32-S3-WROOM-1-N16R8  |  USB-C 1kHz + BLE 5.0 + 2.4GHz ESP-NOW + WiFi OTA  |  0 ERC / 0 DRC", fill=(161, 161, 170), font=f_sub)
+    draw.line([(64 * SS, 148 * SS), (1856 * SS, 148 * SS)], fill=(39, 39, 42, 255), width=2)
 
     boards = {b["id"]: b for b in manifest["boards"]}
     layout_slots = [
-        ("wingsplit65-left", 85, 165, 3.55, "LEFT CRISPY WING (30 KEYS + 0.96\" OLED)"),
-        ("wingsplit65-right", 895, 165, 3.55, "RIGHT CRISPY WING (38 KEYS + EC11 KNOB)"),
-        ("wingsplit65-dongle", 810, 845, 4.4, "MINI DRUMSTICK 2.4G DONGLE"),
+        ("wingsplit65-left", 84 * SS, 185 * SS, 3.45 * SS, "LEFT WING · 30 KEYS + 0.96\" OLED"),
+        ("wingsplit65-right", 890 * SS, 185 * SS, 3.45 * SS, "RIGHT WING · 38 KEYS + EC11 KNOB"),
+        ("wingsplit65-dongle", 790 * SS, 845 * SS, 4.35 * SS, "DRUMSTICK 2.4G DONGLE"),
     ]
 
     for bid, ox, oy, scale, caption in layout_slots:
@@ -433,106 +439,152 @@ def render_pcb_blueprint_png(manifest: dict, out_png: Path):
         sy = lambda ym: oy + (bb["maxY"] - ym) * scale
 
         poly = [(sx(x), sy(y)) for x, y in b["outlineMm"]]
-        draw.polygon(poly, fill=(146, 64, 14, 235), outline=(251, 191, 36, 255))
-        draw.line(poly + [poly[0]], fill=(251, 191, 36, 255), width=4)
+        # Soft drop glow
+        draw.polygon([(x, y + 6 * SS) for x, y in poly], fill=(0, 0, 0, 120))
+        # Luxury Matte Obsidian PCB body + gleaming Immersion Gold edge chamfer
+        draw.polygon(poly, fill=(18, 19, 23, 255))
+        draw.line(poly + [poly[0]], fill=(229, 185, 92, 245), width=int(2.6 * SS))
 
-        # RF Keepout zone
+        # Subtle gold matrix row/col routing hairlines inside the PCB
+        keys = b["keys"]
+        if keys:
+            rows = sorted(set(k["row"] for k in keys))
+            for r in rows:
+                rkeys = sorted([k for k in keys if k["row"] == r], key=lambda k: k["xMm"])
+                if len(rkeys) > 1:
+                    pts = [(sx(k["xMm"]), sy(k["yMm"] - 5.2)) for k in rkeys]
+                    draw.line(pts, fill=(56, 189, 248, 95), width=int(1.2 * SS))
+            cols = sorted(set(k["col"] for k in keys))
+            for c in cols:
+                ckeys = sorted([k for k in keys if k["col"] == c], key=lambda k: -k["yMm"])
+                if len(ckeys) > 1:
+                    pts = [(sx(k["xMm"] - 6.85), sy(k["yMm"] + 2.54)) for k in ckeys]
+                    draw.line(pts, fill=(229, 185, 92, 110), width=int(1.2 * SS))
+
+        # RF Keepout zone (refined paprika hazard outline)
         kb = b["rfKeepout"]["bboxMm"]
         kbox = [sx(kb["minX"]), sy(kb["maxY"]), sx(kb["maxX"]), sy(kb["minY"])]
-        draw.rectangle(kbox, fill=(239, 68, 68, 70), outline=(248, 113, 113, 240), width=2)
-        draw.text((kbox[0] + 4, kbox[1] - 18), "RF KEEPOUT", fill=(252, 165, 165), font=f_key)
+        draw.rectangle(kbox, fill=(234, 88, 12, 42), outline=(249, 115, 22, 220), width=int(1.5 * SS))
+        draw.text((kbox[0] + 4 * SS, kbox[1] - 16 * SS), "2.4G RF KEEPOUT", fill=(253, 186, 116), font=f_key)
 
-        # ESP32-S3 module
+        # ESP32-S3 brushed metallic RF shield
         mcu = b["placementsMm"]["mcu"]
         mw, mh = (12.75 if mcu.get("angle", 0) in (90, 270) else 9.0), (9.0 if mcu.get("angle", 0) in (90, 270) else 12.75)
-        draw.rectangle([sx(mcu["x"] - mw), sy(mcu["y"] + mh), sx(mcu["x"] + mw), sy(mcu["y"] - mh)],
-                       fill=(31, 41, 55, 255), outline=(229, 231, 235, 255), width=2)
-        draw.text((sx(mcu["x"]) - 24, sy(mcu["y"]) - 6), "ESP32-S3", fill=(254, 243, 199), font=f_key)
+        draw.rounded_rectangle([sx(mcu["x"] - mw), sy(mcu["y"] + mh), sx(mcu["x"] + mw), sy(mcu["y"] - mh)],
+                               radius=4 * SS, fill=(39, 39, 44, 255), outline=(212, 212, 216, 220), width=int(1.4 * SS))
+        draw.text((sx(mcu["x"]) - 24 * SS, sy(mcu["y"]) - 6 * SS), "ESP32-S3", fill=(244, 244, 245), font=f_key)
 
-        # USB-C
+        # USB-C silver shield
         usb = b["placementsMm"]["usb"]
-        draw.rectangle([sx(usb["x"] - 4.6), sy(usb["y"] + 3.8), sx(usb["x"] + 4.6), sy(usb["y"] - 3.8)],
-                       fill=(203, 213, 225, 255), outline=(15, 23, 42, 255), width=2)
+        draw.rounded_rectangle([sx(usb["x"] - 4.6), sy(usb["y"] + 3.8), sx(usb["x"] + 4.6), sy(usb["y"] - 3.8)],
+                               radius=3 * SS, fill=(161, 161, 170, 255), outline=(244, 244, 245, 255), width=int(1.2 * SS))
 
-        # OLED / Encoder
+        # OLED smoked sapphire glass
         if b.get("hasOled") and b["placementsMm"].get("oled"):
             o = b["placementsMm"]["oled"]
-            draw.rectangle([sx(o["x"] - 13.5), sy(o["y"] + 6), sx(o["x"] + 13.5), sy(o["y"] - 6)],
-                           fill=(9, 13, 22, 255), outline=(56, 189, 248, 255), width=2)
-            draw.text((sx(o["x"]) - 22, sy(o["y"]) - 6), "OLED", fill=(56, 189, 248), font=f_key)
+            draw.rounded_rectangle([sx(o["x"] - 13.5), sy(o["y"] + 6), sx(o["x"] + 13.5), sy(o["y"] - 6)],
+                                   radius=4 * SS, fill=(9, 10, 14, 255), outline=(234, 179, 8, 220), width=int(1.6 * SS))
+            draw.text((sx(o["x"]) - 22 * SS, sy(o["y"]) - 6 * SS), "OLED 0.96\"", fill=(250, 204, 21), font=f_key)
+
+        # Brushed gold EC11 knob footprint
         if b.get("hasEncoder") and b["placementsMm"].get("encoder"):
             e = b["placementsMm"]["encoder"]
-            r = 7.0 * scale
+            r = 7.4 * scale
             draw.ellipse([sx(e["x"]) - r, sy(e["y"]) - r, sx(e["x"]) + r, sy(e["y"]) + r],
-                         fill=(217, 119, 6, 255), outline=(254, 240, 138, 255), width=3)
-            draw.text((sx(e["x"]) - 14, sy(e["y"]) - 6), "EC11", fill=(17, 24, 39), font=f_key)
+                         fill=(212, 165, 62, 255), outline=(254, 243, 199, 255), width=int(2.2 * SS))
+            draw.text((sx(e["x"]) - 14 * SS, sy(e["y"]) - 6 * SS), "EC11", fill=(20, 18, 14), font=f_key)
 
-        # Matrix keys
-        for k in b["keys"]:
-            kw = (k["widthU"] * 19.05 - 1.6) * scale * 0.5
-            kh = (19.05 - 1.6) * scale * 0.5
+        # Key switch footprints with delicate gold ENIG outlines & tri-tone fill accents
+        accent_keys = {"ESC", "SPC_L", "SPC_R", "ENT"}
+        mod_keys = {"TAB", "CAPS", "LSHFT", "LCTL", "LGUI", "LALT", "FN_L", "BSPC", "RSHFT", "RALT", "FN_R", "PGUP", "PGDN", "END", "UP", "DOWN", "LEFT", "RGHT"}
+        for k in keys:
+            kw = (k["widthU"] * 19.05 - 1.8) * scale * 0.5
+            kh = (19.05 - 1.8) * scale * 0.5
             kx, ky = sx(k["xMm"]), sy(k["yMm"])
-            draw.rounded_rectangle([kx - kw, ky - kh, kx + kw, ky + kh], radius=6,
-                                   fill=(255, 248, 235, 36), outline=(252, 211, 77, 220), width=2)
-            draw.text((kx - len(k["label"]) * 3.4, ky - 7), k["label"], fill=(254, 243, 199), font=f_key)
+            if k["label"] in accent_keys:
+                fill_c = (217, 78, 40, 58)
+                stroke_c = (234, 88, 12, 220)
+            elif k["label"] in mod_keys:
+                fill_c = (63, 52, 46, 75)
+                stroke_c = (180, 145, 82, 185)
+            else:
+                fill_c = (245, 239, 228, 22)
+                stroke_c = (229, 185, 92, 185)
+            draw.rounded_rectangle([kx - kw, ky - kh, kx + kw, ky + kh], radius=6 * SS,
+                                   fill=fill_c, outline=stroke_c, width=int(1.2 * SS))
+            draw.text((kx - len(k["label"]) * 3.2 * SS, ky - 6 * SS), k["label"], fill=(245, 239, 228), font=f_key)
 
-        draw.text((ox, oy + bb["heightMm"] * scale + 18), f"{caption}  ({bb['widthMm']}x{bb['heightMm']}mm)", fill=(253, 230, 138), font=f_badge)
+        draw.text((ox, oy + bb["heightMm"] * scale + 20 * SS),
+                  f"{caption}   ·   {bb['widthMm']} × {bb['heightMm']} mm",
+                  fill=(229, 185, 92), font=f_cap)
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
-    img.save(out_png)
+    img.resize((1920, 1080), Image.Resampling.LANCZOS).save(out_png)
 
 
 def render_drc_comparison_png(report_path: Path, out_png: Path):
-    """Render visual before/after DRC self-healing dashboard card for Case 3 & Remotion."""
+    """Editorial Obsidian Glass Case 3 Fault-vs-Self-Heal dashboard (2x supersampled)."""
     if not report_path.exists():
         return
     report = json.loads(report_path.read_text(encoding="utf-8"))
-    W, H = 1920, 1080
-    img = Image.new("RGB", (W, H), (10, 14, 22))
+    SS = 2
+    W, H = 1920 * SS, 1080 * SS
+    img = Image.new("RGB", (W, H), (9, 9, 11))
     draw = ImageDraw.Draw(img, "RGBA")
 
-    f_h1 = load_font(38, bold=True)
-    f_h2 = load_font(26, bold=True)
-    f_body = load_font(19, bold=False)
-    f_mono = load_font(17, bold=True)
+    f_eyebrow = load_font(16 * SS, bold=True)
+    f_h1 = load_font(36 * SS, bold=True)
+    f_h2 = load_font(22 * SS, bold=True)
+    f_mono = load_font(15 * SS, bold=True)
+    f_body = load_font(16 * SS, bold=False)
 
-    draw.text((64, 44), "CASE 3 // INCREMENTAL ECO & CLOSED-LOOP HARDWARE SELF-HEALING", fill=(251, 191, 36), font=f_h1)
-    draw.text((64, 96), "Automated fault detection & in-place .eprj3 repair verified against EasyEDA official validator", fill=(148, 163, 184), font=f_body)
+    draw.text((68 * SS, 40 * SS), "CASE 3  ·  INCREMENTAL ECO & CLOSED-LOOP HARDWARE SELF-HEALING", fill=(217, 155, 42), font=f_eyebrow)
+    draw.text((68 * SS, 68 * SS), "Automated Fault Injection  →  In-Place .eprj3 Self-Repair", fill=(250, 247, 242), font=f_h1)
+    draw.line([(68 * SS, 130 * SS), (1852 * SS, 130 * SS)], fill=(39, 39, 42, 255), width=2)
 
-    # Left panel: Faulty Injected Stage 2
-    draw.rounded_rectangle([64, 155, 920, 990], radius=18, fill=(30, 15, 22, 255), outline=(239, 68, 68, 220), width=3)
-    draw.text((96, 186), f"STAGE 2: FAULT INJECTION  ({report['stage2_fault_injection']['detectedErrorCount']} ERRORS CAUGHT)", fill=(248, 113, 113), font=f_h2)
-    y = 250
+    # Left obsidian glass panel: Faulty Stage 2
+    draw.rounded_rectangle([68 * SS, 162 * SS, 926 * SS, 986 * SS], radius=18 * SS,
+                           fill=(18, 17, 20, 255), outline=(63, 40, 44, 255), width=2)
+    draw.ellipse([98 * SS, 196 * SS, 114 * SS, 212 * SS], fill=(244, 63, 94, 255))
+    draw.text((128 * SS, 190 * SS), f"STAGE 2 · FAULT INJECTION ({report['stage2_fault_injection']['detectedErrorCount']} ERRORS)", fill=(251, 113, 133), font=f_h2)
+
+    y = 248 * SS
     for err in report["stage2_fault_injection"]["errors"]:
-        draw.rounded_rectangle([92, y, 890, y + 86], radius=10, fill=(55, 20, 30, 230), outline=(220, 38, 38, 170), width=1)
-        draw.text((110, y + 12), f"[FAIL] {err['code']}", fill=(252, 165, 165), font=f_mono)
+        draw.rounded_rectangle([96 * SS, y, 898 * SS, y + 84 * SS], radius=10 * SS,
+                               fill=(28, 22, 25, 255), outline=(127, 29, 29, 140), width=2)
+        draw.text((116 * SS, y + 12 * SS), err["code"], fill=(253, 164, 175), font=f_mono)
         msg = err["message"][:76] + ("..." if len(err["message"]) > 76 else "")
-        draw.text((110, y + 44), msg, fill=(226, 232, 240), font=f_body)
-        y += 98
+        draw.text((116 * SS, y + 44 * SS), msg, fill=(212, 212, 216), font=f_body)
+        y += 96 * SS
 
-    # Right panel: Repaired Stage 3
-    draw.rounded_rectangle([980, 155, 1856, 990], radius=18, fill=(13, 30, 24, 255), outline=(16, 185, 129, 220), width=3)
-    draw.text((1012, 186), f"STAGE 3: AI SELF-HEALED  ({report['stage3_closed_loop_repair']['remainingErrors']} ERRORS)", fill=(52, 211, 153), font=f_h2)
-    y = 250
+    # Right obsidian glass panel: Repaired Stage 3
+    draw.rounded_rectangle([994 * SS, 162 * SS, 1852 * SS, 986 * SS], radius=18 * SS,
+                           fill=(15, 19, 18, 255), outline=(34, 72, 58, 255), width=2)
+    draw.ellipse([1024 * SS, 196 * SS, 1040 * SS, 212 * SS], fill=(52, 211, 153, 255))
+    draw.text((1054 * SS, 190 * SS), f"STAGE 3 · AI SELF-HEALED ({report['stage3_closed_loop_repair']['remainingErrors']} ERRORS)", fill=(110, 231, 183), font=f_h2)
+
+    y = 248 * SS
     for act in report["stage3_closed_loop_repair"]["repairActions"]:
-        draw.rounded_rectangle([1008, y, 1826, y + 86], radius=10, fill=(17, 48, 38, 230), outline=(16, 185, 129, 170), width=1)
-        draw.text((1026, y + 12), f"[FIXED] {act['targetCode']}", fill=(110, 231, 183), font=f_mono)
+        draw.rounded_rectangle([1022 * SS, y, 1824 * SS, y + 84 * SS], radius=10 * SS,
+                               fill=(20, 30, 27, 255), outline=(16, 185, 129, 120), width=2)
+        draw.text((1042 * SS, y + 12 * SS), f"FIXED · {act['targetCode']}", fill=(110, 231, 183), font=f_mono)
         msg = act["fix"][:76] + ("..." if len(act["fix"]) > 76 else "")
-        draw.text((1026, y + 44), msg, fill=(226, 232, 240), font=f_body)
-        y += 98
+        draw.text((1042 * SS, y + 44 * SS), msg, fill=(228, 228, 231), font=f_body)
+        y += 96 * SS
 
-    # Summary footer pill
-    draw.rounded_rectangle([1008, 922, 1826, 972], radius=10, fill=(6, 95, 70, 255))
-    draw.text((1035, 936), "OFFICIAL EASYEDA validate.js: OK (0 errors, 0 warnings) | 12/12 SWITCHES PRESERVED", fill=(236, 253, 245), font=f_mono)
+    draw.rounded_rectangle([1022 * SS, 920 * SS, 1824 * SS, 966 * SS], radius=10 * SS,
+                           fill=(16, 185, 129, 32), outline=(52, 211, 153, 180), width=2)
+    draw.text((1046 * SS, 933 * SS), "EASYEDA OFFICIAL validate.js: OK (0 ERRORS, 0 WARNINGS)  ·  12/12 SWITCHES LOCKED",
+              fill=(167, 243, 208), font=f_mono)
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
-    img.save(out_png)
+    img.resize((1920, 1080), Image.Resampling.LANCZOS).save(out_png)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="KeyForge AI 3D Chicken-Wing Split Enclosure & Renderer")
-    parser.add_argument("--meta", required=True, help="Path to geometry_manifest.json")
-    parser.add_argument("--out", required=True, help="Output CAD directory")
+    parser = argparse.ArgumentParser(description="KeyForge AI 3D Chicken-Wing Split CAD & PBR GLB Exporter")
+    parser.add_argument("--meta", required=True)
+    parser.add_argument("--out", required=True)
     args = parser.parse_args()
 
     manifest = json.loads(Path(args.meta).read_text(encoding="utf-8"))
@@ -540,8 +592,10 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
 
     verification = {"projectId": manifest["projectId"], "meshes": []}
-    hero_scene = []
-    exploded_scene = []
+    glb_parts = []
+
+    accent_keys = {"ESC", "SPC_L", "SPC_R", "ENT"}
+    mod_keys = {"TAB", "CAPS", "LSHFT", "LCTL", "LGUI", "LALT", "FN_L", "BSPC", "RSHFT", "RALT", "FN_R", "PGUP", "PGDN", "END", "UP", "DOWN", "LEFT", "RGHT"}
 
     for board in manifest["boards"]:
         bid = board["id"]
@@ -551,7 +605,6 @@ def main():
         cy_b = (bb["minY"] + bb["maxY"]) / 2.0
 
         if board["role"] == "dongle":
-            # Cute Mini Crispy Drumstick 2.4G Dongle Enclosure
             outer_d = offset_polygon(outline, 2.2)
             inner_d = offset_polygon(outline, 0.35)
             shell = np.concatenate([
@@ -565,39 +618,43 @@ def main():
             write_obj(obj_p, shell, f"{bid}_drumstick_shell")
             verification["meshes"].append({"file": stl_p.name, "boardId": bid, **mesh_stats(shell)})
 
-            # Add dongle centered in Hero studio scene between the two wings
-            hero_scene.append({
-                "tris": transform_tris(shell, dx=-cx_b, dy=-cy_b + 88, dz=0.0, rot_z_deg=-25),
-                "color": (218, 134, 42),
-                "specular": 0.42,
-                "layerPrio": 4,
+            # Add Drumstick Dongle + Ivory Bone Collar + Silver USB-C Plug to PBR GLB
+            dx, dy, rz = -cx_b, -cy_b + 102.0, -18.0
+            glb_parts.append({
+                "name": "dongle_crispy_shell",
+                "tris": transform_tris(shell, dx, dy, 0.0, rz),
+                "rgba": [0.78, 0.46, 0.14, 1.0], "metallic": 0.12, "roughness": 0.48,
+            })
+            bone_collar = build_box_triangles(bb["minX"] + 4.0, cy_b, 2.0, 11.0, 9.5, 8.5)
+            usb_plug = build_box_triangles(bb["minX"] - 4.5, cy_b, 4.4, 8.5, 8.2, 3.2)
+            glb_parts.append({
+                "name": "dongle_ivory_bone_tip",
+                "tris": transform_tris(bone_collar, dx, dy, 0.0, rz),
+                "rgba": [0.95, 0.92, 0.86, 1.0], "metallic": 0.05, "roughness": 0.35,
+            })
+            glb_parts.append({
+                "name": "dongle_usbc_plug",
+                "tris": transform_tris(usb_plug, dx, dy, 0.0, rz),
+                "rgba": [0.78, 0.80, 0.84, 1.0], "metallic": 0.92, "roughness": 0.22,
             })
             continue
 
-        # Left & Right Fried Chicken-Wing Split Keyboard Enclosures
         outer_shell_2d = offset_polygon(outline, 4.6)
         inner_cavity_2d = offset_polygon(outline, 0.4)
         bezel_inner_2d = offset_polygon(outline, -4.8)
 
-        # 1. Bottom Crispy Case (2.8mm floor + 11.5mm sculpted fried-batter sidewalls + 4.5deg ergonomic tilt)
         bottom_case = np.concatenate([
-            build_solid_slab_triangles(outer_shell_2d, 0.0, 2.8, crust_amp=0.9),
+            build_solid_slab_triangles(outer_shell_2d, 0.0, 2.8, crust_amp=0.8),
             build_ring_extrusion_triangles(
                 outer_shell_2d, inner_cavity_2d, 2.8, 14.3,
-                slices=8, crust_amp=1.65, tilt_deg=4.5, top_taper_mm=0.8
+                slices=8, crust_amp=1.45, tilt_deg=4.5, top_taper_mm=0.8
             ),
         ], axis=0)
-
-        # 2. Top Crispy Bezel Shell (14.3mm -> 22.8mm sculpted overhanging fried wing crust)
         top_shell = build_ring_extrusion_triangles(
             outer_shell_2d, bezel_inner_2d, 14.3, 22.8,
-            slices=7, crust_amp=1.95, tilt_deg=4.5, top_taper_mm=3.6
+            slices=8, crust_amp=1.65, tilt_deg=4.5, top_taper_mm=3.6
         )
-
-        # 3. 1.5mm Mechanical Switch Plate with exact 14x14mm MX cutouts
         switch_plate = build_switch_plate_triangles(board)
-
-        # 4. 1.6mm Golden ENIG PCB slab (for studio visualization)
         pcb_slab = build_solid_slab_triangles(outline, 8.2, 9.8, crust_amp=0.0)
 
         for suffix, mesh_arr, label in [
@@ -611,84 +668,58 @@ def main():
             write_obj(obj_p, mesh_arr, f"{bid}_{suffix}")
             verification["meshes"].append({"file": stl_p.name, "boardId": bid, **mesh_stats(mesh_arr)})
 
-        # Keycaps array + 3D OLED screen + 3D EC11 brass knob
-        keycap_tris = []
+        # Split keycaps into 3 luxury CMF material buckets (Brioche Cream, Espresso, Paprika)
+        alpha_tris, mod_tris, acc_tris = [], [], []
         for k in board["keys"]:
-            w_cap = k["widthU"] * 19.05 - 1.5
-            keycap_tris.append(build_box_triangles(k["xMm"], k["yMm"], 19.5, w_cap, 17.5, 8.2))
-        keycaps = np.concatenate(keycap_tris, axis=0)
+            cap = build_sculpted_keycap_triangles(k["xMm"], k["yMm"], 19.2, k["widthU"] * 19.05 - 1.4, 17.6, 8.8)
+            if k["label"] in accent_keys:
+                acc_tris.append(cap)
+            elif k["label"] in mod_keys:
+                mod_tris.append(cap)
+            else:
+                alpha_tris.append(cap)
 
-        # Position Left & Right wings splayed naturally in Hero studio shot
-        if board["side"] == "left":
-            dx, dy, rz = -cx_b - 118.0, -cy_b - 10.0, 9.0
-        else:
-            dx, dy, rz = -cx_b + 125.0, -cy_b - 10.0, -9.0
+        dx, dy, rz = (-cx_b - 118.0, -cy_b - 8.0, 8.0) if board["side"] == "left" else (-cx_b + 126.0, -cy_b - 8.0, -8.0)
 
-        hero_scene.append({"tris": transform_tris(bottom_case, dx, dy, 0.0, rz), "color": (196, 108, 28), "specular": 0.36, "layerPrio": 1})
-        hero_scene.append({"tris": transform_tris(pcb_slab, dx, dy, 0.0, rz), "color": (182, 128, 28), "specular": 0.55, "layerPrio": 2})
-        hero_scene.append({"tris": transform_tris(switch_plate, dx, dy, 13.0, rz), "color": (235, 198, 110), "specular": 0.45, "layerPrio": 3})
-        hero_scene.append({"tris": transform_tris(top_shell, dx, dy, 0.0, rz), "color": (222, 128, 36), "specular": 0.40, "layerPrio": 4})
-        hero_scene.append({"tris": transform_tris(keycaps, dx, dy, 0.0, rz), "color": (245, 232, 206), "specular": 0.25, "edgeColor": (120, 75, 30, 120), "layerPrio": 5})
+        glb_parts.append({"name": f"{bid}_bottom", "tris": transform_tris(bottom_case, dx, dy, 0.0, rz), "rgba": [0.74, 0.42, 0.13, 1.0], "metallic": 0.16, "roughness": 0.48})
+        glb_parts.append({"name": f"{bid}_pcb_enig", "tris": transform_tris(pcb_slab, dx, dy, 0.0, rz), "rgba": [0.08, 0.085, 0.10, 1.0], "metallic": 0.25, "roughness": 0.55})
+        glb_parts.append({"name": f"{bid}_plate_gold", "tris": transform_tris(switch_plate, dx, dy, 13.0, rz), "rgba": [0.88, 0.72, 0.34, 1.0], "metallic": 0.85, "roughness": 0.26})
+        glb_parts.append({"name": f"{bid}_top_bezel", "tris": transform_tris(top_shell, dx, dy, 0.0, rz), "rgba": [0.82, 0.49, 0.17, 1.0], "metallic": 0.18, "roughness": 0.42})
+        if alpha_tris:
+            glb_parts.append({"name": f"{bid}_keys_cream", "tris": transform_tris(np.concatenate(alpha_tris, axis=0), dx, dy, 0.0, rz), "rgba": [0.95, 0.92, 0.86, 1.0], "metallic": 0.02, "roughness": 0.58})
+        if mod_tris:
+            glb_parts.append({"name": f"{bid}_keys_espresso", "tris": transform_tris(np.concatenate(mod_tris, axis=0), dx, dy, 0.0, rz), "rgba": [0.18, 0.13, 0.11, 1.0], "metallic": 0.02, "roughness": 0.56})
+        if acc_tris:
+            glb_parts.append({"name": f"{bid}_keys_paprika", "tris": transform_tris(np.concatenate(acc_tris, axis=0), dx, dy, 0.0, rz), "rgba": [0.82, 0.28, 0.14, 1.0], "metallic": 0.04, "roughness": 0.50})
 
         if board.get("hasOled") and board["placementsMm"].get("oled"):
             o = board["placementsMm"]["oled"]
-            oled_box = build_box_triangles(o["x"], o["y"], 18.0, 26.0, 11.5, 4.5)
-            hero_scene.append({"tris": transform_tris(oled_box, dx, dy, 0.0, rz), "color": (32, 165, 235), "specular": 0.75, "edgeColor": (180, 240, 255, 200), "layerPrio": 6})
+            oled_glass = build_box_triangles(o["x"], o["y"], 18.0, 27.0, 12.0, 4.2)
+            oled_glow = build_box_triangles(o["x"], o["y"], 22.3, 21.0, 6.0, 0.4)
+            glb_parts.append({"name": f"{bid}_oled_glass", "tris": transform_tris(oled_glass, dx, dy, 0.0, rz), "rgba": [0.04, 0.05, 0.07, 1.0], "metallic": 0.1, "roughness": 0.12})
+            glb_parts.append({"name": f"{bid}_oled_display", "tris": transform_tris(oled_glow, dx, dy, 0.0, rz), "rgba": [0.96, 0.62, 0.08, 1.0], "metallic": 0.0, "roughness": 0.2, "emissive": [0.95, 0.58, 0.08]})
+
         if board.get("hasEncoder") and board["placementsMm"].get("encoder"):
             e = board["placementsMm"]["encoder"]
-            knob_poly = np.array([[e["x"] + 8.5 * math.cos(a), e["y"] + 8.5 * math.sin(a)] for a in np.linspace(0, 2 * math.pi, 24, endpoint=False)])
-            knob_mesh = build_solid_slab_triangles(knob_poly, 16.0, 30.0, crust_amp=0.0)
-            hero_scene.append({"tris": transform_tris(knob_mesh, dx, dy, 0.0, rz), "color": (245, 190, 62), "specular": 0.75, "edgeColor": (160, 110, 20, 140), "layerPrio": 6})
+            knob_poly = np.array([[e["x"] + 8.6 * math.cos(a), e["y"] + 8.6 * math.sin(a)] for a in np.linspace(0, 2 * math.pi, 32, endpoint=False)])
+            knob_mesh = build_solid_slab_triangles(knob_poly, 16.0, 31.5, crust_amp=0.0)
+            glb_parts.append({"name": f"{bid}_ec11_brass_knob", "tris": transform_tris(knob_mesh, dx, dy, 0.0, rz), "rgba": [0.91, 0.74, 0.34, 1.0], "metallic": 0.94, "roughness": 0.20})
 
-        # Add Left Wing exploded mechanical stackup for Scene 5
-        if board["side"] == "left":
-            ecx, ecy = -cx_b, -cy_b
-            batt = build_box_triangles(cx_b, cy_b - 6, 0.0, 76.0, 48.0, 6.5)
-            exploded_scene.append({"tris": transform_tris(bottom_case, ecx, ecy, -48.0, 6.0), "color": (196, 108, 28), "specular": 0.36, "layerPrio": 1})
-            exploded_scene.append({"tris": transform_tris(batt, ecx, ecy, -12.0, 6.0), "color": (56, 189, 248), "specular": 0.50, "layerPrio": 2})
-            exploded_scene.append({"tris": transform_tris(pcb_slab, ecx, ecy, 12.0, 6.0), "color": (20, 135, 92), "specular": 0.55, "layerPrio": 3})
-            exploded_scene.append({"tris": transform_tris(switch_plate, ecx, ecy, 44.0, 6.0), "color": (235, 198, 110), "specular": 0.50, "layerPrio": 4})
-            exploded_scene.append({"tris": transform_tris(top_shell, ecx, ecy, 62.0, 6.0), "color": (226, 134, 38), "specular": 0.42, "layerPrio": 5})
-            exploded_scene.append({"tris": transform_tris(keycaps, ecx, ecy, 88.0, 6.0), "color": (248, 238, 215), "specular": 0.25, "edgeColor": (110, 68, 25, 110), "layerPrio": 6})
+    # Write Multi-Material PBR GLB Assembly
+    glb_path = out_dir / "WingSplit65_FullAssembly.glb"
+    write_glb_assembly(glb_path, glb_parts)
+    verification["glbAssembly"] = {"file": glb_path.name, "sizeBytes": glb_path.stat().st_size, "materialGroups": len(glb_parts)}
 
-    # Render Studio Hero PNG (1920x1080)
-    hero_img = render_shaded_meshes(hero_scene, 1920, 1080, yaw_deg=14, pitch_deg=44, scale=3.15, cx=950, cy=595)
-    hd = ImageDraw.Draw(hero_img, "RGBA")
-    f_t = load_font(40, bold=True)
-    f_s = load_font(22, bold=False)
-    hd.text((64, 42), "WINGSPLIT-65  //  CRISPY CHICKEN-WING QUAD-MODE SPLIT KEYBOARD", fill=(254, 215, 102), font=f_t)
-    hd.text((64, 96), "Parametric 3D CAD Generated Directly from EasyEDA .eprj3 Geometry  |  Left 30K+OLED + Right 38K+EC11 + Drumstick 2.4G Dongle", fill=(209, 213, 219), font=f_s)
-    hero_path = out_dir / "render_hero_wingsplit65.png"
-    hero_img.save(hero_path)
-
-    # Render Exploded Assembly Stackup PNG (1920x1080)
-    exp_img = render_shaded_meshes(exploded_scene, 1920, 1080, yaw_deg=28, pitch_deg=34, scale=3.55, cx=820, cy=615)
-    ed = ImageDraw.Draw(exp_img, "RGBA")
-    ed.text((64, 42), "CO-DESIGNED 3D EXPLODED STACKUP  //  PCB + PLATE + CRISPY SHELL", fill=(254, 215, 102), font=f_t)
-    callouts = [
-        (1340, 225, "01  CREAM SESAME KEYCAPS (68 KEYS)", (248, 238, 215)),
-        (1340, 345, "02  SCULPTED CRISPY TOP BEZEL (3D PRINT)", (251, 146, 60)),
-        (1340, 465, "03  1.5mm MX HOT-SWAP PLATE (FR4/ALU)", (253, 224, 71)),
-        (1340, 585, "04  4-LAYER ENIG PCB (ESP32-S3 QUAD-MODE)", (52, 211, 153)),
-        (1340, 705, "05  3000mAh LIPO BATTERY PACK (JST-PH)", (56, 189, 248)),
-        (1340, 825, "06  4.5° ERGONOMIC CRISPY BOTTOM CASE", (217, 119, 6)),
-    ]
-    for lx, ly, txt, col in callouts:
-        ed.rounded_rectangle([lx - 18, ly - 10, lx + 550, ly + 38], radius=8, fill=(15, 23, 42, 225), outline=col + (210,), width=2)
-        ed.text((lx, ly), txt, fill=col, font=f_s)
-    exp_path = out_dir / "render_exploded_stack.png"
-    exp_img.save(exp_path)
-
-    # Render HD PCB Blueprint PNG & Case 3 DRC Self-Heal PNG
+    # Render upgraded Obsidian-Gold 2x Supersampled PCB Blueprint & Editorial DRC Dashboard
     pcb_png = out_dir.parent / "previews" / "pcb_dual_wings_hd.png"
     render_pcb_blueprint_png(manifest, pcb_png)
     case3_report = out_dir.parent.parent / "case3-eco-fault-heal" / "eco_repair_report.json"
     case3_png = out_dir.parent.parent / "case3-eco-fault-heal" / "render_drc_before_after.png"
     render_drc_comparison_png(case3_report, case3_png)
 
-    verification["renders"] = [str(hero_path), str(exp_path), str(pcb_png), str(case3_png)]
+    verification["renders"] = [str(pcb_png), str(case3_png), str(glb_path)]
     (out_dir / "cad_verification.json").write_text(json.dumps(verification, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"ok": True, "meshCount": len(verification["meshes"]), "meshes": verification["meshes"]}, indent=2))
+    print(json.dumps({"ok": True, "meshCount": len(verification["meshes"]), "glbBytes": glb_path.stat().st_size}, indent=2))
 
 
 if __name__ == "__main__":

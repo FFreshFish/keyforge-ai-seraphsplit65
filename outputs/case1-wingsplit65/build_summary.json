@@ -17,7 +17,7 @@
           "nets": 95,
           "tracks": 88,
           "rfKeepoutLayers": 4,
-          "outlineVertices": 85
+          "outlineVertices": 129
         }
       },
       "bomUniqueLines": 55,
@@ -74,7 +74,7 @@
           "nets": 114,
           "tracks": 110,
           "rfKeepoutLayers": 4,
-          "outlineVertices": 85
+          "outlineVertices": 121
         }
       },
       "bomUniqueLines": 62,
@@ -133,7 +133,7 @@
           "nets": 13,
           "tracks": 8,
           "rfKeepoutLayers": 4,
-          "outlineVertices": 61
+          "outlineVertices": 97
         }
       },
       "bomUniqueLines": 12,

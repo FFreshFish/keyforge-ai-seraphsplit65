@@ -377,10 +377,10 @@ function buildPcbPreamble(v, rng) {
     ruleContext: { unit: 'mm', minRadius: 9.8425, defRadius: 12.0079, maxRadius: 196.8504, minInner: 5.9055, defInner: 6.0039, maxInner: 124.0157 }
   }, '["RULE","RADIUS","viaSize"]', rng);
   b.add('D3_ATTRIBUTE', {
-    materials: 'substrate_yellow',
+    materials: 'substrate_black',
     silkTechnology: 'standardSilk',
-    backgroundColor: '#111111',
-    boardColor: 'yellow', // Golden crispy chicken-wing soldermask!
+    backgroundColor: '#09090B',
+    boardColor: 'black',  // Matte Obsidian Black + ENIG Immersion Gold luxury aesthetic!
     sprayColor: 'gold',   // ENIG Immersion Gold finish!
     layerExpose: 0,
     substrateHeight: 0

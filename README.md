@@ -4,7 +4,8 @@
 > **参赛赛道**：AI Agent 赛道（独立 Agent Skill + Workflow + 多模型验证）
 > **EDA 接入方式**：原生读写嘉立创 EDA 专业版 `.eprj3` 目录化工程（`.eprj3` / `.esch2` / `.epcb2` / `.ecfg` / `.evar`）+ 嘉立创 EDA 专业版内置 CLI（`lceda-pro` / `easyeda-pro` v4.1.70+）桥接驱动。
 
-![WingSplit-65 Studio Hero](outputs/case1-wingsplit65/cad/render_hero_wingsplit65.png)
+![WingSplit-65 CMF Studio Hero](outputs/case1-wingsplit65/cad/studio_cmf_hero.jpg)
+> *上图为 WingSplit-65 工业设计 CMF 视觉渲染（Studio Concept Render）；实测可投产 3D 装配体（[WingSplit65_FullAssembly.glb](outputs/case1-wingsplit65/cad/WingSplit65_FullAssembly.glb) / 7 份 STL）及嘉立创 `.eprj3` 工程见下文。*
 
 ---
 
@@ -33,7 +34,9 @@
   - **2.4GHz 私有无线**：32 字节 CRC16-CCITT 校验 **ESP-NOW** 三节点组网（右翼 → 左翼合并 → 小鸡腿 USB 接收器免驱 1000Hz HID）
   - **WiFi Studio**：按需唤醒 SoftAP Web 改键/电量仪表盘与无线 OTA 升级（日常关闭 WiFi + `SI2301` P-MOSFET 切断 RGB 静态漏电）
 
-![Exploded 3D Stackup](outputs/case1-wingsplit65/cad/render_exploded_stack.png)
+![Exploded CMF Stackup](outputs/case1-wingsplit65/cad/studio_cmf_exploded.jpg)
+
+![Macro CMF Craft](outputs/case1-wingsplit65/cad/studio_cmf_macro.jpg)
 
 ---
 

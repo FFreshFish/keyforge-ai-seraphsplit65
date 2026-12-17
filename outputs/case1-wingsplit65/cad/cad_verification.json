@@ -4,92 +4,96 @@
     {
       "file": "wingsplit65-left_bottom_case.stl",
       "boardId": "wingsplit65-left",
-      "triangles": 3360,
+      "triangles": 5120,
       "degenerateTriangles": 0,
       "sizeMm": [
-        188.12,
-        168.0,
-        27.29
+        195.3,
+        171.43,
+        27.61
       ],
-      "surfaceAreaMm2": 80848.9
+      "surfaceAreaMm2": 83113.2
     },
     {
       "file": "wingsplit65-left_top_shell.stl",
       "boardId": "wingsplit65-left",
-      "triangles": 2688,
+      "triangles": 4608,
       "degenerateTriangles": 0,
       "sizeMm": [
-        188.0,
-        167.09,
-        21.27
+        194.25,
+        170.87,
+        21.6
       ],
-      "surfaceAreaMm2": 26130.2
+      "surfaceAreaMm2": 26878.7
     },
     {
       "file": "wingsplit65-left_switch_plate.stl",
       "boardId": "wingsplit65-left",
-      "triangles": 2448,
+      "triangles": 2976,
       "degenerateTriangles": 0,
       "sizeMm": [
-        174.62,
-        154.18,
+        182.19,
+        158.29,
         1.5
       ],
-      "surfaceAreaMm2": 23362.3
+      "surfaceAreaMm2": 23616.2
     },
     {
       "file": "wingsplit65-right_bottom_case.stl",
       "boardId": "wingsplit65-right",
-      "triangles": 3360,
+      "triangles": 4800,
       "degenerateTriangles": 0,
       "sizeMm": [
-        236.7,
-        166.48,
-        27.23
+        240.94,
+        171.87,
+        27.69
       ],
-      "surfaceAreaMm2": 99765.9
+      "surfaceAreaMm2": 101169.2
     },
     {
       "file": "wingsplit65-right_top_shell.stl",
       "boardId": "wingsplit65-right",
-      "triangles": 2688,
+      "triangles": 4320,
       "degenerateTriangles": 0,
       "sizeMm": [
-        237.3,
-        166.97,
-        21.24
+        240.89,
+        171.72,
+        21.7
       ],
-      "surfaceAreaMm2": 30464.6
+      "surfaceAreaMm2": 30677.5
     },
     {
       "file": "wingsplit65-right_switch_plate.stl",
       "boardId": "wingsplit65-right",
-      "triangles": 2832,
+      "triangles": 3264,
       "degenerateTriangles": 0,
       "sizeMm": [
-        223.57,
-        153.43,
+        227.93,
+        159.25,
         1.5
       ],
-      "surfaceAreaMm2": 28842.5
+      "surfaceAreaMm2": 28959.8
     },
     {
       "file": "wingsplit65-dongle_drumstick_shell.stl",
       "boardId": "wingsplit65-dongle",
-      "triangles": 2400,
+      "triangles": 3840,
       "degenerateTriangles": 0,
       "sizeMm": [
-        59.32,
-        32.13,
+        61.78,
+        33.97,
         12.6
       ],
-      "surfaceAreaMm2": 8717.3
+      "surfaceAreaMm2": 9523.9
     }
   ],
+  "glbAssembly": {
+    "file": "WingSplit65_FullAssembly.glb",
+    "sizeBytes": 2250400,
+    "materialGroups": 20
+  },
   "renders": [
-    "outputs\\case1-wingsplit65\\cad\\render_hero_wingsplit65.png",
-    "outputs\\case1-wingsplit65\\cad\\render_exploded_stack.png",
     "outputs\\case1-wingsplit65\\previews\\pcb_dual_wings_hd.png",
-    "outputs\\case3-eco-fault-heal\\render_drc_before_after.png"
+    "outputs\\case3-eco-fault-heal\\render_drc_before_after.png",
+    "outputs\\case1-wingsplit65\\cad\\WingSplit65_FullAssembly.glb"
   ]
 }

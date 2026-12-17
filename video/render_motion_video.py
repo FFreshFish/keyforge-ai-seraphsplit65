@@ -1,38 +1,32 @@
 #!/usr/bin/env python3
 """
-render_motion_video.py — Procedural 1920x1080 30fps H.264+AAC Process
-Motion-Graphics Showcase Video Generator for KeyForge AI x WingSplit-65.
+render_motion_video.py (V2 Editorial Edition) — Apple Keynote & Teenage Engineering
+inspired 1920x1080 30fps H.264 + AAC Hardware Launch Film for KeyForge AI x WingSplit-65.
 
-Combines:
-  - Kinetic typography, spring physics & dark carbon studio design
-  - Real KeyForge AI CLI logs, EasyEDA official validator proof
-  - Smooth Ken-Burns zoom + animated 2.4GHz wireless pulse over actual PCB blueprint
-  - Animated scanner wipe over Case 3 Fault Injection -> AI Self-Healing board
-  - REAL 3D animated Z-axis exploded stackup & orbit rendered directly from
-    our WingSplit-65 parametric chicken-wing meshes
-  - Synthesized ambient electronic synth beat & transition SFX muxed via FFmpeg
+Features:
+  - Seamless 18-frame crossfade dissolves between all 6 acts (zero harsh cuts)
+  - Full-bleed CMF studio photography (Hero, Macro, Apple-style Exploded View)
+  - 2x supersampled Obsidian-Black & Immersion-Gold ENIG .eprj3 PCB blueprint
+  - Minimalist Linear-style dark-glass Case 3 ECO & self-healing scan animation
+  - Warm ambient stereo lo-fi electronic synth soundtrack + subtle transition swells
 """
 
 import argparse
-import json
 import math
 import os
 import subprocess
-import sys
 import wave
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "keyforge" / "cad"))
-import generate_wing_enclosure as cad  # noqa: E402
-
 W, H = 1920, 1080
 FPS = 30
-TOTAL_SEC = 40
-TOTAL_FRAMES = FPS * TOTAL_SEC  # 1200 frames
+TOTAL_SEC = 42
+TOTAL_FRAMES = FPS * TOTAL_SEC  # 1260 frames
+XFADE = 18  # 0.6s smooth crossfade dissolve between acts
 
 
 def ease_out_cubic(t: float) -> float:
@@ -40,454 +34,371 @@ def ease_out_cubic(t: float) -> float:
     return 1.0 - (1.0 - t) ** 3
 
 
-def ease_in_out_cubic(t: float) -> float:
+def ease_in_out_sine(t: float) -> float:
     t = max(0.0, min(1.0, t))
-    return 4 * t * t * t if t < 0.5 else 1 - ((-2 * t + 2) ** 3) / 2
+    return -(math.cos(math.pi * t) - 1.0) / 2.0
 
 
-def spring_out(t: float) -> float:
-    t = max(0.0, min(1.0, t))
-    return 1.0 - math.exp(-6.5 * t) * math.cos(11.0 * t)
+def load_font(size: int, bold: bool = False):
+    candidates = [
+        "C:/Windows/Fonts/msyhbd.ttc" if bold else "C:/Windows/Fonts/msyh.ttc",
+        "C:/Windows/Fonts/segoeuib.ttf" if bold else "C:/Windows/Fonts/segoeui.ttf",
+        "C:/Windows/Fonts/consolab.ttf" if bold else "C:/Windows/Fonts/consola.ttf",
+    ]
+    for c in candidates:
+        if os.path.exists(c):
+            try:
+                return ImageFont.truetype(c, size)
+            except Exception:
+                pass
+    return ImageFont.load_default()
 
 
 def load_fonts():
     return {
-        "hero": cad.load_font(84, bold=True),
-        "h1": cad.load_font(52, bold=True),
-        "h2": cad.load_font(34, bold=True),
-        "body": cad.load_font(26, bold=False),
-        "small": cad.load_font(20, bold=False),
-        "mono": cad.load_font(22, bold=True),
-        "mono_sm": cad.load_font(18, bold=False),
-        "badge": cad.load_font(24, bold=True),
+        "display": load_font(78, bold=True),
+        "h1": load_font(44, bold=True),
+        "h2": load_font(28, bold=True),
+        "body": load_font(22, bold=False),
+        "eyebrow": load_font(17, bold=True),
+        "small": load_font(17, bold=False),
+        "mono": load_font(18, bold=False),
+        "mono_b": load_font(19, bold=True),
     }
 
 
 def synthesize_audio_wav(out_wav: Path, duration_sec: float):
-    """Generate a clean ambient electronic synth + rhythmic pulse + act-transition chime WAV."""
+    """Warm stereo ambient electronic keynote score (cinematic pad + soft pulse + subtle swells)."""
     sr = 44100
     n = int(sr * duration_sec)
     t = np.linspace(0, duration_sec, n, endpoint=False, dtype=np.float64)
 
-    # Warm minor-pentatonic chord progression (Dm9 -> Bbmaj7 -> C6 -> Am7)
+    # Warm rich Rhodes/ambient chord voicing (Fmaj9 -> Em7 -> Dm9 -> Cmaj9)
     chords = [
-        [146.83, 220.00, 261.63, 329.63],  # Dm9
-        [116.54, 174.61, 220.00, 293.66],  # Bbmaj7
-        [130.81, 196.00, 261.63, 329.63],  # C6
-        [110.00, 164.81, 220.00, 261.63],  # Am7
+        [174.61, 220.00, 261.63, 329.63, 392.00],
+        [164.81, 196.00, 246.94, 293.66, 392.00],
+        [146.83, 174.61, 220.00, 261.63, 329.63],
+        [130.81, 196.00, 246.94, 293.66, 329.63],
     ]
-    pad = np.zeros(n, dtype=np.float64)
-    chord_len = 5.0
+    left = np.zeros(n, dtype=np.float64)
+    right = np.zeros(n, dtype=np.float64)
+    chord_len = 7.0
     for idx in range(int(math.ceil(duration_sec / chord_len))):
-        c_freqs = chords[idx % len(chords)]
+        freqs = chords[idx % len(chords)]
         i0 = int(idx * chord_len * sr)
         i1 = min(n, int((idx + 1) * chord_len * sr))
         lt = t[i0:i1] - idx * chord_len
-        env = np.minimum(1.0, lt / 0.35) * np.minimum(1.0, (chord_len - lt) / 0.45)
-        sig = sum(np.sin(2 * math.pi * f * lt) * (0.22 / (k + 1) ** 0.45) for k, f in enumerate(c_freqs))
-        pad[i0:i1] += sig * env * 0.42
+        env = np.minimum(1.0, lt / 0.8) * np.minimum(1.0, (chord_len - lt) / 1.0)
+        l_sig = sum(np.sin(2 * math.pi * (f * 1.0012) * lt) * (0.20 / (k + 1) ** 0.5) for k, f in enumerate(freqs))
+        r_sig = sum(np.sin(2 * math.pi * (f * 0.9988) * lt) * (0.20 / (k + 1) ** 0.5) for k, f in enumerate(freqs))
+        left[i0:i1] += l_sig * env * 0.36
+        right[i0:i1] += r_sig * env * 0.36
 
-    # Crisp 120 BPM soft tech pulse + sub bass
-    beat_phase = (t * 2.0) % 1.0  # 2 beats/sec = 120 BPM
-    kick = np.sin(2 * math.pi * (55.0 + 95.0 * np.exp(-beat_phase * 22.0)) * beat_phase) * np.exp(-beat_phase * 14.0) * 0.24
-    arp_step = (t * 4.0).astype(int)
-    arp_notes = np.array([293.66, 349.23, 440.00, 523.25, 440.00, 349.23, 329.63, 261.63])
-    arp_freq = arp_notes[arp_step % len(arp_notes)]
-    arp_env = np.exp(-((t * 4.0) % 1.0) * 10.0)
-    arp = np.sin(2 * math.pi * arp_freq * t) * arp_env * 0.085
+    # Gentle warm sub pulse at 96 BPM (1.6 beats/s)
+    bp = (t * 1.6) % 1.0
+    sub_pulse = np.sin(2 * math.pi * (52.0 + 48.0 * np.exp(-bp * 18.0)) * bp) * np.exp(-bp * 9.0) * 0.22
+    # Delicate Rhodes glass bell plucks
+    step = (t * 3.2).astype(int)
+    melody = np.array([523.25, 659.25, 587.33, 440.00, 523.25, 783.99, 659.25, 587.33])
+    mf = melody[step % len(melody)]
+    menv = np.exp(-((t * 3.2) % 1.0) * 7.5) * 0.065
+    bell_l = np.sin(2 * math.pi * mf * t) * menv
+    bell_r = np.sin(2 * math.pi * mf * 1.002 * t + 0.4) * menv
 
-    # Act transition subtle bell chimes at 6s, 13s, 20s, 27s, 34s
-    chimes = np.zeros(n, dtype=np.float64)
-    for ts in [0.1, 6.0, 13.0, 20.0, 27.0, 34.0]:
+    # Soft harmonic act-transition swells at 7s, 14s, 21s, 28s, 35s
+    swell = np.zeros(n, dtype=np.float64)
+    for ts in [0.15, 7.0, 14.0, 21.0, 28.0, 35.0]:
         i0 = int(ts * sr)
-        i1 = min(n, int((ts + 0.9) * sr))
+        i1 = min(n, int((ts + 1.4) * sr))
         if i1 > i0:
             lt = t[i0:i1] - ts
-            chimes[i0:i1] += (np.sin(2 * math.pi * 880.0 * lt) + 0.5 * np.sin(2 * math.pi * 1318.5 * lt)) * np.exp(-lt * 6.5) * 0.14
+            swell[i0:i1] += (np.sin(2 * math.pi * 587.33 * lt) + 0.4 * np.sin(2 * math.pi * 880.0 * lt)) * np.exp(-lt * 4.0) * 0.09
 
-    mix = pad + kick + arp + chimes
-    # Global fade in & fade out
-    fade_in = np.minimum(1.0, t / 0.6)
-    fade_out = np.minimum(1.0, np.maximum(0.0, (duration_sec - t) / 1.5))
-    mix = np.clip(mix * fade_in * fade_out, -0.92, 0.92)
-    pcm = (mix * 32767.0).astype(np.int16)
+    fade_in = np.minimum(1.0, t / 0.9)
+    fade_out = np.minimum(1.0, np.maximum(0.0, (duration_sec - t) / 2.2))
+    l_mix = np.clip((left + sub_pulse + bell_l + swell) * fade_in * fade_out, -0.92, 0.92)
+    r_mix = np.clip((right + sub_pulse + bell_r + swell) * fade_in * fade_out, -0.92, 0.92)
+
+    stereo = np.empty((n, 2), dtype=np.int16)
+    stereo[:, 0] = (l_mix * 32767.0).astype(np.int16)
+    stereo[:, 1] = (r_mix * 32767.0).astype(np.int16)
 
     out_wav.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(out_wav), "wb") as wf:
-        wf.setnchannels(1)
+        wf.setnchannels(2)
         wf.setsampwidth(2)
         wf.setframerate(sr)
-        wf.writeframes(pcm.tobytes())
+        wf.writeframes(stereo.tobytes())
 
 
-_BG_CACHE = None
+def fit_cover(img: Image.Image, tw: int, th: int) -> Image.Image:
+    iw, ih = img.size
+    scale = max(tw / iw, th / ih)
+    nw, nh = int(round(iw * scale)), int(round(ih * scale))
+    res = img.resize((nw, nh), Image.Resampling.LANCZOS)
+    x0 = (nw - tw) // 2
+    y0 = (nh - th) // 2
+    return res.crop((x0, y0, x0 + tw, y0 + th))
 
 
-def make_studio_bg(frame_idx: int) -> Image.Image:
-    global _BG_CACHE
-    if _BG_CACHE is None:
-        base = Image.new("RGB", (W, H), (10, 14, 22))
-        draw = ImageDraw.Draw(base, "RGBA")
-        for x in range(0, W + 48, 48):
-            draw.line([(x, 0), (x, H)], fill=(245, 158, 11, 14), width=1)
-        for y in range(0, H, 48):
-            draw.line([(0, y), (W, y)], fill=(245, 158, 11, 14), width=1)
-        draw.ellipse([-260, -260, 760, 520], fill=(217, 119, 6, 26))
-        draw.ellipse([1280, 560, 2200, 1340], fill=(56, 189, 248, 22))
-        _BG_CACHE = base
-    return _BG_CACHE.copy()
+def ken_burns(img: Image.Image, zoom: float, cx_norm: float = 0.5, cy_norm: float = 0.5) -> Image.Image:
+    iw, ih = img.size
+    cw = max(1, int(iw / zoom))
+    ch = max(1, int(ih / zoom))
+    x0 = max(0, min(iw - cw, int(iw * cx_norm - cw / 2)))
+    y0 = max(0, min(ih - ch, int(ih * cy_norm - ch / 2)))
+    return img.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.Resampling.BILINEAR)
 
 
-def draw_progress_bar(draw: ImageDraw.ImageDraw, frame_idx: int, act_label: str, fonts: dict):
+def make_gradient_mask(height: int, top_alpha: int, bot_alpha: int) -> Image.Image:
+    grad = np.zeros((height, 1, 4), dtype=np.uint8)
+    for y in range(height):
+        u = y / max(height - 1, 1)
+        if u < 0.34:
+            a = int(top_alpha * ((1.0 - u / 0.34) ** 1.6))
+        elif u > 0.76:
+            a = int(bot_alpha * (((u - 0.76) / 0.24) ** 1.4))
+        else:
+            a = 0
+        grad[y, 0] = [9, 9, 11, a]
+    return Image.fromarray(np.repeat(grad, W, axis=1), mode="RGBA")
+
+
+def draw_editorial_footer(draw: ImageDraw.ImageDraw, frame_idx: int, chapter: str, fonts: dict, tag: str = ""):
     frac = frame_idx / max(TOTAL_FRAMES - 1, 1)
-    draw.rectangle([0, H - 10, W, H], fill=(22, 30, 44, 255))
-    draw.rectangle([0, H - 10, int(W * frac), H], fill=(245, 158, 11, 255))
-    draw.text((48, H - 46), f"KeyForge AI × WingSplit-65  |  {act_label}", fill=(148, 163, 184), font=fonts["small"])
-    draw.text((W - 390, H - 46), "#嘉立创EDA AI生态热身赛", fill=(251, 191, 36), font=fonts["small"])
+    # Ultra-thin 3px warm gold progress hairline
+    draw.rectangle([0, H - 3, W, H], fill=(39, 39, 42, 200))
+    draw.rectangle([0, H - 3, int(W * frac), H], fill=(229, 185, 92, 255))
+    draw.text((56, H - 40), chapter, fill=(161, 161, 170), font=fonts["small"])
+    if tag:
+        draw.text((W - 430, H - 40), tag, fill=(217, 155, 42), font=fonts["small"])
 
 
-def render_act1_intro(f: int, fonts: dict) -> Image.Image:
-    """0s - 6s (frames 0..179): Kinetic title & quad-mode badges."""
-    img = make_studio_bg(f)
-    draw = ImageDraw.Draw(img, "RGBA")
-    t = f / 180.0
-    p_title = spring_out(min(1.0, f / 28.0))
-    p_sub = ease_out_cubic(max(0.0, (f - 18) / 26.0))
+def render_act1_hero(f: int, lf: int, hero_hd: Image.Image, vignette: Image.Image, fonts: dict) -> Image.Image:
+    """0s - 7s: Apple Keynote Hero Reveal with slow push-in and whisper-clean editorial typography."""
+    t = lf / 210.0
+    zoom = 1.01 + 0.08 * ease_in_out_sine(t)
+    frame = ken_burns(hero_hd, zoom=zoom, cx_norm=0.50, cy_norm=0.54)
+    # Fade up from deep obsidian darkness in first 0.8s
+    if lf < 24:
+        frame = ImageEnhance.Brightness(frame).enhance(ease_out_cubic(lf / 24.0))
+    frame = Image.alpha_composite(frame.convert("RGBA"), vignette).convert("RGB")
+    draw = ImageDraw.Draw(frame, "RGBA")
 
-    # Top competition badge
-    bx = W // 2
-    by = int(195 - (1 - p_title) * 35)
-    draw.rounded_rectangle([bx - 330, by - 26, bx + 330, by + 26], radius=26,
-                           fill=(245, 158, 11, 36), outline=(251, 191, 36, 220), width=2)
-    draw.text((bx - 295, by - 14), "#嘉立创EDA AI生态热身赛  ·  AI AGENT 赛道", fill=(254, 240, 138), font=fonts["badge"])
+    p1 = ease_out_cubic(max(0.0, (lf - 14) / 30.0))
+    p2 = ease_out_cubic(max(0.0, (lf - 30) / 30.0))
 
-    # Main Title
-    ty = int(310 + (1 - p_title) * 55)
-    draw.text((bx - 520, ty), "KeyForge AI × WingSplit-65", fill=(251, 191, 36), font=fonts["hero"])
+    if lf > 12:
+        dy = int((1.0 - p1) * 26)
+        a1 = int(255 * p1)
+        draw.text((72, 48 + dy), "KEYFORGE AI  ×  #嘉立创EDA AI生态热身赛", fill=(229, 185, 92, a1), font=fonts["eyebrow"])
+        draw.text((72, 76 + dy), "WingSplit-65", fill=(250, 247, 242, a1), font=fonts["display"])
+    if lf > 28:
+        dy2 = int((1.0 - p2) * 18)
+        a2 = int(235 * p2)
+        draw.text((74, 174 + dy2), "酥脆双翼 · 65% 炸鸡翅分体四模无线机械键盘", fill=(228, 228, 231, a2), font=fonts["h2"])
+        draw.text((74, 214 + dy2), "USB-C 1kHz   ·   Bluetooth 5.0   ·   2.4GHz ESP-NOW   ·   WiFi WebUI & OTA",
+                  fill=(161, 161, 170, a2), font=fonts["small"])
 
-    # Subtitle
-    sy = int(435 + (1 - p_sub) * 25)
-    if f > 16:
-        draw.text((bx - 575, sy), "炸鸡翅分体 65% 四模机械键盘 · 嘉立创EDA .eprj3 + 3D板壳 + 固件端到端生成",
-                  fill=(226, 232, 240), font=fonts["h2"])
+    draw_editorial_footer(draw, f, "01 / 06   INDUSTRIAL DESIGN CMF CONCEPT", fonts, "KeyForge AI · AI Agent 赛道")
+    return frame
 
-    # 4 Connectivity Mode Cards
-    modes = [
-        ("USB-C 1000Hz", "原生 OTG + USBLC6 ESD", (244, 63, 94)),
-        ("Bluetooth 5.0", "NimBLE 多主机三通道", (56, 189, 248)),
-        ("2.4GHz 无线", "ESP-NOW + 小鸡腿接收器", (251, 191, 36)),
-        ("WiFi Studio", "按需唤醒 Web改键 & OTA", (52, 211, 153)),
+
+def render_act2_macro_cli(f: int, lf: int, macro_hd: Image.Image, fonts: dict) -> Image.Image:
+    """7s - 14s: Editorial Split-Screen — Left CMF Macro Craftsmanship, Right Live .eprj3 Silicon Synthesis."""
+    t = lf / 210.0
+    canvas = Image.new("RGB", (W, H), (9, 9, 11))
+
+    # Left 920px: Smooth subtle pan across studio macro photography
+    zoom = 1.06 + 0.07 * ease_in_out_sine(t)
+    crop_m = ken_burns(macro_hd, zoom=zoom, cx_norm=0.45 + 0.10 * t, cy_norm=0.52).crop((220, 0, 1140, H))
+    canvas.paste(crop_m, (0, 0))
+
+    draw = ImageDraw.Draw(canvas, "RGBA")
+    # Smooth gradient feather blending macro photo into obsidian panel
+    for x in range(740, 920):
+        a = int(255 * ((x - 740) / 180.0) ** 1.4)
+        draw.line([(x, 0), (x, H)], fill=(9, 9, 11, a), width=1)
+    draw.line([(920, 68), (920, H - 72)], fill=(39, 39, 42, 220), width=1)
+
+    # Right editorial silicon synthesis panel
+    rx = 975
+    draw.text((rx, 72), "02  ·  FROM NATURAL LANGUAGE TO .EPRJ3 SILICON", fill=(217, 155, 42), font=fonts["eyebrow"])
+    draw.text((rx, 104), "一句话直出可编辑嘉立创工程", fill=(250, 247, 242), font=fonts["h1"])
+    draw.text((rx, 168), "原生写入 .eprj3 / .esch2 / .epcb2，同步通过嘉立创官方 validate.js 核验", fill=(161, 161, 170), font=fonts["small"])
+
+    # Clean glass CLI box
+    draw.rounded_rectangle([rx, 224, W - 64, 895], radius=16, fill=(16, 17, 21, 255), outline=(39, 39, 42, 255), width=1)
+    draw.line([(rx, 272), (W - 64, 272)], fill=(39, 39, 42, 255), width=1)
+    draw.ellipse([rx + 22, 242, rx + 34, 254], fill=(113, 113, 122))
+    draw.ellipse([rx + 42, 242, rx + 54, 254], fill=(113, 113, 122))
+    draw.ellipse([rx + 62, 242, rx + 74, 254], fill=(217, 155, 42))
+    draw.text((rx + 96, 238), "keyforge-ai  —  node keyforge/cli.js generate-all", fill=(161, 161, 170), font=fonts["small"])
+
+    lines = [
+        (6,   "$ node keyforge/cli.js generate-all", (250, 204, 21)),
+        (22,  "  [geometry]  Sculpting iconic chicken-wing & drumstick outlines", (161, 161, 170)),
+        (36,  "              Left Wing  : 30 MX keys + OLED (184.6 x 160.7 mm)", (228, 228, 231)),
+        (50,  "              Right Wing : 38 MX keys + EC11 (230.4 x 161.7 mm)", (228, 228, 231)),
+        (64,  "              Dongle 2.4 : Mini Drumstick    (56.7 x 28.9 mm)", (228, 228, 231)),
+        (82,  "  [architect] ESP32-S3-WROOM-1-N16R8 safe pin synthesis", (161, 161, 170)),
+        (96,  "              Blocked Octal PSRAM IO35-37 & Strapping IO0/3/45/46", (125, 211, 252)),
+        (110, "              4-Layer ENIG + 2.4GHz RF_ANT_KEEPOUT across L1/L2/L15/L16", (125, 211, 252)),
+        (128, "  [eprj3]     Emitting 5 native EasyEDA Pro .eprj3 projects...", (161, 161, 170)),
+        (144, "  [firmware]  Auto-synced keyforge_pins_*.h from .epcb2 PAD_NET", (250, 204, 21)),
+        (160, "  [official]  EasyEDA easyeda-eprj3-skill/scripts/validate.js:", (228, 228, 231)),
+        (170, "    PASS  wingsplit65-left.eprj3     OK (0 errors, 0 warnings)", (52, 211, 153)),
+        (178, "    PASS  wingsplit65-right.eprj3    OK (0 errors, 0 warnings)", (52, 211, 153)),
+        (186, "    PASS  wingsplit65-dongle.eprj3   OK (0 errors, 0 warnings)", (52, 211, 153)),
+        (194, "    PASS  crispypad12.eprj3          OK (0 errors, 0 warnings)", (52, 211, 153)),
     ]
-    start_x = 128
-    for i, (m_title, m_desc, col) in enumerate(modes):
-        mp = spring_out(max(0.0, (f - (44 + i * 10)) / 24.0))
-        if f < 44 + i * 10:
-            continue
-        x0 = start_x + i * 425
-        y0 = int(575 + (1 - mp) * 70)
-        draw.rounded_rectangle([x0, y0, x0 + 390, y0 + 175], radius=18,
-                               fill=(19, 26, 40, 240), outline=col + (220,), width=3)
-        draw.rectangle([x0 + 22, y0 + 22, x0 + 96, y0 + 28], fill=col + (255,))
-        draw.text((x0 + 24, y0 + 44), m_title, fill=col, font=fonts["h2"])
-        draw.text((x0 + 24, y0 + 104), m_desc, fill=(203, 213, 225), font=fonts["small"])
-
-    # Animated pulse line
-    pulse_x = int(128 + (W - 256) * ease_in_out_cubic(t))
-    draw.line([(128, 845), (W - 128, 845)], fill=(51, 65, 85, 255), width=3)
-    draw.line([(128, 845), (pulse_x, 845)], fill=(251, 191, 36, 255), width=4)
-    draw.ellipse([pulse_x - 8, 837, pulse_x + 8, 853], fill=(254, 240, 138, 255))
-    draw.text((128, 868), "FROM ONE NATURAL LANGUAGE PROMPT -> REAL .eprj3 -> 3D CAD -> FIRMWARE -> FINISHED PRODUCT",
-              fill=(148, 163, 184), font=fonts["mono_sm"])
-
-    draw_progress_bar(draw, f, "ACT 01 / 06 · 赛事破局与四模分体构想", fonts)
-    return img
-
-
-def render_act2_cli(f: int, lf: int, fonts: dict) -> Image.Image:
-    """6s - 13s (210 frames): Prompt -> Live CLI execution & official validate.js pass."""
-    img = make_studio_bg(f)
-    draw = ImageDraw.Draw(img, "RGBA")
-
-    draw.text((64, 48), "ACT 02 // 自然语言需求 -> 嘉立创 .eprj3 原生工程生成", fill=(251, 191, 36), font=fonts["h1"])
-    draw.text((64, 114), "真实读写 EasyEDA Pro .eprj3 / .esch2 / .epcb2 格式并接入官方 validate.js 交叉核验", fill=(148, 163, 184), font=fonts["body"])
-
-    # Left panel: User Prompt typing animation
-    draw.rounded_rectangle([64, 180, 740, 960], radius=18, fill=(17, 24, 39, 245), outline=(245, 158, 11, 200), width=2)
-    draw.text((96, 210), "USER PROMPT INPUT", fill=(251, 191, 36), font=fonts["mono"])
-    prompt_lines = [
-        "我要参加嘉立创 AI 硬件工具生态赛，",
-        "设计一把炸鸡翅外观的 65% 分体式",
-        "四模无线机械键盘（WingSplit-65）：",
-        "",
-        "• 有线 USB-C 1000Hz + 蓝牙 BLE 5.0",
-        "• 2.4GHz 私有低延迟 + WiFi Web改键",
-        "• 左翼 30 键 + 0.96 寸 OLED 状态屏",
-        "• 右翼 38 键 + EC11 金属旋钮",
-        "• 配套小鸡腿造型 2.4G USB 接收器",
-        "• 全程输出 .eprj3 + 3D外壳 + 固件",
-    ]
-    full_chars = int(lf * 2.4)
-    y = 270
-    rem = full_chars
-    for line in prompt_lines:
-        if rem <= 0:
-            break
-        shown = line[:rem]
-        rem -= len(line) + 1
-        draw.text((96, y), shown, fill=(241, 245, 249), font=fonts["body"])
-        y += 46
-
-    # Architecture mini cards at bottom-left
-    if lf > 70:
-        draw.rounded_rectangle([96, 770, 708, 926], radius=12, fill=(30, 41, 59, 230), outline=(56, 189, 248, 180), width=2)
-        draw.text((118, 790), "AI ARCHITECT DECISIONS", fill=(56, 189, 248), font=fonts["mono"])
-        draw.text((118, 830), "MCU: ESP32-S3-WROOM-1-N16R8 (Pins 1-41 Verified)", fill=(226, 232, 240), font=fonts["small"])
-        draw.text((118, 862), "Safety: Blocked Octal PSRAM IO35-37 & Strapping Pins", fill=(110, 231, 183), font=fonts["small"])
-        draw.text((118, 894), "RF: 4-Layer Stackup + PROHIBIT RF_ANT_KEEPOUT", fill=(253, 224, 71), font=fonts["small"])
-
-    # Right panel: Live CLI Terminal Stream
-    draw.rounded_rectangle([780, 180, 1856, 960], radius=18, fill=(9, 13, 20, 250), outline=(52, 211, 153, 200), width=2)
-    draw.rounded_rectangle([780, 180, 1856, 228], radius=18, fill=(22, 30, 44, 255))
-    draw.ellipse([804, 196, 820, 212], fill=(239, 68, 68))
-    draw.ellipse([830, 196, 846, 212], fill=(251, 191, 36))
-    draw.ellipse([856, 196, 872, 212], fill=(16, 185, 129))
-    draw.text((898, 192), "PowerShell — node keyforge/cli.js generate-all", fill=(148, 163, 184), font=fonts["mono_sm"])
-
-    logs = [
-        (12, "$ node keyforge/cli.js generate-all", (254, 240, 138)),
-        (28, "[1/5] wing-geometry.js  Solving organic fried-wing silhouettes...", (148, 163, 184)),
-        (44, "      -> wingsplit65-left   : 30 MX keys + OLED (177.0 x 156.6 mm)", (226, 232, 240)),
-        (58, "      -> wingsplit65-right  : 38 MX keys + EC11 (226.0 x 155.8 mm)", (226, 232, 240)),
-        (72, "      -> wingsplit65-dongle : Mini Drumstick 2.4G (53.8 x 27.2 mm)", (226, 232, 240)),
-        (88, "[2/5] keyboard-architect.js Allocating safe ESP32-S3 GPIOs & BOM...", (148, 163, 184)),
-        (104, "      -> USB-C 5.1k CC1/CC2 + USBLC6 ESD + TP4056 + AP2112K-3.3", (56, 189, 248)),
-        (118, "[3/5] eprj3-writer.js  Emitting native .eprj3 / .esch2 / .epcb2...", (148, 163, 184)),
-        (134, "      -> Left Wing  : 127 parts | 109 nets | 4-Layer RF Keepout", (226, 232, 240)),
-        (146, "      -> Right Wing : 152 parts | 133 nets | 4-Layer RF Keepout", (226, 232, 240)),
-        (158, "      -> CrispyPad12:  74 parts |  54 nets | <100x100mm Repro", (226, 232, 240)),
-        (170, "[4/5] firmware-gen.js  Syncing keyforge_pins_*.h from .epcb2 PAD_NET", (56, 189, 248)),
-        (182, "[5/5] Official EasyEDA validate.js Cross-Verification:", (251, 191, 36)),
-        (190, "  [PASS] wingsplit65-left.eprj3   -> OK (0 errors, 0 warnings)", (52, 211, 153)),
-        (196, "  [PASS] wingsplit65-right.eprj3  -> OK (0 errors, 0 warnings)", (52, 211, 153)),
-        (201, "  [PASS] wingsplit65-dongle.eprj3 -> OK (0 errors, 0 warnings)", (52, 211, 153)),
-        (205, "  [PASS] crispypad12.eprj3        -> OK (0 errors, 0 warnings)", (52, 211, 153)),
-    ]
-    ly = 254
-    for start_f, text, col in logs:
-        if lf >= start_f:
-            draw.text((808, ly), text, fill=col, font=fonts["mono_sm"])
+    ly = 296
+    for sf, txt, col in lines:
+        if lf >= sf:
+            draw.text((rx + 24, ly), txt, fill=col, font=fonts["mono"])
             ly += 38
 
-    draw_progress_bar(draw, f, "ACT 02 / 06 · 实时驱动 .eprj3 工程生成与官方验证器零错通过", fonts)
-    return img
+    draw.text((48, H - 90), "CMF Detail · Brushed Champagne-Gold EC11 + Bone-Tip 2.4G Dongle", fill=(228, 228, 231, 215), font=fonts["small"])
+    draw_editorial_footer(draw, f, "02 / 06   REAL-TIME .EPRJ3 GENERATION & OFFICIAL VALIDATOR", fonts, "#嘉立创EDA AI生态热身赛")
+    return canvas
 
 
-def render_act3_pcb(f: int, lf: int, pcb_img: Image.Image, fonts: dict) -> Image.Image:
-    """13s - 20s (210 frames): Smooth Ken-Burns over actual Dual Chicken-Wing PCB Blueprint + RF link pulse."""
+def render_act3_pcb(f: int, lf: int, pcb_hd: Image.Image, fonts: dict) -> Image.Image:
+    """14s - 21s: Smooth glide over Obsidian & ENIG Gold PCB Blueprint + subtle golden ESP-NOW wireless arcs."""
     t = lf / 210.0
-    # Smoothly zoom from Left Wing -> Right Wing -> Full Dual Wings + Drumstick Dongle
-    if t < 0.35:
-        u = ease_in_out_cubic(t / 0.35)
-        zoom = 1.48 - 0.10 * u
-        cx = 560 + 200 * u
-        cy = 480
-    elif t < 0.68:
-        u = ease_in_out_cubic((t - 0.35) / 0.33)
-        zoom = 1.38 - 0.12 * u
-        cx = 760 + 540 * u
-        cy = 480 + 20 * u
+    if t < 0.34:
+        u = ease_in_out_sine(t / 0.34)
+        frame = ken_burns(pcb_hd, zoom=1.22 - 0.08 * u, cx_norm=0.40 + 0.14 * u, cy_norm=0.50)
+    elif t < 0.64:
+        u = ease_in_out_sine((t - 0.34) / 0.30)
+        frame = ken_burns(pcb_hd, zoom=1.14 - 0.14 * u, cx_norm=0.54 - 0.04 * u, cy_norm=0.50)
     else:
-        u = ease_in_out_cubic((t - 0.68) / 0.32)
-        zoom = 1.26 - 0.26 * u
-        cx = 1300 - 340 * u
-        cy = 500 + 40 * u
+        frame = pcb_hd.copy()
 
-    cw = int(W / zoom)
-    ch = int(H / zoom)
-    x0 = max(0, min(W - cw, int(cx - cw / 2)))
-    y0 = max(0, min(H - ch, int(cy - ch / 2)))
-    cropped = pcb_img.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.Resampling.BILINEAR)
-    draw = ImageDraw.Draw(cropped, "RGBA")
+    draw = ImageDraw.Draw(frame, "RGBA")
+    if t > 0.65:
+        alpha = int(225 * min(1.0, (t - 0.65) / 0.20))
+        pulse = (lf % 36) / 36.0
+        for (px, py) in [(265, 295), (1415, 295), (960, 895)]:
+            r = int(16 + pulse * 68)
+            draw.ellipse([px - r, py - r, px + r, py + r], outline=(229, 185, 92, int(alpha * (1 - pulse))), width=2)
+        draw.line([(265, 295), (1415, 295)], fill=(229, 185, 92, int(alpha * 0.72)), width=2)
+        draw.line([(265, 295), (960, 895)], fill=(234, 88, 12, int(alpha * 0.78)), width=2)
+        draw.rounded_rectangle([655, 272, 1185, 318], radius=23, fill=(14, 15, 19, 238), outline=(229, 185, 92, alpha), width=1)
+        draw.text((692, 283), "ESP-NOW 2.4GHz 3-NODE MESH  ·  1–3ms", fill=(250, 247, 242, alpha), font=fonts["mono_b"])
 
-    # Animated ESP-NOW 2.4GHz wireless radio rings when zoomed out in final third
-    if t > 0.62:
-        alpha = int(220 * min(1.0, (t - 0.62) / 0.2))
-        pulse = (lf % 30) / 30.0
-        for (px, py) in [(480, 310), (1380, 310), (930, 890)]:
-            r = int(18 + pulse * 85)
-            draw.ellipse([px - r, py - r, px + r, py + r], outline=(56, 189, 248, int(alpha * (1 - pulse))), width=3)
-        # Dashed link vectors
-        draw.line([(480, 310), (1380, 310)], fill=(56, 189, 248, alpha), width=3)
-        draw.line([(480, 310), (930, 890)], fill=(251, 191, 36, alpha), width=3)
-        draw.rounded_rectangle([740, 268, 1140, 316], radius=12, fill=(15, 23, 42, 230), outline=(56, 189, 248, 220), width=2)
-        draw.text((766, 280), "ESP-NOW 2.4GHz 3-NODE MESH (1-3ms)", fill=(125, 211, 252), font=fonts["mono_sm"])
-
-    draw_progress_bar(draw, f, "ACT 03 / 06 · 炸鸡翅双翼 + 小鸡腿接收器 PCB 版图与射频架构", fonts)
-    return cropped
+    draw_editorial_footer(draw, f, "03 / 06   VERIFIED .EPRJ3 MATTE OBSIDIAN & ENIG GOLD PCB", fonts, "3 Boards · 294 Parts · 0 DRC")
+    return frame
 
 
-def render_act4_drc(f: int, lf: int, drc_img: Image.Image, fonts: dict) -> Image.Image:
-    """20s - 27s (210 frames): Case 3 Fault Injection -> Glowing Emerald AI Self-Healing Scanner Sweep."""
-    img = drc_img.copy()
-    draw = ImageDraw.Draw(img, "RGBA")
+def render_act4_drc(f: int, lf: int, drc_hd: Image.Image, fonts: dict) -> Image.Image:
+    """21s - 28s: Case 3 Editorial Obsidian Glass Fault Injection -> Golden Laser Self-Healing Sweep."""
+    frame = drc_hd.copy()
+    draw = ImageDraw.Draw(frame, "RGBA")
 
-    # Mask right panel until scanner sweeps across at lf = 75..150
-    if lf < 75:
-        draw.rounded_rectangle([975, 150, 1865, 998], radius=20, fill=(10, 14, 22, 245), outline=(51, 65, 85, 200), width=2)
-        pulse_a = int(160 + 80 * math.sin(lf * 0.25))
-        draw.text((1170, 515), "RUNNING AI DIAGNOSTICS...", fill=(251, 191, 36, pulse_a), font=fonts["h2"])
-        pct = int((lf / 75.0) * 100)
-        draw.rounded_rectangle([1140, 580, 1700, 608], radius=14, fill=(30, 41, 59, 255))
-        draw.rounded_rectangle([1140, 580, 1140 + int(560 * lf / 75.0), 608], radius=14, fill=(245, 158, 11, 255))
-        draw.text((1350, 626), f"SOLVING 7 ERRORS ({pct}%)", fill=(148, 163, 184), font=fonts["mono_sm"])
-    elif lf < 145:
-        u = ease_in_out_cubic((lf - 75) / 70.0)
-        sweep_y = int(150 + u * 848)
-        draw.rectangle([975, sweep_y, 1865, 998], fill=(10, 14, 22, 240))
-        draw.line([(975, sweep_y), (1865, sweep_y)], fill=(52, 211, 153, 255), width=6)
-        draw.rectangle([975, max(150, sweep_y - 45), 1865, sweep_y], fill=(16, 185, 129, 45))
+    if lf < 66:
+        draw.rounded_rectangle([990, 158, 1856, 990], radius=18, fill=(11, 11, 14, 248), outline=(39, 39, 42, 255), width=1)
+        pct = int((lf / 66.0) * 100)
+        draw.text((1235, 515), "AI SELF-HEALING SOLVER", fill=(229, 185, 92), font=fonts["h2"])
+        draw.rounded_rectangle([1170, 572, 1680, 582], radius=5, fill=(39, 39, 42, 255))
+        draw.rounded_rectangle([1170, 572, 1170 + int(510 * lf / 66.0), 582], radius=5, fill=(229, 185, 92, 255))
+        draw.text((1265, 600), f"ANALYZING 7 ERC / DRC FAULTS  ·  {pct}%", fill=(161, 161, 170), font=fonts["small"])
+    elif lf < 142:
+        u = ease_in_out_sine((lf - 66) / 76.0)
+        sy = int(162 + u * 826)
+        draw.rectangle([992, sy, 1854, 990], fill=(11, 11, 14, 245))
+        draw.line([(992, sy), (1854, sy)], fill=(229, 185, 92, 255), width=4)
+        draw.rectangle([992, max(162, sy - 42), 1854, sy], fill=(229, 185, 92, 34))
 
-    draw_progress_bar(draw, f, "ACT 04 / 06 · Case 3 增量改版与 4 类硬件致命故障 AI 自动修复闭环", fonts)
-    return img
+    draw_editorial_footer(draw, f, "04 / 06   CASE 3 · INCREMENTAL ECO & CLOSED-LOOP SELF-HEALING", fonts, "7 Faults -> 0 Errors Verified")
+    return frame
 
 
-def build_act5_3d_objects(manifest: dict):
-    """Precompute Left Wing 6-layer mechanical meshes once for smooth real-time 3D turntable & explosion."""
-    board = next(b for b in manifest["boards"] if b["id"] == "wingsplit65-left")
-    outline = np.array(board["outlineMm"], dtype=np.float64)
-    bb = board["bboxMm"]
-    cx_b = (bb["minX"] + bb["maxX"]) / 2.0
-    cy_b = (bb["minY"] + bb["maxY"]) / 2.0
-
-    outer_2d = cad.offset_polygon(outline, 4.6)
-    inner_2d = cad.offset_polygon(outline, 0.4)
-    bezel_2d = cad.offset_polygon(outline, -4.8)
-
-    # Lower slice count for crisp 60fps-feel fast real-time rendering while retaining full organic detail
-    bottom_case = np.concatenate([
-        cad.build_solid_slab_triangles(outer_2d, 0.0, 2.8, crust_amp=0.8),
-        cad.build_ring_extrusion_triangles(outer_2d, inner_2d, 2.8, 14.3, slices=4, crust_amp=1.6, tilt_deg=4.5, top_taper_mm=0.8),
-    ], axis=0)
-    batt = cad.build_box_triangles(cx_b, cy_b - 6, 4.0, 76.0, 48.0, 6.5)
-    pcb_slab = cad.build_solid_slab_triangles(outline, 8.2, 9.8, crust_amp=0.0)
-    switch_plate = cad.build_switch_plate_triangles(board)
-    top_shell = cad.build_ring_extrusion_triangles(outer_2d, bezel_2d, 14.3, 22.8, slices=4, crust_amp=1.9, tilt_deg=4.5, top_taper_mm=3.6)
-    keycaps = np.concatenate([
-        cad.build_box_triangles(k["xMm"], k["yMm"], 19.5, k["widthU"] * 19.05 - 1.5, 17.5, 8.2)
-        for k in board["keys"]
-    ], axis=0)
-    o = board["placementsMm"]["oled"]
-    oled_box = cad.build_box_triangles(o["x"], o["y"], 18.0, 26.0, 11.5, 4.5)
-
-    # Center around origin (0, 0)
-    layers = [
-        {"name": "bottom", "tris": cad.transform_tris(bottom_case, -cx_b, -cy_b, 0), "zExplode": -48.0, "color": (196, 108, 28), "spec": 0.36, "prio": 1},
-        {"name": "batt",   "tris": cad.transform_tris(batt,        -cx_b, -cy_b, 0), "zExplode": -14.0, "color": (56, 189, 248), "spec": 0.50, "prio": 2},
-        {"name": "pcb",    "tris": cad.transform_tris(pcb_slab,    -cx_b, -cy_b, 0), "zExplode":  12.0, "color": (20, 135, 92),  "spec": 0.55, "prio": 3},
-        {"name": "plate",  "tris": cad.transform_tris(switch_plate,-cx_b, -cy_b, 13),"zExplode":  32.0, "color": (235, 198, 110),"spec": 0.48, "prio": 4},
-        {"name": "top",    "tris": cad.transform_tris(top_shell,   -cx_b, -cy_b, 0), "zExplode":  60.0, "color": (226, 134, 38), "spec": 0.42, "prio": 5},
-        {"name": "keys",   "tris": cad.transform_tris(keycaps,     -cx_b, -cy_b, 0), "zExplode":  86.0, "color": (248, 238, 215),"spec": 0.25, "edge": (110, 68, 25, 110), "prio": 6},
-        {"name": "oled",   "tris": cad.transform_tris(oled_box,    -cx_b, -cy_b, 0), "zExplode":  86.0, "color": (32, 165, 235), "spec": 0.75, "edge": (180, 240, 255, 200), "prio": 7},
-    ]
-    return layers
-
-
-def render_act5_3d_frame(f: int, lf: int, layers: list, fonts: dict) -> Image.Image:
-    """27s - 34s (210 frames): Real 3D rotating + Z-axis spring-exploding Fried Chicken Wing!"""
+def render_act5_exploded(f: int, lf: int, exp_hd: Image.Image, fonts: dict) -> Image.Image:
+    """28s - 35s: Apple Keynote Exploded Render with clean minimalist 1px hairline engineering callouts."""
     t = lf / 210.0
-    # Smoothly orbit yaw -12 -> +36 deg; explode 0 -> 1 (hold) -> 0.15
-    yaw = -12.0 + 48.0 * ease_in_out_cubic(t)
-    pitch = 38.0 - 6.0 * math.sin(t * math.pi)
-    if t < 0.40:
-        explode = ease_out_cubic(t / 0.40)
-    elif t < 0.72:
-        explode = 1.0
-    else:
-        explode = 1.0 - 0.85 * ease_in_out_cubic((t - 0.72) / 0.28)
+    zoom = 1.07 - 0.06 * ease_in_out_sine(t)
+    frame = ken_burns(exp_hd, zoom=zoom, cx_norm=0.47, cy_norm=0.50)
+    draw = ImageDraw.Draw(frame, "RGBA")
 
-    scene = []
-    for L in layers:
-        scene.append({
-            "tris": cad.transform_tris(L["tris"], 0.0, 0.0, L["zExplode"] * explode),
-            "color": L["color"],
-            "specular": L["spec"],
-            "edgeColor": L.get("edge"),
-            "layerPrio": L["prio"],
-        })
-
-    # Render 3D viewport at 960x540 then cleanly upscale to 1920x1080 for crisp fast 30fps orbit!
-    mini = cad.render_shaded_meshes(scene, 960, 540, yaw_deg=yaw, pitch_deg=pitch, scale=1.78, cx=390, cy=308)
-    img = mini.resize((W, H), Image.Resampling.BILINEAR)
-    draw = ImageDraw.Draw(img, "RGBA")
-
-    draw.text((64, 42), "ACT 05 // 3D 板壳结构协同 · 实时爆炸拆解动效", fill=(254, 215, 102), font=fonts["h1"])
-    draw.text((64, 106), f"直接基于真实生成的 7 份二进制 STL 网格实时渲染  |  Orbit Yaw: {yaw:+.1f}°  |  Explode: {int(explode * 100)}%",
-              fill=(203, 213, 225), font=fonts["body"])
+    draw.text((1170, 62), "05  ·  CO-DESIGNED MECHANICAL STACKUP", fill=(217, 155, 42), font=fonts["eyebrow"])
+    draw.text((1170, 92), "板壳 3D 结构协同", fill=(250, 247, 242), font=fonts["h1"])
+    draw.text((1170, 152), "7 份可打印 STL + 多材质 PBR GLB 同源生成", fill=(161, 161, 170), font=fonts["small"])
 
     callouts = [
-        (1320, 235, "01  CREAM SESAME KEYCAPS + OLED", (248, 238, 215)),
-        (1320, 345, "02  SCULPTED CRISPY TOP BEZEL (STL)", (251, 146, 60)),
-        (1320, 455, "03  1.5mm MX HOT-SWAP PLATE (STL)", (253, 224, 71)),
-        (1320, 565, "04  4-LAYER ENIG PCB (.eprj3)", (52, 211, 153)),
-        (1320, 675, "05  3000mAh LIPO BATTERY BAY", (56, 189, 248)),
-        (1320, 785, "06  4.5° CRISPY BOTTOM CASE (STL)", (217, 119, 6)),
+        (1170, 224, "01", "Artisanal Tri-Tone Keycaps & CNC Knob", "Brioche Ivory · Smoked Espresso · Paprika Accents"),
+        (1170, 336, "02", "Sculpted Honey-Amber Crispy Bezel", "Parametric organic wing shell · 3D Printable STL"),
+        (1170, 448, "03", "1.5mm Brushed Champagne-Gold Plate", "Exact 14.0mm Cherry MX cutouts locked to .epcb2"),
+        (1170, 560, "04", "4-Layer Matte Obsidian ENIG PCB", "ESP32-S3-WROOM-1 · Kailh Hot-Swap · RF Keepout"),
+        (1170, 672, "05", "3000mAh LiPo + Auto Power-Path", "TP4056 + SI2301 + AP2112K 600mA + RGB Sleep Cut"),
+        (1170, 784, "06", "4.5° Ergonomic Crispy Bottom Case", "Recessed battery pocket + M2.5 gasket standoffs"),
     ]
-    for idx, (lx, ly, txt, col) in enumerate(callouts):
-        slide = int((1.0 - ease_out_cubic(min(1.0, max(0.0, (lf - idx * 6) / 22.0)))) * 80)
-        draw.rounded_rectangle([lx - 18 + slide, ly - 10, lx + 555 + slide, ly + 40], radius=10,
-                               fill=(12, 18, 30, 220), outline=col + (210,), width=2)
-        draw.text((lx + slide, ly), txt, fill=col, font=fonts["mono"])
-
-    draw_progress_bar(draw, f, "ACT 05 / 06 · 3D 炸鸡翅分体外壳与内部堆叠实时旋转拆解", fonts)
-    return img
-
-
-def render_act6_outro(f: int, lf: int, hero_img: Image.Image, fonts: dict) -> Image.Image:
-    """34s - 40s (180 frames): Hero product showcase + complete deliverables checklist + hashtag finale."""
-    img = make_studio_bg(f)
-    # Place scaled Hero 3D shot on left side
-    hero_box = hero_img.resize((1120, 630), Image.Resampling.BILINEAR)
-    p = spring_out(min(1.0, lf / 28.0))
-    hx = int(56 - (1 - p) * 120)
-    img.paste(hero_box, (hx, 215))
-
-    draw = ImageDraw.Draw(img, "RGBA")
-    draw.rounded_rectangle([hx, 215, hx + 1120, 845], radius=14, outline=(251, 191, 36, 220), width=3)
-
-    draw.text((64, 48), "ACT 06 // 成品制造包、四模固件与开源赛事全交付", fill=(251, 191, 36), font=fonts["h1"])
-    draw.text((64, 112), "全部产物已通过自动化校验，可直接发往嘉立创打板 / SMT / 3D 打印组装真机", fill=(148, 163, 184), font=fonts["body"])
-
-    items = [
-        ("5x 原生 .eprj3 工程", "官方 validate.js 全部 0 错 0 警告", (52, 211, 153)),
-        ("7x 3D 打印 STL/OBJ", "炸鸡翅双翼壳 + 定位板 + 小鸡腿接收器", (251, 146, 60)),
-        ("JLCPCB BOM & CPL", "精确 MPN / 封装 / 坐标一键贴片清单", (253, 224, 71)),
-        ("ESP32-S3 四模固件", "USB-C + BLE + 2.4G + WiFi OTA 源码", (56, 189, 248)),
-        ("3 大可运行测试案例", "旗舰双翼 + 免费打样小键盘 + ECO自愈", (167, 139, 250)),
-    ]
-    rx = 1225
-    ry = 220
-    for i, (title, desc, col) in enumerate(items):
-        ip = spring_out(max(0.0, (lf - i * 10) / 22.0))
-        if lf < i * 10:
+    for i, (cx, cy, num, title, sub) in enumerate(callouts):
+        p = ease_out_cubic(max(0.0, (lf - (16 + i * 14)) / 24.0))
+        if lf < 16 + i * 14:
             continue
-        ox = int((1 - ip) * 90)
-        draw.rounded_rectangle([rx + ox, ry, rx + 635 + ox, ry + 104], radius=14,
-                               fill=(17, 24, 39, 240), outline=col + (210,), width=2)
-        draw.text((rx + 22 + ox, ry + 16), f"[OK] {title}", fill=col, font=fonts["mono"])
-        draw.text((rx + 22 + ox, ry + 54), desc, fill=(226, 232, 240), font=fonts["small"])
-        ry += 120
+        dx = int((1.0 - p) * 36)
+        a = int(255 * p)
+        draw.line([(cx + dx, cy + 8), (cx + 680 + dx, cy + 8)], fill=(63, 63, 70, int(180 * p)), width=1)
+        draw.text((cx + dx, cy + 20), num, fill=(217, 155, 42, a), font=fonts["mono_b"])
+        draw.text((cx + 46 + dx, cy + 16), title, fill=(250, 247, 242, a), font=fonts["h2"])
+        draw.text((cx + 46 + dx, cy + 54), sub, fill=(161, 161, 170, int(230 * p)), font=fonts["small"])
 
-    # Competition closing tag (cleanly centered inside footer pill with zero clipping)
-    draw.rounded_rectangle([56, 886, 1860, 964], radius=16, fill=(245, 158, 11, 34), outline=(251, 191, 36, 220), width=2)
-    draw.text((255, 912), "KeyForge AI × WingSplit-65   |   GitHub Open-Source Toolchain + Real Hardware   |   #嘉立创EDA AI生态热身赛",
-              fill=(254, 240, 138), font=fonts["badge"])
+    draw_editorial_footer(draw, f, "05 / 06   CMF EXPLODED VIEW & PARAMETRIC 3D CAD", fonts, "28,928 Valid STL Triangles · PBR GLB")
+    return frame
 
-    draw_progress_bar(draw, f, "ACT 06 / 06 · 完赛交付闭环 · #嘉立创EDA AI生态热身赛", fonts)
-    return img
+
+def render_act6_finale(f: int, lf: int, hero_hd: Image.Image, fonts: dict) -> Image.Image:
+    """35s - 42s: Luxury Frosted-Glass Quad-Mode Finale & Competition Closing Signature."""
+    t = lf / 210.0
+    bg = ken_burns(hero_hd, zoom=1.06 - 0.05 * ease_in_out_sine(t), cx_norm=0.50, cy_norm=0.52)
+    bg = ImageEnhance.Brightness(bg).enhance(0.55)
+    draw = ImageDraw.Draw(bg, "RGBA")
+
+    # Top refined headline
+    p = ease_out_cubic(min(1.0, lf / 28.0))
+    dy = int((1.0 - p) * 20)
+    draw.text((76, 62 + dy), "READY FOR JLCPCB PCB / SMT / 3D PRINT  ·  OPEN-SOURCE ON GITHUB", fill=(229, 185, 92), font=fonts["eyebrow"])
+    draw.text((76, 94 + dy), "KeyForge AI × WingSplit-65", fill=(250, 247, 242), font=fonts["display"])
+
+    # Frosted obsidian dock with 4 connectivity modes + verified deliverables
+    dock_y = 668
+    draw.rounded_rectangle([72, dock_y, W - 72, 956], radius=22, fill=(12, 13, 16, 224), outline=(63, 63, 70, 220), width=1)
+    modes = [
+        ("USB-C 1000Hz", "原生 OTG NKRO · USBLC6 ESD"),
+        ("Bluetooth 5.0", "NimBLE 多主机三通道无缝切换"),
+        ("2.4GHz ESP-NOW", "1–3ms 分体同步 + 小鸡腿接收器"),
+        ("WiFi Studio", "按需唤醒浏览器改键 & 无线 OTA"),
+    ]
+    col_w = (W - 144) // 4
+    for i, (m_t, m_s) in enumerate(modes):
+        mx = 104 + i * col_w
+        if i > 0:
+            draw.line([(72 + i * col_w, dock_y + 28), (72 + i * col_w, dock_y + 150)], fill=(39, 39, 42, 220), width=1)
+        draw.ellipse([mx, dock_y + 38, mx + 10, dock_y + 48], fill=(229, 185, 92, 255))
+        draw.text((mx + 22, dock_y + 26), m_t, fill=(250, 247, 242), font=fonts["h2"])
+        draw.text((mx, dock_y + 78), m_s, fill=(161, 161, 170), font=fonts["small"])
+
+    draw.line([(104, dock_y + 178), (W - 104, dock_y + 178)], fill=(39, 39, 42, 220), width=1)
+    draw.text((104, dock_y + 206),
+              "5× Verified .eprj3   ·   7× Printable STL + PBR .GLB   ·   JLCPCB BOM & CPL   ·   ESP32-S3 Quad-Mode Firmware   ·   3 Reproducible Cases",
+              fill=(212, 212, 216), font=fonts["mono_b"])
+    draw.text((104, dock_y + 244),
+              "#嘉立创EDA AI生态热身赛   ·   AI Agent 赛道全栈开源工程交付",
+              fill=(229, 185, 92), font=fonts["small"])
+
+    # Gentle cinematic fade to black on final 1.0s
+    if lf > 180:
+        fade = 1.0 - (lf - 180) / 30.0
+        bg = ImageEnhance.Brightness(bg).enhance(max(0.0, fade))
+        draw = ImageDraw.Draw(bg, "RGBA")
+
+    draw_editorial_footer(draw, f, "06 / 06   KEYFORGE AI × WINGSPLIT-65", fonts, "#嘉立创EDA AI生态热身赛")
+    return bg
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Render 1080p 30fps KeyForge AI Process Motion-Graphics MP4")
+    parser = argparse.ArgumentParser(description="Render V2 Editorial 1080p 30fps Showcase Film")
     parser.add_argument("--out", default=str(ROOT / "video" / "out" / "KeyForge_WingSplit65_Showcase.mp4"))
     parser.add_argument("--ffmpeg", default="F:/ffmpeg/ffmpeg.exe")
     args = parser.parse_args()
@@ -495,59 +406,64 @@ def main():
     out_mp4 = Path(args.out)
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     tmp_wav = out_mp4.with_suffix(".audio.wav")
+    ffmpeg_log = out_mp4.with_suffix(".ffmpeg.log")
 
-    print("[1/4] Synthesizing ambient tech soundtrack WAV...", flush=True)
+    print("[1/4] Synthesizing stereo ambient keynote score...", flush=True)
     synthesize_audio_wav(tmp_wav, TOTAL_SEC)
 
-    print("[2/4] Loading real generated PCB/CAD assets & 3D meshes...", flush=True)
-    manifest = json.loads((ROOT / "outputs" / "case1-wingsplit65" / "geometry_manifest.json").read_text(encoding="utf-8"))
-    pcb_img = Image.open(ROOT / "outputs" / "case1-wingsplit65" / "previews" / "pcb_dual_wings_hd.png").convert("RGB")
-    drc_img = Image.open(ROOT / "outputs" / "case3-eco-fault-heal" / "render_drc_before_after.png").convert("RGB")
-    hero_img = Image.open(ROOT / "outputs" / "case1-wingsplit65" / "cad" / "render_hero_wingsplit65.png").convert("RGB")
-    act5_layers = build_act5_3d_objects(manifest)
+    print("[2/4] Loading studio CMF renders & Obsidian-Gold engineering assets...", flush=True)
+    cad_dir = ROOT / "outputs" / "case1-wingsplit65" / "cad"
+    hero_hd = fit_cover(Image.open(cad_dir / "studio_cmf_hero.jpg").convert("RGB"), W, H)
+    macro_hd = fit_cover(Image.open(cad_dir / "studio_cmf_macro.jpg").convert("RGB"), W, H)
+    exp_hd = fit_cover(Image.open(cad_dir / "studio_cmf_exploded.jpg").convert("RGB"), W, H)
+    pcb_hd = fit_cover(Image.open(ROOT / "outputs" / "case1-wingsplit65" / "previews" / "pcb_dual_wings_hd.png").convert("RGB"), W, H)
+    drc_hd = fit_cover(Image.open(ROOT / "outputs" / "case3-eco-fault-heal" / "render_drc_before_after.png").convert("RGB"), W, H)
+    vignette = make_gradient_mask(H, top_alpha=210, bot_alpha=175)
     fonts = load_fonts()
 
-    # Pipe raw RGB24 frames into FFmpeg (redirect stderr to file to prevent pipe buffer deadlock!)
-    print("[3/4] Piping 1200 frames (1920x1080 @ 30fps) into FFmpeg H.264 + AAC...", flush=True)
-    ffmpeg_log = out_mp4.with_suffix(".ffmpeg.log")
+    def render_act(act_id: int, global_f: int, local_f: int) -> Image.Image:
+        if act_id == 0:
+            return render_act1_hero(global_f, local_f, hero_hd, vignette, fonts)
+        if act_id == 1:
+            return render_act2_macro_cli(global_f, local_f, macro_hd, fonts)
+        if act_id == 2:
+            return render_act3_pcb(global_f, local_f, pcb_hd, fonts)
+        if act_id == 3:
+            return render_act4_drc(global_f, local_f, drc_hd, fonts)
+        if act_id == 4:
+            return render_act5_exploded(global_f, local_f, exp_hd, fonts)
+        return render_act6_finale(global_f, local_f, hero_hd, fonts)
+
+    print(f"[3/4] Encoding {TOTAL_FRAMES} frames (1920x1080 @ {FPS}fps) with smooth crossfades...", flush=True)
     ffmpeg_cmd = [
         args.ffmpeg, "-y", "-loglevel", "warning",
         "-f", "rawvideo", "-vcodec", "rawvideo",
         "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
         "-i", "-",
         "-i", str(tmp_wav),
-        "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p",
+        "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
         str(out_mp4),
     ]
     log_fp = open(ffmpeg_log, "w", encoding="utf-8")
     proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE, stderr=log_fp)
 
-    act5_cache = {}
+    act_len = 210  # 7 seconds per act x 6 acts = 42 seconds
     try:
         for f in range(TOTAL_FRAMES):
-            if f < 180:
-                frame_img = render_act1_intro(f, fonts)
-            elif f < 390:
-                frame_img = render_act2_cli(f, f - 180, fonts)
-            elif f < 600:
-                frame_img = render_act3_pcb(f, f - 390, pcb_img, fonts)
-            elif f < 810:
-                frame_img = render_act4_drc(f, f - 600, drc_img, fonts)
-            elif f < 1020:
-                lf = f - 810
-                # Render every 3rd 3D frame (70 real 3D frames) for smooth, fast 3D orbit & explosion
-                key = (lf // 3) * 3
-                if key not in act5_cache:
-                    act5_cache.clear()
-                    act5_cache[key] = render_act5_3d_frame(f, key, act5_layers, fonts)
-                frame_img = act5_cache[key]
-            else:
-                frame_img = render_act6_outro(f, f - 1020, hero_img, fonts)
+            act = min(5, f // act_len)
+            lf = f - act * act_len
+            img = render_act(act, f, lf)
 
-            proc.stdin.write(frame_img.tobytes())
-            if f % 120 == 0:
-                print(f"   rendered frame {f}/{TOTAL_FRAMES} ({int(f * 100 / TOTAL_FRAMES)}%)", flush=True)
+            # Smooth 18-frame crossfade dissolve at start of Acts 2..6
+            if act > 0 and lf < XFADE:
+                prev_img = render_act(act - 1, f, act_len - 1)
+                alpha = ease_in_out_sine(lf / float(XFADE))
+                img = Image.blend(prev_img, img, alpha)
+
+            proc.stdin.write(img.tobytes())
+            if f % 126 == 0:
+                print(f"   encoded {f}/{TOTAL_FRAMES} ({int(f * 100 / TOTAL_FRAMES)}%)", flush=True)
         proc.stdin.close()
         ret = proc.wait()
         log_fp.close()

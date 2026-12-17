@@ -184,28 +184,27 @@ function solveBoardGeometry(boardSpec) {
     const topRowY = 104.0;
     const keys = buildKeyRows(rowSpecs, originX, topRowY);
 
-    // Sculpted fried chicken wing left silhouette:
-    // - Plump curved drumette bulge on top-left housing ESP32-S3 + antenna crest
-    // - Curved crispy mid-wing belly embracing the 5 rows
-    // - Tapered crispy wingtip curving cleanly around the right thumb/B-key edge
+    // Sculpted iconic fried chicken wing (Left Wing: curved drumette + ergonomic waist + wingtip)
     const controlPoints = [
-      [14, 18],
-      [62, 9],
-      [126, 10],
-      [168, 17],
-      [182, 42],
-      [178, 76],
-      [174, 112],
-      [160, 140],
-      [122, 154],
-      [78, 162],
-      [34, 152],
-      [12, 126],
-      [7, 82],
-      [9, 44]
+      [12, 22],
+      [48, 13],
+      [96, 11],
+      [148, 8],
+      [176, 18],
+      [186, 44],
+      [177, 74],
+      [170, 108],
+      [161, 136],
+      [124, 154],
+      [78, 166],
+      [34, 162],
+      [8, 138],
+      [3, 98],
+      [10, 64],
+      [7, 38]
     ];
-    const smooth = sampleClosedCatmullRom(controlPoints, 6);
-    const outlineMm = addCrispyScallops(smooth, 1.8, 16);
+    const smooth = sampleClosedCatmullRom(controlPoints, 8);
+    const outlineMm = addCrispyScallops(smooth, 1.4, 22);
 
     return {
       shape,
@@ -264,27 +263,26 @@ function solveBoardGeometry(boardSpec) {
     const topRowY = 104.0;
     const keys = buildKeyRows(rowSpecs, originX, topRowY);
 
-    // Mirror-asymmetric crispy chicken wing right silhouette:
-    // - Wide plump joint on upper-right holding ESP32-S3 + EC11 Metal Rotary Knob
-    // - Crisp scalloped lower edge tapering toward the right arrow cluster
+    // Mirror-asymmetric iconic fried chicken wing (Right Wing: plump knob joint + swept crispy tip)
     const controlPoints = [
-      [14, 17],
-      [70, 10],
-      [148, 10],
-      [204, 17],
-      [226, 40],
-      [230, 82],
-      [224, 124],
-      [204, 152],
-      [158, 162],
-      [104, 156],
-      [52, 146],
-      [18, 134],
-      [9, 92],
-      [8, 48]
+      [12, 17],
+      [66, 8],
+      [134, 10],
+      [196, 14],
+      [228, 34],
+      [234, 68],
+      [226, 106],
+      [212, 142],
+      [172, 166],
+      [122, 162],
+      [68, 152],
+      [24, 138],
+      [9, 102],
+      [12, 66],
+      [7, 36]
     ];
-    const smooth = sampleClosedCatmullRom(controlPoints, 6);
-    const outlineMm = addCrispyScallops(smooth, 1.8, 18);
+    const smooth = sampleClosedCatmullRom(controlPoints, 8);
+    const outlineMm = addCrispyScallops(smooth, 1.4, 24);
 
     return {
       shape,
@@ -322,21 +320,23 @@ function solveBoardGeometry(boardSpec) {
   }
 
   if (shape === 'drumstick_dongle') {
-    // Cute compact Crispy Mini Drumstick 2.4G USB Dongle (~52mm x 28mm)
+    // Iconic Mini Crispy Drumstick with sculpted bone handle (-X) + plump crispy bulb (+X)
     const controlPoints = [
-      [4, 9],
-      [18, 4],
-      [38, 2],
-      [50, 7],
-      [54, 15],
-      [50, 24],
-      [36, 28],
-      [18, 25],
-      [4, 21],
-      [1, 15]
+      [1, 10],
+      [10, 9],
+      [17, 5],
+      [32, 1],
+      [48, 4],
+      [56, 15],
+      [48, 26],
+      [32, 29],
+      [17, 25],
+      [10, 21],
+      [1, 20],
+      [0, 15]
     ];
-    const smooth = sampleClosedCatmullRom(controlPoints, 6);
-    const outlineMm = addCrispyScallops(smooth, 0.7, 12);
+    const smooth = sampleClosedCatmullRom(controlPoints, 8);
+    const outlineMm = addCrispyScallops(smooth, 0.55, 16);
 
     return {
       shape,
