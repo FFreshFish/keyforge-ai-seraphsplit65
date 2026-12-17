@@ -1,0 +1,31 @@
+{
+  "name": "keyforge-ai",
+  "version": "1.0.0",
+  "description": "KeyForge AI — 客制化多模无线机械键盘全栈 AI 硬件开发引擎（嘉立创 EDA CLI / .eprj3 实质接入）",
+  "private": true,
+  "bin": {
+    "keyforge": "./keyforge/cli.js"
+  },
+  "scripts": {
+    "generate:all": "node keyforge/cli.js generate-all",
+    "case1": "node keyforge/cli.js generate --spec specs/case1-wingsplit65.json --out outputs/case1-wingsplit65",
+    "case2": "node keyforge/cli.js generate --spec specs/case2-crispypad12.json --out outputs/case2-crispypad12",
+    "case3": "node keyforge/cli.js eco-demo --spec specs/case3-eco-fault-heal.json --out outputs/case3-eco-fault-heal",
+    "cad:case1": "python keyforge/cad/generate_wing_enclosure.py --meta outputs/case1-wingsplit65/geometry_manifest.json --out outputs/case1-wingsplit65/cad",
+    "verify": "node tests/run_all_tests.js",
+    "eda:detect": "node keyforge/cli.js eda-detect",
+    "eval:models": "node keyforge/cli.js eval-models --out outputs/model-eval-report.json",
+    "test": "node tests/run_all_tests.js"
+  },
+  "keywords": [
+    "easyeda",
+    "lceda",
+    "eprj3",
+    "pcb",
+    "mechanical-keyboard",
+    "split-keyboard",
+    "esp32-s3",
+    "ai-agent"
+  ],
+  "license": "MIT"
+}
