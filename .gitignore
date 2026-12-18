@@ -2,6 +2,7 @@ node_modules/
 video/node_modules/
 .DS_Store
 *.log
+!outputs/repro-logs/*.log
 *.tmp
 __pycache__/
 *.pyc
