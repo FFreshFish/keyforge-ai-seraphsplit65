@@ -9,4 +9,6 @@ __pycache__/
 build/
 .vscode/
 outputs/**/.tmp/
+outputs/wish-demo/
+outputs/wish-demo-bad/
 backups/

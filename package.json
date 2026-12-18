@@ -7,6 +7,7 @@
     "keyforge": "./keyforge/cli.js"
   },
   "scripts": {
+    "wish": "node keyforge/cli.js wish --prompt \"帮我做一把少女天使之翼四模分体键盘，左右单大空格，独立魔法棒无线旋钮\" --out outputs/wish-demo",
     "generate:all": "node keyforge/cli.js generate-all",
     "case1": "node keyforge/cli.js generate --spec specs/case1-seraphsplit65.json --out outputs/case1-seraphsplit65",
     "case1:crispy": "node keyforge/cli.js generate --spec specs/case1-wingsplit65.json --out outputs/case1-wingsplit65",

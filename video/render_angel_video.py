@@ -289,7 +289,17 @@ def render_act1_hero(f: int, lf: int, hero_hd: Image.Image, fonts: dict) -> Imag
         draw.text((W - 58 - draw.textlength(t_r1, font=fonts["h3"]), 54 + dy2), t_r1, fill=(76, 66, 86, a2), font=fonts["h3"])
         draw.text((W - 58 - draw.textlength(t_r2, font=fonts["small"]), 88 + dy2), t_r2, fill=(124, 112, 134, a2), font=fonts["small"])
 
-    draw_editorial_footer(draw, f, "01 / 07   少女天使之翼工业设计与独立魔法棒旋钮全景", fonts, "KeyForge AI · AI Agent 赛道", light_bg=True)
+    # Official requirement 02.1: Explicitly state target users, scenario & pain points solved (clean bottom pill)
+    if lf > 52:
+        p3 = ease_out_cubic(min(1.0, (lf - 52) / 22.0))
+        a3 = int(236 * p3)
+        dy3 = int((1.0 - p3) * 12)
+        draw.rounded_rectangle([58, H - 120 + dy3, W - 58, H - 68 + dy3], radius=14, fill=(22, 24, 38, int(218 * p3)), outline=(238, 184, 166, int(135 * p3)), width=1)
+        scene_txt = "使用场景：面向客制化键盘创客与硬件开发者 · 解决四模射频/PSRAM 易踩坑、异形 PCB 成本高与板壳难对孔痛点"
+        stw = draw.textlength(scene_txt, font=fonts["small"])
+        draw.text(((W - stw) / 2, H - 105 + dy3), scene_txt, fill=(250, 244, 246, a3), font=fonts["small"])
+
+    draw_editorial_footer(draw, f, "01 / 07   使用场景与痛点 · 少女天使之翼工业设计与独立魔法棒全景", fonts, "KeyForge AI · AI Agent 赛道", light_bg=True)
     return frame
 
 
@@ -647,11 +657,11 @@ def render_act7_finale(f: int, lf: int, hero_hd: Image.Image, fonts: dict) -> Im
         draw.text((mx, dock_y + 74), m_s, fill=(192, 194, 218), font=fonts["small"])
 
     draw.line([(96, dock_y + 164), (W - 96, dock_y + 164)], fill=(238, 184, 166, 65), width=1)
-    draw.text((96, dock_y + 186),
-              "6 套官方零错 .eprj3 工程   ·   9 组精雕 3D STL + 27.7k 面 PBR 模型   ·   4 板嘉立创 BOM / CPL   ·   ESP32-S3 四节点固件",
+    draw.text((96, dock_y + 184),
+              "立项目标 G1–G7 全部离线实测达成（6 套 .eprj3 零错 · 9 组 STL/GLB · 4 节点固件单测 · 异常约束拦截）",
               fill=(248, 246, 252), font=fonts["mono_b"])
     draw.text((96, dock_y + 224),
-              "#嘉立创EDA AI生态热身赛   ·   AI Agent 赛道全栈硬件工程开源交付（炸鸡翅旧版已双备份保留）",
+              "现有限制：最终铺铜/立创料号/Gerber 需嘉立创 EDA 专业版客户端复核   ·   一键复现：npm test   ·   #嘉立创EDA AI生态热身赛",
               fill=(244, 174, 198), font=fonts["small"])
 
     if lf > 178:

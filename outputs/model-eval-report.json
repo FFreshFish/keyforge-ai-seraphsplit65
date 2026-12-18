@@ -1,76 +1,163 @@
 {
   "toolVersion": "1.0.0",
-  "generatedAt": "2026-12-18T12:35:37.124Z",
+  "generatedAt": "2026-12-18T13:49:28.686Z",
   "benchmarkCases": [
-    "case1-wingsplit65",
-    "case2-crispypad12",
-    "case3-eco-fault-heal"
+    {
+      "caseId": "case1-seraphsplit65",
+      "expectedCriteria": "4 boards (left 29K + right 37K + wand EC11+6LED + dongle), rectangular PCB DFM, 0 ERC / 0 DRC, official EasyEDA validate.js 0 errors"
+    },
+    {
+      "caseId": "case2-crispypad12",
+      "expectedCriteria": "1 board <= 100x100mm (92x96mm), 12 keys + EC11, 74 parts, 0 ERC / 0 DRC, official EasyEDA validate.js 0 errors"
+    },
+    {
+      "caseId": "case3-eco-fault-heal",
+      "expectedCriteria": "12/12 switch coordinates preserved (0.00mm drift), 4 fault classes (7 injected errors) 100% caught & self-healed to 0 errors"
+    }
   ],
-  "liveVerifiedVendorCount": 0,
-  "configuredVendorCount": 0,
+  "totalVerifiedUniqueVendorCount": 1,
+  "verifiedAgentHostCount": 1,
+  "liveApiVerifiedVendorCount": 0,
+  "supportedCloudAndLocalAdapters": 12,
+  "agentHostVerification": [
+    {
+      "vendor": "Google",
+      "hostPlatform": "Google Antigravity",
+      "model": "Gemini (Antigravity Agent Host)",
+      "accessMode": "AGENT_HOST",
+      "status": "PASS_AGENT_HOST_VERIFIED",
+      "verifiedDate": "2026-12-18",
+      "casesPassed": 3,
+      "totalCases": 3,
+      "reproCommand": "npm test",
+      "evidence": [
+        "outputs/repro-logs/acceptance_run.log",
+        "outputs/case1-seraphsplit65/build_summary.json",
+        "outputs/case2-crispypad12/build_summary.json",
+        "outputs/case3-eco-fault-heal/eco_repair_report.json"
+      ]
+    }
+  ],
   "providers": [
     {
       "vendor": "Google",
       "model": "gemini-2.5-pro",
+      "accessMode": "CLOUD_API",
       "status": "SKIPPED_NO_API_KEY",
       "requiredEnv": "GEMINI_API_KEY",
       "casesPassed": 0,
       "totalCases": 3,
-      "reproCommand": "GEMINI_API_KEY=<YOUR_KEY> npm run eval:models"
+      "reproCommand": "GEMINI_API_KEY=<YOUR_VALUE> npm run eval:models"
     },
     {
       "vendor": "Anthropic",
       "model": "claude-sonnet-4-20250514",
+      "accessMode": "CLOUD_API",
       "status": "SKIPPED_NO_API_KEY",
       "requiredEnv": "ANTHROPIC_API_KEY",
       "casesPassed": 0,
       "totalCases": 3,
-      "reproCommand": "ANTHROPIC_API_KEY=<YOUR_KEY> npm run eval:models"
+      "reproCommand": "ANTHROPIC_API_KEY=<YOUR_VALUE> npm run eval:models"
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-4.1",
+      "accessMode": "CLOUD_API",
       "status": "SKIPPED_NO_API_KEY",
       "requiredEnv": "OPENAI_API_KEY",
       "casesPassed": 0,
       "totalCases": 3,
-      "reproCommand": "OPENAI_API_KEY=<YOUR_KEY> npm run eval:models"
+      "reproCommand": "OPENAI_API_KEY=<YOUR_VALUE> npm run eval:models"
     },
     {
       "vendor": "DeepSeek",
       "model": "deepseek-chat",
+      "accessMode": "CLOUD_API",
       "status": "SKIPPED_NO_API_KEY",
       "requiredEnv": "DEEPSEEK_API_KEY",
       "casesPassed": 0,
       "totalCases": 3,
-      "reproCommand": "DEEPSEEK_API_KEY=<YOUR_KEY> npm run eval:models"
+      "reproCommand": "DEEPSEEK_API_KEY=<YOUR_VALUE> npm run eval:models"
     },
     {
       "vendor": "Alibaba Qwen",
       "model": "qwen-plus",
+      "accessMode": "CLOUD_API",
       "status": "SKIPPED_NO_API_KEY",
       "requiredEnv": "DASHSCOPE_API_KEY",
       "casesPassed": 0,
       "totalCases": 3,
-      "reproCommand": "DASHSCOPE_API_KEY=<YOUR_KEY> npm run eval:models"
+      "reproCommand": "DASHSCOPE_API_KEY=<YOUR_VALUE> npm run eval:models"
     },
     {
       "vendor": "Moonshot Kimi",
       "model": "kimi-k2-0711-preview",
+      "accessMode": "CLOUD_API",
       "status": "SKIPPED_NO_API_KEY",
       "requiredEnv": "MOONSHOT_API_KEY",
       "casesPassed": 0,
       "totalCases": 3,
-      "reproCommand": "MOONSHOT_API_KEY=<YOUR_KEY> npm run eval:models"
+      "reproCommand": "MOONSHOT_API_KEY=<YOUR_VALUE> npm run eval:models"
     },
     {
       "vendor": "Zhipu GLM",
       "model": "glm-4-plus",
+      "accessMode": "CLOUD_API",
       "status": "SKIPPED_NO_API_KEY",
       "requiredEnv": "ZHIPU_API_KEY",
       "casesPassed": 0,
       "totalCases": 3,
-      "reproCommand": "ZHIPU_API_KEY=<YOUR_KEY> npm run eval:models"
+      "reproCommand": "ZHIPU_API_KEY=<YOUR_VALUE> npm run eval:models"
+    },
+    {
+      "vendor": "ByteDance Doubao",
+      "model": "doubao-1-5-pro-32k-250115",
+      "accessMode": "CLOUD_API",
+      "status": "SKIPPED_NO_API_KEY",
+      "requiredEnv": "ARK_API_KEY",
+      "casesPassed": 0,
+      "totalCases": 3,
+      "reproCommand": "ARK_API_KEY=<YOUR_VALUE> npm run eval:models"
+    },
+    {
+      "vendor": "MiniMax",
+      "model": "MiniMax-M1",
+      "accessMode": "CLOUD_API",
+      "status": "SKIPPED_NO_API_KEY",
+      "requiredEnv": "MINIMAX_API_KEY",
+      "casesPassed": 0,
+      "totalCases": 3,
+      "reproCommand": "MINIMAX_API_KEY=<YOUR_VALUE> npm run eval:models"
+    },
+    {
+      "vendor": "xAI",
+      "model": "grok-3-mini",
+      "accessMode": "CLOUD_API",
+      "status": "SKIPPED_NO_API_KEY",
+      "requiredEnv": "XAI_API_KEY",
+      "casesPassed": 0,
+      "totalCases": 3,
+      "reproCommand": "XAI_API_KEY=<YOUR_VALUE> npm run eval:models"
+    },
+    {
+      "vendor": "StepFun",
+      "model": "step-2-16k",
+      "accessMode": "CLOUD_API",
+      "status": "SKIPPED_NO_API_KEY",
+      "requiredEnv": "STEPFUN_API_KEY",
+      "casesPassed": 0,
+      "totalCases": 3,
+      "reproCommand": "STEPFUN_API_KEY=<YOUR_VALUE> npm run eval:models"
+    },
+    {
+      "vendor": "Ollama Local",
+      "model": "qwen2.5:14b",
+      "accessMode": "LOCAL_MODEL",
+      "status": "SKIPPED_NO_API_KEY",
+      "requiredEnv": "OLLAMA_MODEL",
+      "casesPassed": 0,
+      "totalCases": 3,
+      "reproCommand": "OLLAMA_MODEL=<YOUR_VALUE> npm run eval:models"
     }
   ]
 }

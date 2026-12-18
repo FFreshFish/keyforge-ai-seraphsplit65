@@ -23,6 +23,7 @@ const { detectEasyEdaCli, syncProjectWithClient } = require('./lib/eda-bridge');
 const { emitFirmwarePinHeader } = require('./lib/firmware-gen');
 const { renderBoardSvg } = require('./lib/preview-svg');
 const { runModelMatrixEval } = require('./lib/model-eval');
+const { planSpecFromPrompt } = require('./lib/nl-planner');
 
 function parseFlags(argv) {
   const opts = {};
@@ -170,7 +171,32 @@ async function main() {
 
   if (!cmd || cmd === '--help' || cmd === '-h') {
     console.log('KeyForge AI CLI — Custom Multi-Mode Keyboard EasyEDA .eprj3 Toolchain');
-    console.log('Commands: generate | generate-all | eco-demo | verify | eda-detect | eda-sync | eval-models');
+    console.log('Commands: wish | generate | generate-all | eco-demo | verify | eda-detect | eda-sync | eval-models');
+    return;
+  }
+
+  if (cmd === 'wish') {
+    const promptText = opts.prompt || '';
+    const outDir = path.resolve(opts.out || path.join(repoRoot, 'outputs/wish-demo'));
+    const plan = await planSpecFromPrompt(promptText, repoRoot, { offlineOnly: Boolean(opts.offline) });
+    if (!plan.ok) {
+      console.log(JSON.stringify(plan, null, 2));
+      process.exit(2);
+    }
+    fs.mkdirSync(outDir, { recursive: true });
+    const specOut = path.join(outDir, 'planned_spec.json');
+    fs.writeFileSync(specOut, JSON.stringify(plan.spec, null, 2) + '\n', 'utf8');
+    const res = generateFromSpec(specOut, outDir, repoRoot);
+    const failed = res.boards.filter((b) => !b.validation.ok);
+    console.log(JSON.stringify({
+      ok: failed.length === 0,
+      plannerMode: plan.spec.plannerMode,
+      matchedTemplate: plan.spec.matchedTemplate,
+      llmUsed: plan.llmUsed,
+      plannedSpec: specOut,
+      boards: res.boards.map((b) => ({ id: b.boardId, ok: b.validation.ok, parts: b.totalComponents }))
+    }, null, 2));
+    if (failed.length) process.exit(1);
     return;
   }
 

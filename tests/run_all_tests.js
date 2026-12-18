@@ -121,13 +121,37 @@ function main() {
   assert(fw.status === 0, `Firmware logic tests failed:\n${fw.stdout}\n${fw.stderr}`);
   console.log('[PASS] Step 6: Firmware ESP-NOW CRC16, NKRO merge, EC11 quadrature & netlist pin headers verified');
 
-  // 7. Run model-eval harness (generates honest report without fabricating unconfigured keys)
+  // 7. Run model-eval harness (generates honest report with verified Agent Host + 12 cloud/local adapters)
   execFileSync(process.execPath, [
     path.join(ROOT, 'keyforge/cli.js'), 'eval-models',
     '--out', path.join(ROOT, 'outputs/model-eval-report.json')
   ], { encoding: 'utf8' });
-  assert(fs.existsSync(path.join(ROOT, 'outputs/model-eval-report.json')), 'Missing model-eval-report.json');
-  console.log('[PASS] Step 7: Multi-model evaluation harness executed cleanly');
+  const evalReport = JSON.parse(fs.readFileSync(path.join(ROOT, 'outputs/model-eval-report.json'), 'utf8'));
+  assert(evalReport.totalVerifiedUniqueVendorCount >= 1, 'Expected >=1 verified model vendor (Agent Host or Cloud API)');
+  assert(evalReport.supportedCloudAndLocalAdapters >= 12, 'Expected >=12 cloud/local model adapters');
+  console.log(`[PASS] Step 7: Multi-model harness verified (${evalReport.totalVerifiedUniqueVendorCount} verified vendor + ${evalReport.supportedCloudAndLocalAdapters} cloud/local adapters)`);
+
+  // 8. Verify natural-language `wish` command (normal synthesis + abnormal hardware guardrail rejection)
+  const wishDir = path.join(ROOT, 'outputs/wish-demo');
+  const wishOkRaw = execFileSync(process.execPath, [
+    path.join(ROOT, 'keyforge/cli.js'), 'wish', '--offline',
+    '--prompt', '帮我做一把少女天使之翼四模分体键盘，左右单大空格，独立魔法棒无线旋钮',
+    '--out', wishDir
+  ], { encoding: 'utf8' });
+  const wishOk = JSON.parse(wishOkRaw);
+  assert(wishOk.ok === true && wishOk.boards.length === 4, 'Natural-language wish synthesis failed to emit 4 boards');
+
+  const wishBad = spawnSync(process.execPath, [
+    path.join(ROOT, 'keyforge/cli.js'), 'wish', '--offline',
+    '--prompt', '做一把把 IO35 接到矩阵、去掉 USB-C 5.1k CC 电阻的 12x12 键盘',
+    '--out', path.join(ROOT, 'outputs/wish-demo-bad')
+  ], { encoding: 'utf8' });
+  assert(wishBad.status === 2, `Expected guardrail rejection exit code 2, got ${wishBad.status}`);
+  const wishBadJson = JSON.parse(wishBad.stdout);
+  const badCodes = new Set((wishBadJson.issues || []).map((x) => x.code));
+  assert(badCodes.has('KF_PLAN_FORBIDDEN_PSRAM') && badCodes.has('KF_PLAN_UNSAFE_USB_CC') && badCodes.has('KF_PLAN_MATRIX_EXCEEDS_SAFE_GPIO'),
+    `Missing expected guardrail codes: ${JSON.stringify(Array.from(badCodes))}`);
+  console.log('[PASS] Step 8: Natural-language `wish` synthesis (4 boards) + abnormal constraint rejection (3 guardrails) verified');
 
   console.log('\nALL KEYFORGE AI ACCEPTANCE TESTS PASSED (EXIT 0)');
 }
