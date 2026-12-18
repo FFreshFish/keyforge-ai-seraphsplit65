@@ -196,24 +196,67 @@ function buildSymmetricAngelWingOutlineMm(side) {
 }
 
 function buildAngelFeatherDongleOutlineMm() {
-  // Graceful miniature Angel Feather charm outline (~64mm x 28mm):
-  // Sleek quill stem at -X (USB-C) flaring into a delicate notched feather vane at +X
+  // Graceful miniature Angel Feather charm outline (~66mm x 28mm):
+  // Sleek quill stem at -X (USB-C) flaring smoothly to wrap the compact 48x18mm rectangular USB PCB
   const ctrl = [
-    [2, 10],
-    [14, 9],
-    [26, 4],
-    [42, 2],
-    [54, 6],
-    [49, 10],     // Subtle feather vane notch
-    [64, 15],     // Delicate pointed feather tip
-    [50, 22],
-    [36, 27],
-    [20, 24],
-    [12, 20],
-    [2, 20],
+    [1, 8],
+    [14, 6],
+    [28, 3],
+    [46, 3],
+    [56, 7],
+    [52, 11],     // Subtle feather vane notch
+    [66, 15],     // Delicate pointed feather tip
+    [54, 23],
+    [42, 27],
+    [24, 26],
+    [12, 23],
+    [1, 22],
     [0, 15]
   ];
   return sampleClosedCatmullRom(ctrl, 8);
+}
+
+function buildAngelMagicWandOutlineMm() {
+  // Standalone Magical Girl Celestial Scepter / Magic Wand outer 3D enclosure silhouette:
+  // Centered vertically along x = 46mm (miniature angel wings span ~88mm, slender porcelain
+  // scepter handle ~38mm wide, height ~168mm from bottom star pommel to crystal crown apex).
+  const CX = 46.0;
+  const rightHalf = [
+    [46, 2],      // Bottom star pommel tip
+    [60, 5],      // Pommel lower flare
+    [66, 15],     // Pommel outer facet
+    [64, 28],     // Lower wand waist (wraps 30mm rectangular PCB with 2mm wall!)
+    [64, 52],     // Mid wand grip right flank
+    [64, 76],     // Upper grip flare
+    [66, 88],     // Wand collar beneath wings
+    [82, 92],     // Miniature lower wing plume tip
+    [74, 102],    // Wing feather notch
+    [91, 114],    // Miniature mid wing plume tip
+    [80, 124],    // Upper feather notch
+    [92, 138],    // Miniature upper angel wingtip apex!
+    [72, 146],    // Wing-to-crown saddle
+    [66, 155],    // Star crown upper shoulder (encloses rectangular PCB + RF crown!)
+    [57, 163],    // Crown taper
+    [46, 170]     // Celestial Star Crown apex
+  ];
+  const leftHalf = rightHalf
+    .slice(1, -1)
+    .reverse()
+    .map(([x, y]) => [Number((2 * CX - x).toFixed(2)), y]);
+  return sampleClosedCatmullRom([...rightHalf, ...leftHalf], 6);
+}
+
+function buildChamferedRectMm(x1, y1, x2, y2, cBL = 5, cBR = 5, cTR = 5, cTL = 5) {
+  return [
+    [Number((x1 + cBL).toFixed(2)), Number(y1.toFixed(2))],
+    [Number((x2 - cBR).toFixed(2)), Number(y1.toFixed(2))],
+    [Number(x2.toFixed(2)), Number((y1 + cBR).toFixed(2))],
+    [Number(x2.toFixed(2)), Number((y2 - cTR).toFixed(2))],
+    [Number((x2 - cTR).toFixed(2)), Number(y2.toFixed(2))],
+    [Number((x1 + cTL).toFixed(2)), Number(y2.toFixed(2))],
+    [Number(x1.toFixed(2)), Number((y2 - cTL).toFixed(2))],
+    [Number(x1.toFixed(2)), Number((y1 + cBL).toFixed(2))]
+  ];
 }
 
 function buildSymmetricSweptWingOutlineMm(side) {
@@ -255,6 +298,9 @@ function solveBoardGeometry(boardSpec) {
   const shape = boardSpec.shape || 'macropad_rounded';
 
   if (shape === 'angel_wing_left') {
+    // 29-key Left Angel Wing: bottom row merged into ONE single continuous 3.25u Spacebar (SPC_L)!
+    // PCB & 1.5mm Switch Plate use a compact chamfered rectangle for low-cost JLCPCB DFM;
+    // ONLY the sculpted 3D outer enclosure (`enclosureOutlineMm`) carries the sweeping Angel Wings!
     const rowSpecs = [
       { keys: ['ESC', '1', '2', '3', '4', '5', '6'] },
       { keys: [{ label: 'TAB', w: 1.5 }, 'Q', 'W', 'E', 'R', 'T'] },
@@ -265,15 +311,15 @@ function solveBoardGeometry(boardSpec) {
           { label: 'LCTL', w: 1.25 },
           { label: 'LGUI', w: 1.25 },
           { label: 'LALT', w: 1.25 },
-          { label: 'SPC_L', w: 2.25 },
-          { label: 'FN_L', w: 1.0 }
+          { label: 'SPC_L', w: 3.25 }
         ]
       }
     ];
     const originX = 108.0;
     const topRowY = 104.0;
     const keys = buildKeyRows(rowSpecs, originX, topRowY);
-    const outlineMm = buildSymmetricAngelWingOutlineMm('left');
+    const outlineMm = buildChamferedRectMm(92.0, 16.0, 248.0, 142.0, 6.0, 6.0, 16.0, 6.0);
+    const enclosureOutlineMm = buildSymmetricAngelWingOutlineMm('left');
 
     return {
       shape,
@@ -281,37 +327,42 @@ function solveBoardGeometry(boardSpec) {
       splayDeg: -10,
       theme: 'angel',
       outlineMm,
+      enclosureOutlineMm,
       outlinePathMil: polyMmToEasyEdaPathMil(outlineMm),
       bboxMm: polygonBBox(outlineMm),
+      enclosureBboxMm: polygonBBox(enclosureOutlineMm),
       keys,
       placementsMm: {
-        mcu: { x: 96, y: 134, angle: 0 },
-        usb: { x: 160, y: 138, angle: 0 },
-        esd: { x: 160, y: 128, angle: 0 },
-        cc1: { x: 150, y: 132, angle: 90 },
-        cc2: { x: 170, y: 132, angle: 90 },
-        charger: { x: 184, y: 133, angle: 0 },
-        ldo: { x: 130, y: 132, angle: 0 },
-        pmosPwr: { x: 142, y: 126, angle: 0 },
-        schottky: { x: 174, y: 126, angle: 0 },
-        pmosRgb: { x: 122, y: 122, angle: 0 },
-        batt: { x: 204, y: 131, angle: 0 },
-        pwrSw: { x: 220, y: 129, angle: 0 },
-        rstBtn: { x: 74, y: 134, angle: 0 },
-        bootBtn: { x: 74, y: 124, angle: 0 },
-        oled: { x: 70, y: 104, angle: 0 },
-        statLed: { x: 148, y: 121, angle: 0 },
+        mcu: { x: 114, y: 129, angle: 0 },
+        usb: { x: 204, y: 136, angle: 0 },
+        esd: { x: 204, y: 126, angle: 0 },
+        cc1: { x: 194, y: 130, angle: 90 },
+        cc2: { x: 214, y: 130, angle: 90 },
+        charger: { x: 222, y: 128, angle: 0 },
+        ldo: { x: 140, y: 128, angle: 0 },
+        pmosPwr: { x: 150, y: 124, angle: 0 },
+        schottky: { x: 214, y: 121, angle: 0 },
+        pmosRgb: { x: 132, y: 120, angle: 0 },
+        batt: { x: 234, y: 124, angle: 0 },
+        pwrSw: { x: 242, y: 118, angle: 0 },
+        rstBtn: { x: 98, y: 132, angle: 0 },
+        bootBtn: { x: 98, y: 124, angle: 0 },
+        oled: { x: 174, y: 130, angle: 0 },
+        statLed: { x: 158, y: 120, angle: 0 },
         mountingHoles: [
-          { x: 72, y: 34 },
-          { x: 248, y: 28 },
-          { x: 34, y: 150 },
-          { x: 246, y: 120 }
+          { x: 98, y: 22 },
+          { x: 242, y: 22 },
+          { x: 98, y: 114 },
+          { x: 242, y: 112 }
         ]
       }
     };
   }
 
   if (shape === 'angel_wing_right') {
+    // 37-key Right Angel Wing: bottom row merged into ONE single continuous 3.75u Spacebar (SPC_R)!
+    // EC11 rotary encoder removed from keyboard body and decoupled into standalone Magic Wand (`seraphsplit65-wand`)!
+    // PCB & 1.5mm Switch Plate use a compact chamfered rectangle; ONLY outer 3D enclosure has Angel Wings!
     const rowSpecs = [
       { keys: ['7', '8', '9', '0', '-', '=', { label: 'BSPC', w: 2.0 }] },
       { keys: ['Y', 'U', 'I', 'O', 'P', '[', ']', { label: '\\', w: 1.5 }, 'PGUP'] },
@@ -319,8 +370,7 @@ function solveBoardGeometry(boardSpec) {
       { keys: ['N', 'M', ',', '.', '/', { label: 'RSHFT', w: 1.75 }, 'UP', 'END'] },
       {
         keys: [
-          { label: 'SPC_R', w: 2.75 },
-          'RALT',
+          { label: 'SPC_R', w: 3.75 },
           'FN_R',
           'LEFT',
           'DOWN',
@@ -331,7 +381,8 @@ function solveBoardGeometry(boardSpec) {
     const originX = 24.0;
     const topRowY = 104.0;
     const keys = buildKeyRows(rowSpecs, originX, topRowY);
-    const outlineMm = buildSymmetricAngelWingOutlineMm('right');
+    const outlineMm = buildChamferedRectMm(20.0, 16.0, 210.0, 142.0, 6.0, 16.0, 6.0, 16.0);
+    const enclosureOutlineMm = buildSymmetricAngelWingOutlineMm('right');
 
     return {
       shape,
@@ -339,55 +390,117 @@ function solveBoardGeometry(boardSpec) {
       splayDeg: 10,
       theme: 'angel',
       outlineMm,
+      enclosureOutlineMm,
       outlinePathMil: polyMmToEasyEdaPathMil(outlineMm),
       bboxMm: polygonBBox(outlineMm),
+      enclosureBboxMm: polygonBBox(enclosureOutlineMm),
       keys,
       placementsMm: {
-        mcu: { x: 172, y: 134, angle: 0 },
-        usb: { x: 108, y: 138, angle: 0 },
-        esd: { x: 108, y: 128, angle: 0 },
-        cc1: { x: 98, y: 132, angle: 90 },
-        cc2: { x: 118, y: 132, angle: 90 },
-        charger: { x: 84, y: 133, angle: 0 },
-        ldo: { x: 138, y: 132, angle: 0 },
-        pmosPwr: { x: 126, y: 126, angle: 0 },
-        schottky: { x: 94, y: 126, angle: 0 },
-        pmosRgb: { x: 146, y: 122, angle: 0 },
-        batt: { x: 64, y: 131, angle: 0 },
-        pwrSw: { x: 48, y: 129, angle: 0 },
-        rstBtn: { x: 194, y: 134, angle: 0 },
-        bootBtn: { x: 194, y: 124, angle: 0 },
-        encoder: { x: 198, y: 104, angle: 0 },
-        statLed: { x: 120, y: 121, angle: 0 },
+        mcu: { x: 184, y: 129, angle: 0 },
+        usb: { x: 108, y: 136, angle: 0 },
+        esd: { x: 108, y: 126, angle: 0 },
+        cc1: { x: 98, y: 130, angle: 90 },
+        cc2: { x: 118, y: 130, angle: 90 },
+        charger: { x: 84, y: 128, angle: 0 },
+        ldo: { x: 146, y: 128, angle: 0 },
+        pmosPwr: { x: 136, y: 124, angle: 0 },
+        schottky: { x: 94, y: 121, angle: 0 },
+        pmosRgb: { x: 156, y: 120, angle: 0 },
+        batt: { x: 64, y: 126, angle: 0 },
+        pwrSw: { x: 46, y: 124, angle: 0 },
+        rstBtn: { x: 202, y: 132, angle: 0 },
+        bootBtn: { x: 202, y: 124, angle: 0 },
+        statLed: { x: 128, y: 120, angle: 0 },
         mountingHoles: [
-          { x: 20, y: 28 },
-          { x: 196, y: 34 },
-          { x: 22, y: 120 },
-          { x: 234, y: 150 }
+          { x: 26, y: 22 },
+          { x: 192, y: 22 },
+          { x: 26, y: 114 },
+          { x: 204, y: 114 }
+        ]
+      }
+    };
+  }
+
+  if (shape === 'angel_magic_wand') {
+    // Standalone Wireless Magic Wand Rotary Knob (`SeraphWand`):
+    // Compact slim 30mm x 148mm rounded-rectangle internal PCB housed inside a sculpted
+    // Magical Girl Winged Star Scepter 3D shell (`enclosureOutlineMm`).
+    const outlineMm = buildChamferedRectMm(31.0, 6.0, 61.0, 154.0, 4.0, 4.0, 4.0, 4.0);
+    const enclosureOutlineMm = buildAngelMagicWandOutlineMm();
+    const encCx = 46.0;
+    const encCy = 102.0;
+    const haloRadius = 11.8;
+    const haloLeds = Array.from({ length: 6 }, (_, i) => {
+      const a = (i * 60 * Math.PI) / 180;
+      return {
+        x: Number((encCx + haloRadius * Math.cos(a)).toFixed(2)),
+        y: Number((encCy + haloRadius * Math.sin(a)).toFixed(2)),
+        angle: i * 60
+      };
+    });
+
+    return {
+      shape,
+      side: 'wand',
+      splayDeg: 0,
+      theme: 'angel',
+      outlineMm,
+      enclosureOutlineMm,
+      outlinePathMil: polyMmToEasyEdaPathMil(outlineMm),
+      bboxMm: polygonBBox(outlineMm),
+      enclosureBboxMm: polygonBBox(enclosureOutlineMm),
+      keys: [],
+      placementsMm: {
+        mcu: { x: 46, y: 136, angle: 0 },
+        encoder: { x: encCx, y: encCy, angle: 0 },
+        haloLeds,
+        usb: { x: 46, y: 10, angle: 0 },
+        esd: { x: 46, y: 16, angle: 0 },
+        cc1: { x: 37, y: 13, angle: 0 },
+        cc2: { x: 55, y: 13, angle: 0 },
+        batt: { x: 46, y: 27, angle: 0 },
+        pwrSw: { x: 35, y: 30, angle: 0 },
+        charger: { x: 46, y: 38, angle: 0 },
+        pmosPwr: { x: 42, y: 48, angle: 0 },
+        schottky: { x: 54, y: 48, angle: 0 },
+        ldo: { x: 46, y: 60, angle: 0 },
+        pmosRgb: { x: 42, y: 72, angle: 0 },
+        statLed: { x: 54, y: 72, angle: 0 },
+        rstBtn: { x: 38, y: 82, angle: 0 },
+        bootBtn: { x: 54, y: 82, angle: 0 },
+        mountingHoles: [
+          { x: 35, y: 19 },
+          { x: 57, y: 19 },
+          { x: 35, y: 88 },
+          { x: 57, y: 88 }
         ]
       }
     };
   }
 
   if (shape === 'angel_feather_dongle') {
-    const outlineMm = buildAngelFeatherDongleOutlineMm();
+    // Compact 48mm x 18mm rectangular USB stick PCB housed strictly inside sculpted Angel Feather 3D shell!
+    const outlineMm = buildChamferedRectMm(3.0, 6.0, 51.0, 24.0, 2.5, 4.0, 4.0, 2.5);
+    const enclosureOutlineMm = buildAngelFeatherDongleOutlineMm();
     return {
       shape,
       side: 'dongle',
       splayDeg: 0,
       theme: 'angel',
       outlineMm,
+      enclosureOutlineMm,
       outlinePathMil: polyMmToEasyEdaPathMil(outlineMm),
       bboxMm: polygonBBox(outlineMm),
+      enclosureBboxMm: polygonBBox(enclosureOutlineMm),
       keys: [],
       placementsMm: {
         mcu: { x: 37, y: 15, angle: 270 },
         usb: { x: 8, y: 15, angle: 90 },
         esd: { x: 15, y: 15, angle: 0 },
-        cc1: { x: 14, y: 18.5, angle: 0 },
-        cc2: { x: 14, y: 11.5, angle: 0 },
+        cc1: { x: 14, y: 19, angle: 0 },
+        cc2: { x: 14, y: 11, angle: 0 },
         ldo: { x: 26, y: 19, angle: 0 },
-        bootBtn: { x: 26, y: 11.5, angle: 0 },
+        bootBtn: { x: 26, y: 11, angle: 0 },
         statLed: { x: 21, y: 15, angle: 0 },
         mountingHoles: []
       }

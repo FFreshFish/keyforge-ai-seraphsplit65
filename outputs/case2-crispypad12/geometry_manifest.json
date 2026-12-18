@@ -23,7 +23,49 @@
         "widthMm": 92,
         "heightMm": 96
       },
+      "enclosureBboxMm": {
+        "minX": 0,
+        "minY": 0,
+        "maxX": 92,
+        "maxY": 96,
+        "widthMm": 92,
+        "heightMm": 96
+      },
       "outlineMm": [
+        [
+          5,
+          0
+        ],
+        [
+          87,
+          0
+        ],
+        [
+          92,
+          5
+        ],
+        [
+          92,
+          91
+        ],
+        [
+          87,
+          96
+        ],
+        [
+          5,
+          96
+        ],
+        [
+          0,
+          91
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "enclosureOutlineMm": [
         [
           5,
           0

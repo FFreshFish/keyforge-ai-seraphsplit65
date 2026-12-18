@@ -427,6 +427,23 @@ function architectBoard(boardSpec) {
     }
   });
 
+  // 8b. Standalone Celestial Halo RGB Ring (e.g., Magic Wand Rotary Controller with no key matrix)
+  if (hasRgb && keys.length === 0 && Array.isArray(p.haloLeds) && p.haloLeds.length > 0) {
+    p.haloLeds.forEach((led, idx) => {
+      const n = idx + 1;
+      const dinNet = idx === 0 ? 'RGB_DATA' : `RGB_CHAIN_${idx}`;
+      const doutNet = idx === p.haloLeds.length - 1 ? 'NC' : `RGB_CHAIN_${idx + 1}`;
+      addPart({
+        ref: `LED${n}`,
+        deviceKey: 'SK6812_MINI_E',
+        value: 'SK6812MINI-E',
+        block: 'RGB',
+        pins: { '1': 'VDD_RGB', '2': doutNet, '3': 'GND', '4': dinNet },
+        pcb: { xMm: led.x, yMm: led.y, angle: led.angle || 0 }
+      });
+    });
+  }
+
   // 9. Mounting Holes
   (p.mountingHoles || []).forEach((mh, idx) => {
     addPart({

@@ -52,22 +52,24 @@ def verify_wing_frame(raw: bytes) -> bool:
 
 
 def test_protocol_framing_and_crc():
-    left_frame = pack_wing_frame(1, 0x01, 42, 4050, 0x02, 0, 0, [0x04, 0x05])   # LShift + A + B
-    right_frame = pack_wing_frame(2, 0x01, 43, 3980, 0x00, 1, 0x00E9, [0x12])  # O + VolUp + CW
-    assert len(left_frame) == 32 and len(right_frame) == 32
+    left_frame = pack_wing_frame(1, 0x01, 42, 4050, 0x02, 0, 0, [0x04, 0x05])    # Left Wing: LShift + A + B
+    right_frame = pack_wing_frame(2, 0x01, 43, 3980, 0x00, 0, 0, [0x12, 0x2C])   # Right Wing: O + Merged Space
+    wand_frame = pack_wing_frame(4, 0x03, 44, 4110, 0x00, 1, 0x00E9, [])         # Standalone Magic Wand: VolUp + CW
+    assert len(left_frame) == 32 and len(right_frame) == 32 and len(wand_frame) == 32
     assert verify_wing_frame(left_frame), "Valid left frame failed CRC"
     assert verify_wing_frame(right_frame), "Valid right frame failed CRC"
+    assert verify_wing_frame(wand_frame), "Valid magic wand frame failed CRC"
 
     # Flip 1 bit in payload -> must reject
-    corrupted = bytearray(left_frame)
+    corrupted = bytearray(wand_frame)
     corrupted[18] ^= 0x01
     assert not verify_wing_frame(bytes(corrupted)), "Corrupted frame was not rejected!"
 
     # Merge left + right NKRO bitmaps
     merged_bitmap = bytes(a | b for a, b in zip(left_frame[14:30], right_frame[14:30]))
-    for code in (0x04, 0x05, 0x12):
+    for code in (0x04, 0x05, 0x12, 0x2C):
         assert merged_bitmap[code >> 3] & (1 << (code & 7)), f"Merged NKRO missing HID 0x{code:02X}"
-    print("[PASS] ESP-NOW 32-byte WingFrame packing, CRC16-CCITT corruption rejection, and split NKRO merge")
+    print("[PASS] ESP-NOW 4-Node WingFrame packing (Left/Right/MagicWand), CRC16-CCITT & split NKRO merge")
 
 
 def test_ec11_quadrature_decoder():
@@ -102,11 +104,12 @@ def test_ec11_quadrature_decoder():
 
 def test_netlist_pin_headers():
     expected_headers = [
-        ("keyforge_pins_left.h", 5, 7, 30, True, False),
-        ("keyforge_pins_right.h", 5, 9, 38, False, True),
-        ("keyforge_pins_dongle.h", 0, 0, 0, False, False),
+        ("keyforge_pins_left.h", 5, 7, 29, 29, True, False),
+        ("keyforge_pins_right.h", 5, 9, 37, 37, False, False),
+        ("keyforge_pins_wand.h", 0, 0, 0, 6, False, True),
+        ("keyforge_pins_dongle.h", 0, 0, 0, 0, False, False),
     ]
-    for fname, exp_r, exp_c, exp_k, exp_oled, exp_enc in expected_headers:
+    for fname, exp_r, exp_c, exp_k, exp_leds, exp_oled, exp_enc in expected_headers:
         p = INC_DIR / fname
         assert p.exists(), f"Missing generated pin header: {p}"
         txt = p.read_text(encoding="utf-8")
@@ -114,7 +117,8 @@ def test_netlist_pin_headers():
         rows = int(re.search(r"kMatrixRows\s*=\s*(\d+)", txt).group(1))
         cols = int(re.search(r"kMatrixCols\s*=\s*(\d+)", txt).group(1))
         keys = int(re.search(r"kKeyCount\s*=\s*(\d+)", txt).group(1))
-        assert (rows, cols, keys) == (exp_r, exp_c, exp_k), f"{fname} mismatch: {(rows, cols, keys)}"
+        leds = int(re.search(r"kRgbLedCount\s*=\s*(\d+)", txt).group(1))
+        assert (rows, cols, keys, leds) == (exp_r, exp_c, exp_k, exp_leds), f"{fname} mismatch: {(rows, cols, keys, leds)}"
 
         row_pins = [int(x.strip()) for x in re.search(r"kRowPins\[\d+\]\s*=\s*\{([^}]+)\}", txt).group(1).split(",") if int(x.strip()) >= 0]
         col_pins = [int(x.strip()) for x in re.search(r"kColPins\[\d+\]\s*=\s*\{([^}]+)\}", txt).group(1).split(",") if int(x.strip()) >= 0]
@@ -131,7 +135,7 @@ def test_netlist_pin_headers():
         enc_a = int(re.search(r"kPinEncA\s*=\s*(-?\d+)", txt).group(1))
         assert (oled_sda >= 0) == exp_oled, f"{fname}: OLED pin presence mismatch"
         assert (enc_a >= 0) == exp_enc, f"{fname}: EC11 pin presence mismatch"
-    print("[PASS] All 3 .epcb2 netlist-derived pin headers verified conflict-free & ESP32-S3-N16R8 safe")
+    print("[PASS] All 4 .epcb2 netlist-derived pin headers (Left/Right/MagicWand/Dongle) verified ESP32-S3-N16R8 safe")
 
 
 if __name__ == "__main__":

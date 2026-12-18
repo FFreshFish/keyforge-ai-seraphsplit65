@@ -1,0 +1,72 @@
+{
+  "name": "seraphsplit65-wand",
+  "owner_uuid": "0eae9bb11ad7140476feb10444941c80",
+  "creator_uuid": "0eae9bb11ad7140476feb10444941c80",
+  "created_at": "2026-12-17 22:15:00",
+  "updated_at": "2026-12-17 22:15:00",
+  "modifier_uuid": "0eae9bb11ad7140476feb10444941c80",
+  "content": "SeraphWand Standalone Magic Wand Wireless Rotary Knob (EC11 + 6-LED Star Halo)",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "7f7bd862495d2b0d": {
+        "uuid": "7f7bd862495d2b0d",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "7dcdb155ae37f628": {
+        "uuid": "7dcdb155ae37f628",
+        "name": "Schematic1",
+        "board": "7f7bd862495d2b0d",
+        "source": "",
+        "version": "1797516000000",
+        "updateTime": 1797516000000
+      }
+    },
+    "sheets": {
+      "3d0411fd5af126a3": {
+        "uuid": "3d0411fd5af126a3",
+        "title": "P1",
+        "schematic_uuid": "7dcdb155ae37f628",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797516000000",
+        "updateTime": 1797516000000
+      }
+    },
+    "pcbs": {
+      "2cb70073aad041e3": {
+        "uuid": "2cb70073aad041e3",
+        "title": "PCB1",
+        "board": "7f7bd862495d2b0d",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797516000000",
+        "updateTime": 1797516000000
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0eae9bb11ad7140476feb10444941c80"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

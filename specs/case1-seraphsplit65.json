@@ -1,12 +1,12 @@
 {
   "id": "case1-seraphsplit65",
-  "name": "SeraphSplit-65 天使之翼 · 少女感分体 65% 四模机械键盘 + 圣羽水晶 2.4G 接收器",
-  "description": "全新旗舰成品案例：严格左右镜像对称的多层羽片天使之翼外观（左翼 30 键 + 烟熏玻璃 OLED，右翼 38 键 + 玫瑰金光环 EC11 旋钮），珠光釉白陶瓷外甲 × 玫瑰金羽脉 × 樱粉/冰蓝半透羽尖光晕 + 4 层哑光白沉金 ENIG PCB + 圣羽水晶 2.4G USB 接收器，基于 ESP32-S3-WROOM-1 原生实现有线 USB-C / 蓝牙 BLE 5.0 / 2.4GHz ESP-NOW / WiFi WebUI+OTA 四模全无线连接。",
-  "connectivity": ["USB-C 1000Hz", "BLE 5.0 Multi-Host", "2.4GHz ESP-NOW Split+Dongle", "WiFi WebUI & OTA"],
+  "name": "SeraphSplit-65 天使之翼 · 少女感分体 65% 四模机械键盘 + 独立天使魔法棒无线旋钮 + 圣羽水晶 2.4G 接收器",
+  "description": "全新升级四板无线生态旗舰成品：严格左右镜像对称的多层羽片天使之翼主键盘（左翼 29 键单大空格 + 烟熏玻璃 OLED，右翼 37 键单大空格 + 纯净玫瑰金星芒饰徽，彻底剥离机身旋钮）+ 独立无线「SeraphWand 天使魔法棒旋钮控制器」（独立 ESP32-S3 + 顶冠星环 EC11 编码器 + 6 颗 SK6812 魔法光环 + 独立锂电 USB-C）+ 圣羽水晶 2.4G 四节点接收器；4 层哑光白沉金 ENIG PCB，支持有线 USB-C / BLE 5.0 / 2.4GHz ESP-NOW / WiFi WebUI+OTA 四模全无线协同。",
+  "connectivity": ["USB-C 1000Hz", "BLE 5.0 Multi-Host", "2.4GHz ESP-NOW 4-Node Mesh", "WiFi WebUI & OTA"],
   "boards": [
     {
       "id": "seraphsplit65-left",
-      "title": "SeraphSplit-65 Left Angel Wing (30 Keys + OLED)",
+      "title": "SeraphSplit-65 Left Angel Wing (29 Keys Merged Space + OLED)",
       "role": "keyboard_master",
       "shape": "angel_wing_left",
       "layers": 4,
@@ -19,20 +19,33 @@
     },
     {
       "id": "seraphsplit65-right",
-      "title": "SeraphSplit-65 Right Angel Wing (38 Keys + Rose-Gold EC11)",
+      "title": "SeraphSplit-65 Right Angel Wing (37 Keys Merged Space)",
       "role": "keyboard_slave",
       "shape": "angel_wing_right",
       "layers": 4,
       "hasBattery": true,
       "hasRgb": true,
       "hasOled": false,
-      "hasEncoder": true,
+      "hasEncoder": false,
       "connectivity": ["USB-C", "BLE 5.0", "2.4GHz ESP-NOW", "WiFi"],
       "firmwareHeaderOut": "firmware/include/keyforge_pins_right.h"
     },
     {
+      "id": "seraphsplit65-wand",
+      "title": "SeraphWand Standalone Magic Wand Wireless Rotary Knob (EC11 + 6-LED Star Halo)",
+      "role": "wand",
+      "shape": "angel_magic_wand",
+      "layers": 4,
+      "hasBattery": true,
+      "hasRgb": true,
+      "hasOled": false,
+      "hasEncoder": true,
+      "connectivity": ["USB-C", "BLE 5.0", "2.4GHz ESP-NOW"],
+      "firmwareHeaderOut": "firmware/include/keyforge_pins_wand.h"
+    },
+    {
       "id": "seraphsplit65-dongle",
-      "title": "SeraphSplit-65 Celestial Feather 2.4GHz USB Dongle",
+      "title": "SeraphSplit-65 Celestial Feather 2.4GHz 4-Node USB Dongle",
       "role": "dongle",
       "shape": "angel_feather_dongle",
       "layers": 4,

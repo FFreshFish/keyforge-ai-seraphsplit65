@@ -43,10 +43,11 @@ constexpr uint8_t kBroadcastPeer[6] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
 constexpr uint32_t kSleepTimeoutMs = 180000; // 3-minute idle light-sleep cutoff
 
 wingsplit::DebouncedMatrix gMatrix(pins::kMatrixRows, pins::kMatrixCols);
-wingsplit::Ec11Decoder gEncoder;
 wingsplit::TransportMode gMode = wingsplit::TransportMode::kRf24Dongle;
 wingsplit::WingFrame gRemoteSlaveFrame = {};
+wingsplit::WingFrame gRemoteWandFrame = {};
 volatile bool gRemoteSlaveUpdated = false;
+volatile bool gRemoteWandUpdated = false;
 
 USBHIDKeyboard gUsbKbd;
 Adafruit_NeoPixel gRgb(pins::kKeyCount, pins::kPinRgbData, NEO_GRB + NEO_KHZ800);
@@ -92,10 +93,14 @@ void onEspNowRecv(const uint8_t* /*mac*/, const uint8_t* data, int len) {
   wingsplit::WingFrame rx = {};
   memcpy(&rx, data, sizeof(rx));
   if (!wingsplit::validateFrame(rx)) return;
-  if (kMyRole == wingsplit::NodeRole::kLeftMaster &&
-      rx.role == static_cast<uint8_t>(wingsplit::NodeRole::kRightSlave)) {
-    gRemoteSlaveFrame = rx;
-    gRemoteSlaveUpdated = true;
+  if (kMyRole == wingsplit::NodeRole::kLeftMaster) {
+    if (rx.role == static_cast<uint8_t>(wingsplit::NodeRole::kRightSlave)) {
+      gRemoteSlaveFrame = rx;
+      gRemoteSlaveUpdated = true;
+    } else if (rx.role == static_cast<uint8_t>(wingsplit::NodeRole::kMagicWand)) {
+      gRemoteWandFrame = rx;
+      gRemoteWandUpdated = true;
+    }
   }
 }
 
@@ -200,12 +205,15 @@ void refreshOled() {
   gOled.setTextColor(SSD1306_WHITE);
   gOled.setTextSize(1);
   gOled.setCursor(0, 0);
-  gOled.println("WingSplit-65 Crispy");
+  gOled.println("SeraphSplit-65 Wings");
   gOled.drawLine(0, 11, 127, 11, SSD1306_WHITE);
   gOled.setCursor(0, 18);
   gOled.printf("MODE: %s\n", kModeLabels[static_cast<uint8_t>(gMode) % 6]);
   gOled.setCursor(0, 32);
-  gOled.printf("L:%u%%  R:%u%%\n", battPercent(gLocalBattMv), battPercent(gRemoteSlaveFrame.battMv));
+  gOled.printf("L:%u%% R:%u%% W:%u%%\n",
+    battPercent(gLocalBattMv),
+    battPercent(gRemoteSlaveFrame.battMv),
+    battPercent(gRemoteWandFrame.battMv));
   gOled.setCursor(0, 48);
   gOled.println(gWifiActive ? "AP: 192.168.4.1" : "Fn+1:USB 2:BLE 4:2.4G 5:WiFi");
   gOled.display();
@@ -266,13 +274,7 @@ void loop() {
     digitalWrite(pins::kColPins[c], HIGH);
   }
 
-  int8_t encDelta = 0;
-  if (pins::kPinEncA >= 0) {
-    encDelta = gEncoder.sample(digitalRead(pins::kPinEncA) == HIGH, digitalRead(pins::kPinEncB) == HIGH);
-    if (encDelta != 0) changed = true;
-  }
-
-  if (changed || gRemoteSlaveUpdated) {
+  if (changed || gRemoteSlaveUpdated || gRemoteWandUpdated) {
     gLastActivityMs = now;
     gLocalBattMv = readBatteryMv();
 
@@ -280,10 +282,11 @@ void loop() {
     local.role = static_cast<uint8_t>(kMyRole);
     local.type = static_cast<uint8_t>(wingsplit::PacketType::kKeyMatrixBitmap);
     local.battMv = gLocalBattMv;
-    local.encoderDelta = encDelta;
 
 #if defined(WINGSPLIT_ROLE_RIGHT_SLAVE)
-    const bool fnHeld = gMatrix.isPressed(4, 2);
+    // Right Wing row 4: SPC_R (col 0), FN_R (col 1), LEFT (2), DOWN (3), RGHT (4)
+    const bool fnHeld = gMatrix.isPressed(4, 1);
+    if (fnHeld) local.flags |= wingsplit::kFlagFnHeld;
     for (uint8_t r = 0; r < pins::kMatrixRows; ++r) {
       for (uint8_t c = 0; c < pins::kMatrixCols; ++c) {
         if (!gMatrix.isPressed(r, c)) continue;
@@ -296,7 +299,9 @@ void loop() {
     wingsplit::finalizeFrame(local);
     esp_now_send(kBroadcastPeer, reinterpret_cast<const uint8_t*>(&local), sizeof(local));
 #else
-    const bool fnHeld = gMatrix.isPressed(4, 4);
+    // Left Wing merged 3.25u SPC_L — Fn layer synced from Right Wing FN_R (or LCTRL+LALT chord)
+    const bool fnHeld = ((gRemoteSlaveFrame.flags & wingsplit::kFlagFnHeld) != 0) ||
+                        (gMatrix.isPressed(4, 0) && gMatrix.isPressed(4, 2));
     for (uint8_t r = 0; r < pins::kMatrixRows; ++r) {
       for (uint8_t c = 0; c < pins::kMatrixCols; ++c) {
         if (!gMatrix.isPressed(r, c)) continue;
@@ -311,6 +316,11 @@ void loop() {
       }
     }
     wingsplit::mergeNkroBitmaps(local, gRemoteSlaveFrame);
+    if (gRemoteWandUpdated) {
+      local.encoderDelta = gRemoteWandFrame.encoderDelta;
+      wingsplit::mergeNkroBitmaps(local, gRemoteWandFrame);
+      gRemoteWandUpdated = false;
+    }
     gRemoteSlaveUpdated = false;
     emitHidToHost(local);
     refreshOled();

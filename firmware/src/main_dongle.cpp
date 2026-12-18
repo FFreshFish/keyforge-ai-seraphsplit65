@@ -30,7 +30,8 @@ void onDongleEspNowRecv(const uint8_t* /*mac*/, const uint8_t* data, int len) {
     gCrcErrorCount++;
     return;
   }
-  if (rx.type == static_cast<uint8_t>(wingsplit::PacketType::kHidNkroReport)) {
+  if (rx.type == static_cast<uint8_t>(wingsplit::PacketType::kHidNkroReport) ||
+      rx.type == static_cast<uint8_t>(wingsplit::PacketType::kEncoderDelta)) {
     gPendingFrame = rx;
     gLastSeq = rx.seq;
     gRxPacketCount++;
@@ -49,7 +50,7 @@ void setup() {
     pinMode(keyforge_pins_dongle::kPinBootBtn, INPUT_PULLUP);
   }
 
-  USB.productName("WingSplit-65 2.4G Drumstick Receiver");
+  USB.productName("SeraphSplit-65 2.4G Feather Hub");
   USB.manufacturerName("KeyForge AI");
   USB.begin();
   gDongleHid.begin();

@@ -46,10 +46,11 @@ function main() {
   assert(genJson.ok === true, 'generate-all reported ok=false');
   console.log('[PASS] Step 1: keyforge/cli.js generate-all succeeded (Case 1 + Case 2 + Case 3)');
 
-  // 2. Validate all 5 clean .eprj3 projects
+  // 2. Validate all 6 clean .eprj3 projects (4 SeraphSplit-65 boards + Case 2 + Case 3 repaired)
   const cleanProjects = [
     path.join(ROOT, 'outputs/case1-seraphsplit65/seraphsplit65-left'),
     path.join(ROOT, 'outputs/case1-seraphsplit65/seraphsplit65-right'),
+    path.join(ROOT, 'outputs/case1-seraphsplit65/seraphsplit65-wand'),
     path.join(ROOT, 'outputs/case1-seraphsplit65/seraphsplit65-dongle'),
     path.join(ROOT, 'outputs/case2-crispypad12/crispypad12'),
     path.join(ROOT, 'outputs/case3-eco-fault-heal/stage3_repaired_verified')
@@ -73,7 +74,7 @@ function main() {
   assert(c3Report.stage3_closed_loop_repair.remainingErrors === 0, 'Case 3 repair left unresolved errors');
   console.log('[PASS] Step 3: Case 3 ECO preserved switches, caught all 4 fault classes (7 errors), and self-healed to 0 errors');
 
-  // 4. Verify all 7 binary STL files + PBR GLB assembly
+  // 4. Verify all 9 binary STL files (Angel Wings + Rectangular Plates + Magic Wand + Feather Dongle) + PBR GLB
   const cadDir = path.join(ROOT, 'outputs/case1-seraphsplit65/cad');
   const stlFiles = [
     'seraphsplit65-left_bottom_case.stl',
@@ -82,6 +83,8 @@ function main() {
     'seraphsplit65-right_bottom_case.stl',
     'seraphsplit65-right_top_shell.stl',
     'seraphsplit65-right_switch_plate.stl',
+    'seraphsplit65-wand_scepter_shell.stl',
+    'seraphsplit65-wand_star_dial.stl',
     'seraphsplit65-dongle_feather_shell.stl'
   ];
   let totalTris = 0;
@@ -90,14 +93,16 @@ function main() {
   }
   const glbPath = path.join(cadDir, 'SeraphSplit65_AngelWings.glb');
   assert(fs.existsSync(glbPath) && fs.readFileSync(glbPath).readUInt32LE(0) === 0x46546C67, 'Invalid or missing SeraphSplit65_AngelWings.glb');
-  console.log(`[PASS] Step 4: All ${stlFiles.length} Angel Wing binary STL meshes (${totalTris} triangles) + PBR GLB verified`);
+  console.log(`[PASS] Step 4: All ${stlFiles.length} Angel Wing + Magic Wand binary STL meshes (${totalTris} triangles) + PBR GLB verified`);
 
-  // 5. Verify BOM & CPL CSV files exist
+  // 5. Verify BOM & CPL CSV files exist (4 SeraphSplit-65 boards + Case 2 = 10 CSVs)
   const mfgFiles = [
     'outputs/case1-seraphsplit65/manufacturing/seraphsplit65-left_BOM.csv',
     'outputs/case1-seraphsplit65/manufacturing/seraphsplit65-left_CPL.csv',
     'outputs/case1-seraphsplit65/manufacturing/seraphsplit65-right_BOM.csv',
     'outputs/case1-seraphsplit65/manufacturing/seraphsplit65-right_CPL.csv',
+    'outputs/case1-seraphsplit65/manufacturing/seraphsplit65-wand_BOM.csv',
+    'outputs/case1-seraphsplit65/manufacturing/seraphsplit65-wand_CPL.csv',
     'outputs/case1-seraphsplit65/manufacturing/seraphsplit65-dongle_BOM.csv',
     'outputs/case1-seraphsplit65/manufacturing/seraphsplit65-dongle_CPL.csv',
     'outputs/case2-crispypad12/manufacturing/crispypad12_BOM.csv',

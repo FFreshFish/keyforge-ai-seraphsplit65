@@ -15,7 +15,11 @@ enum class NodeRole : uint8_t {
   kLeftMaster = 1,
   kRightSlave = 2,
   kDongleRx   = 3,
+  kMagicWand  = 4,
 };
+
+constexpr uint8_t kFlagCharging = 0x01;
+constexpr uint8_t kFlagFnHeld   = 0x10;
 
 enum class PacketType : uint8_t {
   kKeyMatrixBitmap = 0x01,

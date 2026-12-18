@@ -1,6 +1,6 @@
 {
   "specId": "case1-seraphsplit65",
-  "name": "SeraphSplit-65 天使之翼 · 少女感分体 65% 四模机械键盘 + 圣羽水晶 2.4G 接收器",
+  "name": "SeraphSplit-65 天使之翼 · 少女感分体 65% 四模机械键盘 + 独立天使魔法棒无线旋钮 + 圣羽水晶 2.4G 接收器",
   "boards": [
     {
       "boardId": "seraphsplit65-left",
@@ -13,19 +13,19 @@
         "errors": [],
         "warnings": [],
         "stats": {
-          "components": 127,
-          "nets": 95,
-          "tracks": 88,
+          "components": 124,
+          "nets": 93,
+          "tracks": 85,
           "rfKeepoutLayers": 4,
-          "outlineVertices": 153
+          "outlineVertices": 9
         }
       },
-      "bomUniqueLines": 55,
-      "totalComponents": 127,
+      "bomUniqueLines": 54,
+      "totalComponents": 124,
       "matrix": {
         "rows": 5,
         "cols": 7,
-        "keyCount": 30
+        "keyCount": 29
       },
       "gpioMap": {
         "rows": [
@@ -70,19 +70,19 @@
         "errors": [],
         "warnings": [],
         "stats": {
-          "components": 152,
-          "nets": 114,
-          "tracks": 110,
+          "components": 145,
+          "nets": 109,
+          "tracks": 107,
           "rfKeepoutLayers": 4,
-          "outlineVertices": 153
+          "outlineVertices": 9
         }
       },
-      "bomUniqueLines": 62,
-      "totalComponents": 152,
+      "bomUniqueLines": 60,
+      "totalComponents": 145,
       "matrix": {
         "rows": 5,
         "cols": 9,
-        "keyCount": 38
+        "keyCount": 37
       },
       "gpioMap": {
         "rows": [
@@ -110,12 +110,55 @@
         "chgStat": "IO2",
         "oledSda": null,
         "oledScl": null,
-        "encA": "IO14",
-        "encB": "IO21",
-        "encSw": "IO38",
-        "rgbData": "IO39",
-        "rgbPwrEn": "IO40",
-        "statLed": "IO41"
+        "encA": null,
+        "encB": null,
+        "encSw": null,
+        "rgbData": "IO14",
+        "rgbPwrEn": "IO21",
+        "statLed": "IO38"
+      }
+    },
+    {
+      "boardId": "seraphsplit65-wand",
+      "projectDir": "F:\\AI\\PCB\\outputs\\case1-seraphsplit65\\seraphsplit65-wand",
+      "indexFile": "F:\\AI\\PCB\\outputs\\case1-seraphsplit65\\seraphsplit65-wand\\seraphsplit65-wand.eprj3",
+      "svgPreview": "F:\\AI\\PCB\\outputs\\case1-seraphsplit65\\previews\\seraphsplit65-wand_pcb.svg",
+      "firmwareHeader": "F:\\AI\\PCB\\firmware\\include\\keyforge_pins_wand.h",
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "stats": {
+          "components": 44,
+          "nets": 30,
+          "tracks": 10,
+          "rfKeepoutLayers": 4,
+          "outlineVertices": 9
+        }
+      },
+      "bomUniqueLines": 23,
+      "totalComponents": 44,
+      "matrix": {
+        "rows": 0,
+        "cols": 0,
+        "keyCount": 0
+      },
+      "gpioMap": {
+        "rows": [],
+        "cols": [],
+        "usbDn": "IO19_DN",
+        "usbDp": "IO20_DP",
+        "boot": "IO0",
+        "vbatAdc": "IO1",
+        "chgStat": "IO2",
+        "oledSda": null,
+        "oledScl": null,
+        "encA": "IO12",
+        "encB": "IO13",
+        "encSw": "IO14",
+        "rgbData": "IO21",
+        "rgbPwrEn": "IO38",
+        "statLed": "IO39"
       }
     },
     {
@@ -133,7 +176,7 @@
           "nets": 13,
           "tracks": 8,
           "rfKeepoutLayers": 4,
-          "outlineVertices": 105
+          "outlineVertices": 9
         }
       },
       "bomUniqueLines": 12,
