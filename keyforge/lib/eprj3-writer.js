@@ -376,12 +376,13 @@ function buildPcbPreamble(v, rng) {
     ruleState: 'DEFAULT',
     ruleContext: { unit: 'mm', minRadius: 9.8425, defRadius: 12.0079, maxRadius: 196.8504, minInner: 5.9055, defInner: 6.0039, maxInner: 124.0157 }
   }, '["RULE","RADIUS","viaSize"]', rng);
+  const isAngel = v.shape && v.shape.startsWith('angel_');
   b.add('D3_ATTRIBUTE', {
-    materials: 'substrate_black',
+    materials: isAngel ? 'substrate_white' : 'substrate_black',
     silkTechnology: 'standardSilk',
-    backgroundColor: '#09090B',
-    boardColor: 'black',  // Matte Obsidian Black + ENIG Immersion Gold luxury aesthetic!
-    sprayColor: 'gold',   // ENIG Immersion Gold finish!
+    backgroundColor: isAngel ? '#0D101B' : '#09090B',
+    boardColor: isAngel ? 'white' : 'black', // Snow Matte White + Immersion Gold ENIG for Angel Wings!
+    sprayColor: 'gold',
     layerExpose: 0,
     substrateHeight: 0
   }, 'D3_ATTRIBUTE', rng);
@@ -685,7 +686,8 @@ function writeEprj3Project(arch, outDir) {
 
   const pcb = buildPcbPreamble({
     client, uuid: pcbUuid, ms, title: pcbTitle, boardUuid,
-    layers: arch.layers, netList, outlinePathMil: arch.geometry.outlinePathMil
+    layers: arch.layers, netList, outlinePathMil: arch.geometry.outlinePathMil,
+    shape: arch.shape
   }, rng);
 
   // RF Antenna Keepout REGIONs across Top, Bottom, and Inner planes

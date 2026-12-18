@@ -9,3 +9,4 @@ __pycache__/
 build/
 .vscode/
 outputs/**/.tmp/
+backups/

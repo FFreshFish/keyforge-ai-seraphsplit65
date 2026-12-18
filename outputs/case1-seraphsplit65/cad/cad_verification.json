@@ -1,0 +1,99 @@
+{
+  "projectId": "case1-seraphsplit65",
+  "theme": "maiden_angel_wings",
+  "meshes": [
+    {
+      "file": "seraphsplit65-left_bottom_case.stl",
+      "boardId": "seraphsplit65-left",
+      "triangles": 6080,
+      "degenerateTriangles": 0,
+      "sizeMm": [
+        270.29,
+        174.86,
+        27.8
+      ],
+      "surfaceAreaMm2": 110118.7
+    },
+    {
+      "file": "seraphsplit65-left_top_shell.stl",
+      "boardId": "seraphsplit65-left",
+      "triangles": 5472,
+      "degenerateTriangles": 0,
+      "sizeMm": [
+        269.86,
+        174.49,
+        21.87
+      ],
+      "surfaceAreaMm2": 37401.9
+    },
+    {
+      "file": "seraphsplit65-left_switch_plate.stl",
+      "boardId": "seraphsplit65-left",
+      "triangles": 3264,
+      "degenerateTriangles": 0,
+      "sizeMm": [
+        257.48,
+        162.58,
+        1.5
+      ],
+      "surfaceAreaMm2": 26891.9
+    },
+    {
+      "file": "seraphsplit65-right_bottom_case.stl",
+      "boardId": "seraphsplit65-right",
+      "triangles": 6080,
+      "degenerateTriangles": 0,
+      "sizeMm": [
+        270.29,
+        174.86,
+        27.8
+      ],
+      "surfaceAreaMm2": 110118.7
+    },
+    {
+      "file": "seraphsplit65-right_top_shell.stl",
+      "boardId": "seraphsplit65-right",
+      "triangles": 5472,
+      "degenerateTriangles": 0,
+      "sizeMm": [
+        269.86,
+        174.49,
+        21.87
+      ],
+      "surfaceAreaMm2": 37402.0
+    },
+    {
+      "file": "seraphsplit65-right_switch_plate.stl",
+      "boardId": "seraphsplit65-right",
+      "triangles": 3648,
+      "degenerateTriangles": 0,
+      "sizeMm": [
+        257.48,
+        162.58,
+        1.5
+      ],
+      "surfaceAreaMm2": 31076.8
+    },
+    {
+      "file": "seraphsplit65-dongle_feather_shell.stl",
+      "boardId": "seraphsplit65-dongle",
+      "triangles": 3744,
+      "degenerateTriangles": 0,
+      "sizeMm": [
+        70.13,
+        30.58,
+        12.0
+      ],
+      "surfaceAreaMm2": 8940.6
+    }
+  ],
+  "glbAssembly": {
+    "file": "SeraphSplit65_AngelWings.glb",
+    "sizeBytes": 3081000,
+    "materialGroups": 27
+  },
+  "renders": [
+    "outputs\\case1-seraphsplit65\\previews\\pcb_angel_wings_hd.png",
+    "outputs\\case1-seraphsplit65\\cad\\SeraphSplit65_AngelWings.glb"
+  ]
+}

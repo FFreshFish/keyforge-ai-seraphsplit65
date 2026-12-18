@@ -8,10 +8,11 @@
   },
   "scripts": {
     "generate:all": "node keyforge/cli.js generate-all",
-    "case1": "node keyforge/cli.js generate --spec specs/case1-wingsplit65.json --out outputs/case1-wingsplit65",
+    "case1": "node keyforge/cli.js generate --spec specs/case1-seraphsplit65.json --out outputs/case1-seraphsplit65",
+    "case1:crispy": "node keyforge/cli.js generate --spec specs/case1-wingsplit65.json --out outputs/case1-wingsplit65",
     "case2": "node keyforge/cli.js generate --spec specs/case2-crispypad12.json --out outputs/case2-crispypad12",
     "case3": "node keyforge/cli.js eco-demo --spec specs/case3-eco-fault-heal.json --out outputs/case3-eco-fault-heal",
-    "cad:case1": "python keyforge/cad/generate_wing_enclosure.py --meta outputs/case1-wingsplit65/geometry_manifest.json --out outputs/case1-wingsplit65/cad",
+    "cad:case1": "python keyforge/cad/generate_angel_enclosure.py --meta outputs/case1-seraphsplit65/geometry_manifest.json --out outputs/case1-seraphsplit65/cad",
     "verify": "node tests/run_all_tests.js",
     "eda:detect": "node keyforge/cli.js eda-detect",
     "eval:models": "node keyforge/cli.js eval-models --out outputs/model-eval-report.json",

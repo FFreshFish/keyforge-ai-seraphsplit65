@@ -48,9 +48,9 @@ function main() {
 
   // 2. Validate all 5 clean .eprj3 projects
   const cleanProjects = [
-    path.join(ROOT, 'outputs/case1-wingsplit65/wingsplit65-left'),
-    path.join(ROOT, 'outputs/case1-wingsplit65/wingsplit65-right'),
-    path.join(ROOT, 'outputs/case1-wingsplit65/wingsplit65-dongle'),
+    path.join(ROOT, 'outputs/case1-seraphsplit65/seraphsplit65-left'),
+    path.join(ROOT, 'outputs/case1-seraphsplit65/seraphsplit65-right'),
+    path.join(ROOT, 'outputs/case1-seraphsplit65/seraphsplit65-dongle'),
     path.join(ROOT, 'outputs/case2-crispypad12/crispypad12'),
     path.join(ROOT, 'outputs/case3-eco-fault-heal/stage3_repaired_verified')
   ];
@@ -73,31 +73,33 @@ function main() {
   assert(c3Report.stage3_closed_loop_repair.remainingErrors === 0, 'Case 3 repair left unresolved errors');
   console.log('[PASS] Step 3: Case 3 ECO preserved switches, caught all 4 fault classes (7 errors), and self-healed to 0 errors');
 
-  // 4. Verify all 7 binary STL files
-  const cadDir = path.join(ROOT, 'outputs/case1-wingsplit65/cad');
+  // 4. Verify all 7 binary STL files + PBR GLB assembly
+  const cadDir = path.join(ROOT, 'outputs/case1-seraphsplit65/cad');
   const stlFiles = [
-    'wingsplit65-left_bottom_case.stl',
-    'wingsplit65-left_top_shell.stl',
-    'wingsplit65-left_switch_plate.stl',
-    'wingsplit65-right_bottom_case.stl',
-    'wingsplit65-right_top_shell.stl',
-    'wingsplit65-right_switch_plate.stl',
-    'wingsplit65-dongle_drumstick_shell.stl'
+    'seraphsplit65-left_bottom_case.stl',
+    'seraphsplit65-left_top_shell.stl',
+    'seraphsplit65-left_switch_plate.stl',
+    'seraphsplit65-right_bottom_case.stl',
+    'seraphsplit65-right_top_shell.stl',
+    'seraphsplit65-right_switch_plate.stl',
+    'seraphsplit65-dongle_feather_shell.stl'
   ];
   let totalTris = 0;
   for (const f of stlFiles) {
     totalTris += checkBinaryStl(path.join(cadDir, f));
   }
-  console.log(`[PASS] Step 4: All ${stlFiles.length} binary STL meshes passed strict binary geometry validation (${totalTris} triangles total)`);
+  const glbPath = path.join(cadDir, 'SeraphSplit65_AngelWings.glb');
+  assert(fs.existsSync(glbPath) && fs.readFileSync(glbPath).readUInt32LE(0) === 0x46546C67, 'Invalid or missing SeraphSplit65_AngelWings.glb');
+  console.log(`[PASS] Step 4: All ${stlFiles.length} Angel Wing binary STL meshes (${totalTris} triangles) + PBR GLB verified`);
 
   // 5. Verify BOM & CPL CSV files exist
   const mfgFiles = [
-    'outputs/case1-wingsplit65/manufacturing/wingsplit65-left_BOM.csv',
-    'outputs/case1-wingsplit65/manufacturing/wingsplit65-left_CPL.csv',
-    'outputs/case1-wingsplit65/manufacturing/wingsplit65-right_BOM.csv',
-    'outputs/case1-wingsplit65/manufacturing/wingsplit65-right_CPL.csv',
-    'outputs/case1-wingsplit65/manufacturing/wingsplit65-dongle_BOM.csv',
-    'outputs/case1-wingsplit65/manufacturing/wingsplit65-dongle_CPL.csv',
+    'outputs/case1-seraphsplit65/manufacturing/seraphsplit65-left_BOM.csv',
+    'outputs/case1-seraphsplit65/manufacturing/seraphsplit65-left_CPL.csv',
+    'outputs/case1-seraphsplit65/manufacturing/seraphsplit65-right_BOM.csv',
+    'outputs/case1-seraphsplit65/manufacturing/seraphsplit65-right_CPL.csv',
+    'outputs/case1-seraphsplit65/manufacturing/seraphsplit65-dongle_BOM.csv',
+    'outputs/case1-seraphsplit65/manufacturing/seraphsplit65-dongle_CPL.csv',
     'outputs/case2-crispypad12/manufacturing/crispypad12_BOM.csv',
     'outputs/case2-crispypad12/manufacturing/crispypad12_CPL.csv'
   ];

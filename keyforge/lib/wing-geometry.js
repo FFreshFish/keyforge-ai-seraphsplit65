@@ -160,6 +160,62 @@ function buildKeyRows(rowSpecs, originXmm, topRowYmm) {
   return keys;
 }
 
+function buildSymmetricAngelWingOutlineMm(side) {
+  // Authoritative bilateral mirror-symmetric Maiden Angel Wing silhouette:
+  // Graceful arched upper wing crest + 4 cascading tapered primary feather plumes
+  // along the outer wing flank, leaving clean clearance for 65% MX keys + OLED/EC11.
+  const W_REF = 268.0;
+  const rightCtrl = [
+    [14, 18],      // Inner-bottom soft curve
+    [64, 10],      // Lower palm arch
+    [128, 10],     // Mid-lower belly
+    [186, 13],     // Under arrow cluster
+    [224, 24],     // Feather Plume 4 (delicate lower tip)
+    [214, 40],     // Subtle feather notch 3-4
+    [244, 62],     // Feather Plume 3 (lower-mid sweeping tip)
+    [224, 80],     // Subtle feather notch 2-3
+    [258, 108],    // Feather Plume 2 (upper-mid sweeping tip)
+    [234, 128],    // Subtle feather notch 1-2
+    [268, 166],    // Feather Plume 1 (iconic primary upper wingtip apex!)
+    [238, 174],    // Upper wingtip curved leading edge
+    [188, 160],    // Graceful arched shoulder above ESP32-S3 / EC11
+    [126, 152],    // Upper mid-wing crest
+    [58, 148],     // Inner-top arch
+    [16, 136],     // Inner split upper corner
+    [9, 98],       // Delicate concave inner wing waist
+    [14, 62],      // Gentle inner S-curve
+    [9, 34]        // Inner lower curve
+  ];
+
+  // Smooth Catmull-Rom interpolation (zero bumpy food noise — silky ceramic feather elegance!)
+  const smoothRight = sampleClosedCatmullRom(rightCtrl, 8);
+  if (side === 'right') {
+    return smoothRight;
+  }
+  return smoothRight.map(([x, y]) => [Number((W_REF - x).toFixed(2)), y]).reverse();
+}
+
+function buildAngelFeatherDongleOutlineMm() {
+  // Graceful miniature Angel Feather charm outline (~64mm x 28mm):
+  // Sleek quill stem at -X (USB-C) flaring into a delicate notched feather vane at +X
+  const ctrl = [
+    [2, 10],
+    [14, 9],
+    [26, 4],
+    [42, 2],
+    [54, 6],
+    [49, 10],     // Subtle feather vane notch
+    [64, 15],     // Delicate pointed feather tip
+    [50, 22],
+    [36, 27],
+    [20, 24],
+    [12, 20],
+    [2, 20],
+    [0, 15]
+  ];
+  return sampleClosedCatmullRom(ctrl, 8);
+}
+
 function buildSymmetricSweptWingOutlineMm(side) {
   // Single authoritative sculptural swept crispy chicken-wing silhouette modeled
   // after the iconic sleek right-wing swept wingtip contour (width ~256mm, height ~168mm).
@@ -197,6 +253,146 @@ function buildSymmetricSweptWingOutlineMm(side) {
 
 function solveBoardGeometry(boardSpec) {
   const shape = boardSpec.shape || 'macropad_rounded';
+
+  if (shape === 'angel_wing_left') {
+    const rowSpecs = [
+      { keys: ['ESC', '1', '2', '3', '4', '5', '6'] },
+      { keys: [{ label: 'TAB', w: 1.5 }, 'Q', 'W', 'E', 'R', 'T'] },
+      { keys: [{ label: 'CAPS', w: 1.75 }, 'A', 'S', 'D', 'F', 'G'] },
+      { keys: [{ label: 'LSHFT', w: 2.25 }, 'Z', 'X', 'C', 'V', 'B'] },
+      {
+        keys: [
+          { label: 'LCTL', w: 1.25 },
+          { label: 'LGUI', w: 1.25 },
+          { label: 'LALT', w: 1.25 },
+          { label: 'SPC_L', w: 2.25 },
+          { label: 'FN_L', w: 1.0 }
+        ]
+      }
+    ];
+    const originX = 108.0;
+    const topRowY = 104.0;
+    const keys = buildKeyRows(rowSpecs, originX, topRowY);
+    const outlineMm = buildSymmetricAngelWingOutlineMm('left');
+
+    return {
+      shape,
+      side: 'left',
+      splayDeg: -10,
+      theme: 'angel',
+      outlineMm,
+      outlinePathMil: polyMmToEasyEdaPathMil(outlineMm),
+      bboxMm: polygonBBox(outlineMm),
+      keys,
+      placementsMm: {
+        mcu: { x: 96, y: 134, angle: 0 },
+        usb: { x: 160, y: 138, angle: 0 },
+        esd: { x: 160, y: 128, angle: 0 },
+        cc1: { x: 150, y: 132, angle: 90 },
+        cc2: { x: 170, y: 132, angle: 90 },
+        charger: { x: 184, y: 133, angle: 0 },
+        ldo: { x: 130, y: 132, angle: 0 },
+        pmosPwr: { x: 142, y: 126, angle: 0 },
+        schottky: { x: 174, y: 126, angle: 0 },
+        pmosRgb: { x: 122, y: 122, angle: 0 },
+        batt: { x: 204, y: 131, angle: 0 },
+        pwrSw: { x: 220, y: 129, angle: 0 },
+        rstBtn: { x: 74, y: 134, angle: 0 },
+        bootBtn: { x: 74, y: 124, angle: 0 },
+        oled: { x: 70, y: 104, angle: 0 },
+        statLed: { x: 148, y: 121, angle: 0 },
+        mountingHoles: [
+          { x: 72, y: 34 },
+          { x: 248, y: 28 },
+          { x: 34, y: 150 },
+          { x: 246, y: 120 }
+        ]
+      }
+    };
+  }
+
+  if (shape === 'angel_wing_right') {
+    const rowSpecs = [
+      { keys: ['7', '8', '9', '0', '-', '=', { label: 'BSPC', w: 2.0 }] },
+      { keys: ['Y', 'U', 'I', 'O', 'P', '[', ']', { label: '\\', w: 1.5 }, 'PGUP'] },
+      { keys: ['H', 'J', 'K', 'L', ';', '\'', { label: 'ENT', w: 2.25 }, 'PGDN'] },
+      { keys: ['N', 'M', ',', '.', '/', { label: 'RSHFT', w: 1.75 }, 'UP', 'END'] },
+      {
+        keys: [
+          { label: 'SPC_R', w: 2.75 },
+          'RALT',
+          'FN_R',
+          'LEFT',
+          'DOWN',
+          'RGHT'
+        ]
+      }
+    ];
+    const originX = 24.0;
+    const topRowY = 104.0;
+    const keys = buildKeyRows(rowSpecs, originX, topRowY);
+    const outlineMm = buildSymmetricAngelWingOutlineMm('right');
+
+    return {
+      shape,
+      side: 'right',
+      splayDeg: 10,
+      theme: 'angel',
+      outlineMm,
+      outlinePathMil: polyMmToEasyEdaPathMil(outlineMm),
+      bboxMm: polygonBBox(outlineMm),
+      keys,
+      placementsMm: {
+        mcu: { x: 172, y: 134, angle: 0 },
+        usb: { x: 108, y: 138, angle: 0 },
+        esd: { x: 108, y: 128, angle: 0 },
+        cc1: { x: 98, y: 132, angle: 90 },
+        cc2: { x: 118, y: 132, angle: 90 },
+        charger: { x: 84, y: 133, angle: 0 },
+        ldo: { x: 138, y: 132, angle: 0 },
+        pmosPwr: { x: 126, y: 126, angle: 0 },
+        schottky: { x: 94, y: 126, angle: 0 },
+        pmosRgb: { x: 146, y: 122, angle: 0 },
+        batt: { x: 64, y: 131, angle: 0 },
+        pwrSw: { x: 48, y: 129, angle: 0 },
+        rstBtn: { x: 194, y: 134, angle: 0 },
+        bootBtn: { x: 194, y: 124, angle: 0 },
+        encoder: { x: 198, y: 104, angle: 0 },
+        statLed: { x: 120, y: 121, angle: 0 },
+        mountingHoles: [
+          { x: 20, y: 28 },
+          { x: 196, y: 34 },
+          { x: 22, y: 120 },
+          { x: 234, y: 150 }
+        ]
+      }
+    };
+  }
+
+  if (shape === 'angel_feather_dongle') {
+    const outlineMm = buildAngelFeatherDongleOutlineMm();
+    return {
+      shape,
+      side: 'dongle',
+      splayDeg: 0,
+      theme: 'angel',
+      outlineMm,
+      outlinePathMil: polyMmToEasyEdaPathMil(outlineMm),
+      bboxMm: polygonBBox(outlineMm),
+      keys: [],
+      placementsMm: {
+        mcu: { x: 37, y: 15, angle: 270 },
+        usb: { x: 8, y: 15, angle: 90 },
+        esd: { x: 15, y: 15, angle: 0 },
+        cc1: { x: 14, y: 18.5, angle: 0 },
+        cc2: { x: 14, y: 11.5, angle: 0 },
+        ldo: { x: 26, y: 19, angle: 0 },
+        bootBtn: { x: 26, y: 11.5, angle: 0 },
+        statLed: { x: 21, y: 15, angle: 0 },
+        mountingHoles: []
+      }
+    };
+  }
 
   if (shape === 'chicken_wing_left') {
     // Left half of 65% Split (30 standard keys) inside EXACT MIRROR-SYMMETRIC swept chicken wing!

@@ -174,7 +174,7 @@ async function main() {
   }
 
   if (cmd === 'generate-all') {
-    const c1 = generateFromSpec(path.join(repoRoot, 'specs/case1-wingsplit65.json'), path.join(repoRoot, 'outputs/case1-wingsplit65'), repoRoot);
+    const c1 = generateFromSpec(path.join(repoRoot, 'specs/case1-seraphsplit65.json'), path.join(repoRoot, 'outputs/case1-seraphsplit65'), repoRoot);
     const c2 = generateFromSpec(path.join(repoRoot, 'specs/case2-crispypad12.json'), path.join(repoRoot, 'outputs/case2-crispypad12'), repoRoot);
     const c3Spec = JSON.parse(fs.readFileSync(path.join(repoRoot, 'specs/case3-eco-fault-heal.json'), 'utf8'));
     const c3 = runEcoAndSelfHealPipeline(c3Spec, path.join(repoRoot, 'outputs/case3-eco-fault-heal'));

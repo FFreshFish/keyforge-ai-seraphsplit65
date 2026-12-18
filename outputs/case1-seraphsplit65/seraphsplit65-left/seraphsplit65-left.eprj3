@@ -1,0 +1,72 @@
+{
+  "name": "seraphsplit65-left",
+  "owner_uuid": "3c097a8ec2da83e626d9629f22fa5311",
+  "creator_uuid": "3c097a8ec2da83e626d9629f22fa5311",
+  "created_at": "2026-12-17 22:15:00",
+  "updated_at": "2026-12-17 22:15:00",
+  "modifier_uuid": "3c097a8ec2da83e626d9629f22fa5311",
+  "content": "SeraphSplit-65 Left Angel Wing (30 Keys + OLED)",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "086b83d574cde572": {
+        "uuid": "086b83d574cde572",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "b88300c9bc4aa7b5": {
+        "uuid": "b88300c9bc4aa7b5",
+        "name": "Schematic1",
+        "board": "086b83d574cde572",
+        "source": "",
+        "version": "1797516000000",
+        "updateTime": 1797516000000
+      }
+    },
+    "sheets": {
+      "74256cac42ea0d7b": {
+        "uuid": "74256cac42ea0d7b",
+        "title": "P1",
+        "schematic_uuid": "b88300c9bc4aa7b5",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797516000000",
+        "updateTime": 1797516000000
+      }
+    },
+    "pcbs": {
+      "f08e29b49a9e07ad": {
+        "uuid": "f08e29b49a9e07ad",
+        "title": "PCB1",
+        "board": "086b83d574cde572",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797516000000",
+        "updateTime": 1797516000000
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "3c097a8ec2da83e626d9629f22fa5311"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}
