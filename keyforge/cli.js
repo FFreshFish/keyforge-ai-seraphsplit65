@@ -112,6 +112,23 @@ function generateFromSpec(specPath, outDir, repoRoot) {
       keys: arch.geometry.keys,
       placementsMm: arch.geometry.placementsMm,
       rfKeepout: arch.rfKeepout,
+      partsSummary: arch.parts.map((pt) => ({
+        ref: pt.ref,
+        deviceKey: pt.deviceKey,
+        value: pt.value,
+        xMm: pt.pcb.xMm,
+        yMm: pt.pcb.yMm,
+        angle: pt.pcb.angle || 0
+      })),
+      tracksMm: arch.tracks.map((tr) => ({
+        net: tr.net,
+        layerId: tr.layerId,
+        x1: Number((tr.startX / 39.37007874).toFixed(2)),
+        y1: Number((tr.startY / 39.37007874).toFixed(2)),
+        x2: Number((tr.endX / 39.37007874).toFixed(2)),
+        y2: Number((tr.endY / 39.37007874).toFixed(2)),
+        widthMil: tr.width
+      })),
       hasOled: Boolean(boardSpec.hasOled),
       hasEncoder: Boolean(boardSpec.hasEncoder),
       hasRgb: Boolean(boardSpec.hasRgb),

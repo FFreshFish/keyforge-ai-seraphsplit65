@@ -1123,6 +1123,2080 @@
           "maxY": 145.5
         }
       },
+      "partsSummary": [
+        {
+          "ref": "U1",
+          "deviceKey": "ESP32_S3_WROOM_1",
+          "value": "ESP32-S3-WROOM-1-N16R8",
+          "xMm": 114,
+          "yMm": 129,
+          "angle": 0
+        },
+        {
+          "ref": "J1",
+          "deviceKey": "TYPE_C_16P",
+          "value": "TYPE-C-31-M-12",
+          "xMm": 204,
+          "yMm": 136,
+          "angle": 0
+        },
+        {
+          "ref": "U2",
+          "deviceKey": "USBLC6_2SC6",
+          "value": "USBLC6-2SC6",
+          "xMm": 204,
+          "yMm": 126,
+          "angle": 0
+        },
+        {
+          "ref": "R1",
+          "deviceKey": "R0603",
+          "value": "5.1k",
+          "xMm": 194,
+          "yMm": 130,
+          "angle": 90
+        },
+        {
+          "ref": "R2",
+          "deviceKey": "R0603",
+          "value": "5.1k",
+          "xMm": 214,
+          "yMm": 130,
+          "angle": 90
+        },
+        {
+          "ref": "U4",
+          "deviceKey": "AP2112K_3V3",
+          "value": "AP2112K-3.3TRG1",
+          "xMm": 140,
+          "yMm": 128,
+          "angle": 0
+        },
+        {
+          "ref": "C1",
+          "deviceKey": "C0603",
+          "value": "10uF",
+          "xMm": 145,
+          "yMm": 132,
+          "angle": 0
+        },
+        {
+          "ref": "C3",
+          "deviceKey": "C0603",
+          "value": "10uF",
+          "xMm": 135,
+          "yMm": 132,
+          "angle": 0
+        },
+        {
+          "ref": "C4",
+          "deviceKey": "C0603",
+          "value": "100nF",
+          "xMm": 102,
+          "yMm": 123,
+          "angle": 0
+        },
+        {
+          "ref": "C5",
+          "deviceKey": "C0603",
+          "value": "1uF",
+          "xMm": 102,
+          "yMm": 119,
+          "angle": 0
+        },
+        {
+          "ref": "R6",
+          "deviceKey": "R0603",
+          "value": "10k",
+          "xMm": 102,
+          "yMm": 127,
+          "angle": 0
+        },
+        {
+          "ref": "R7",
+          "deviceKey": "R0603",
+          "value": "10k",
+          "xMm": 98,
+          "yMm": 119.5,
+          "angle": 0
+        },
+        {
+          "ref": "BTN_BOOT",
+          "deviceKey": "SW_TACT_2P",
+          "value": "BOOT",
+          "xMm": 98,
+          "yMm": 124,
+          "angle": 0
+        },
+        {
+          "ref": "BTN_RST",
+          "deviceKey": "SW_TACT_2P",
+          "value": "RESET",
+          "xMm": 98,
+          "yMm": 132,
+          "angle": 0
+        },
+        {
+          "ref": "R11",
+          "deviceKey": "R0603",
+          "value": "1k",
+          "xMm": 154,
+          "yMm": 120,
+          "angle": 0
+        },
+        {
+          "ref": "D_STAT",
+          "deviceKey": "LED0603",
+          "value": "AMBER_LED",
+          "xMm": 158,
+          "yMm": 120,
+          "angle": 0
+        },
+        {
+          "ref": "U3",
+          "deviceKey": "TP4056_CHARGER",
+          "value": "TP4056",
+          "xMm": 222,
+          "yMm": 128,
+          "angle": 0
+        },
+        {
+          "ref": "R3",
+          "deviceKey": "R0603",
+          "value": "2k",
+          "xMm": 217,
+          "yMm": 124,
+          "angle": 0
+        },
+        {
+          "ref": "R4",
+          "deviceKey": "R0603",
+          "value": "10k",
+          "xMm": 227,
+          "yMm": 124,
+          "angle": 0
+        },
+        {
+          "ref": "J2",
+          "deviceKey": "JST_PH_2P",
+          "value": "LIPO_3V7",
+          "xMm": 234,
+          "yMm": 124,
+          "angle": 0
+        },
+        {
+          "ref": "SW_PWR",
+          "deviceKey": "SW_SLIDE_SPDT",
+          "value": "PWR_SW",
+          "xMm": 242,
+          "yMm": 118,
+          "angle": 0
+        },
+        {
+          "ref": "D_PWR",
+          "deviceKey": "SS34_SCHOTTKY",
+          "value": "SS34",
+          "xMm": 214,
+          "yMm": 121,
+          "angle": 0
+        },
+        {
+          "ref": "Q1",
+          "deviceKey": "SI2301_PMOS",
+          "value": "SI2301",
+          "xMm": 150,
+          "yMm": 124,
+          "angle": 0
+        },
+        {
+          "ref": "R5",
+          "deviceKey": "R0603",
+          "value": "100k",
+          "xMm": 145.5,
+          "yMm": 124,
+          "angle": 0
+        },
+        {
+          "ref": "C2",
+          "deviceKey": "C0603",
+          "value": "10uF",
+          "xMm": 140,
+          "yMm": 123.5,
+          "angle": 0
+        },
+        {
+          "ref": "R8",
+          "deviceKey": "R0603",
+          "value": "100k",
+          "xMm": 229,
+          "yMm": 119.5,
+          "angle": 0
+        },
+        {
+          "ref": "R9",
+          "deviceKey": "R0603",
+          "value": "100k",
+          "xMm": 234,
+          "yMm": 119.5,
+          "angle": 0
+        },
+        {
+          "ref": "C6",
+          "deviceKey": "C0603",
+          "value": "100nF",
+          "xMm": 239,
+          "yMm": 119.5,
+          "angle": 0
+        },
+        {
+          "ref": "Q2",
+          "deviceKey": "SI2301_PMOS",
+          "value": "SI2301",
+          "xMm": 132,
+          "yMm": 120,
+          "angle": 0
+        },
+        {
+          "ref": "R10",
+          "deviceKey": "R0603",
+          "value": "10k",
+          "xMm": 127.5,
+          "yMm": 120,
+          "angle": 0
+        },
+        {
+          "ref": "DISP1",
+          "deviceKey": "OLED_096_I2C",
+          "value": "SSD1306_0.96_I2C",
+          "xMm": 174,
+          "yMm": 130,
+          "angle": 0
+        },
+        {
+          "ref": "R_SCL",
+          "deviceKey": "R0603",
+          "value": "4.7k",
+          "xMm": 169,
+          "yMm": 122.5,
+          "angle": 0
+        },
+        {
+          "ref": "R_SDA",
+          "deviceKey": "R0603",
+          "value": "4.7k",
+          "xMm": 179,
+          "yMm": 122.5,
+          "angle": 0
+        },
+        {
+          "ref": "SW1",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "ESC",
+          "xMm": 117.53,
+          "yMm": 104,
+          "angle": 0
+        },
+        {
+          "ref": "D1",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 123.73,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "LED1",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 117.53,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "SW2",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "1",
+          "xMm": 136.57,
+          "yMm": 104,
+          "angle": 0
+        },
+        {
+          "ref": "D2",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 142.77,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "LED2",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 136.57,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "SW3",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "2",
+          "xMm": 155.63,
+          "yMm": 104,
+          "angle": 0
+        },
+        {
+          "ref": "D3",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 161.83,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "LED3",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 155.63,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "SW4",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "3",
+          "xMm": 174.68,
+          "yMm": 104,
+          "angle": 0
+        },
+        {
+          "ref": "D4",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 180.88,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "LED4",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 174.68,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "SW5",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "4",
+          "xMm": 193.73,
+          "yMm": 104,
+          "angle": 0
+        },
+        {
+          "ref": "D5",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 199.93,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "LED5",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 193.73,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "SW6",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "5",
+          "xMm": 212.78,
+          "yMm": 104,
+          "angle": 0
+        },
+        {
+          "ref": "D6",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 218.98,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "LED6",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 212.78,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "SW7",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "6",
+          "xMm": 231.82,
+          "yMm": 104,
+          "angle": 0
+        },
+        {
+          "ref": "D7",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 238.02,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "LED7",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 231.82,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "SW8",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "TAB",
+          "xMm": 122.29,
+          "yMm": 84.95,
+          "angle": 0
+        },
+        {
+          "ref": "D8",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 128.49,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "LED8",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 122.29,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "SW9",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "Q",
+          "xMm": 146.1,
+          "yMm": 84.95,
+          "angle": 0
+        },
+        {
+          "ref": "D9",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 152.3,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "LED9",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 146.1,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "SW10",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "W",
+          "xMm": 165.15,
+          "yMm": 84.95,
+          "angle": 0
+        },
+        {
+          "ref": "D10",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 171.35,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "LED10",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 165.15,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "SW11",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "E",
+          "xMm": 184.2,
+          "yMm": 84.95,
+          "angle": 0
+        },
+        {
+          "ref": "D11",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 190.4,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "LED11",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 184.2,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "SW12",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "R",
+          "xMm": 203.25,
+          "yMm": 84.95,
+          "angle": 0
+        },
+        {
+          "ref": "D12",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 209.45,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "LED12",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 203.25,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "SW13",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "T",
+          "xMm": 222.3,
+          "yMm": 84.95,
+          "angle": 0
+        },
+        {
+          "ref": "D13",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 228.5,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "LED13",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 222.3,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "SW14",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "CAPS",
+          "xMm": 124.67,
+          "yMm": 65.9,
+          "angle": 0
+        },
+        {
+          "ref": "D14",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 130.87,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "LED14",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 124.67,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "SW15",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "A",
+          "xMm": 150.86,
+          "yMm": 65.9,
+          "angle": 0
+        },
+        {
+          "ref": "D15",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 157.06,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "LED15",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 150.86,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "SW16",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "S",
+          "xMm": 169.91,
+          "yMm": 65.9,
+          "angle": 0
+        },
+        {
+          "ref": "D16",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 176.11,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "LED16",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 169.91,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "SW17",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "D",
+          "xMm": 188.96,
+          "yMm": 65.9,
+          "angle": 0
+        },
+        {
+          "ref": "D17",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 195.16,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "LED17",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 188.96,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "SW18",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "F",
+          "xMm": 208.01,
+          "yMm": 65.9,
+          "angle": 0
+        },
+        {
+          "ref": "D18",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 214.21,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "LED18",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 208.01,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "SW19",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "G",
+          "xMm": 227.06,
+          "yMm": 65.9,
+          "angle": 0
+        },
+        {
+          "ref": "D19",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 233.26,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "LED19",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 227.06,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "SW20",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "LSHFT",
+          "xMm": 129.43,
+          "yMm": 46.85,
+          "angle": 0
+        },
+        {
+          "ref": "D20",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 135.63,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "STAB_LSHFT",
+          "deviceKey": "STAB_MX_2U",
+          "value": "2U_STAB",
+          "xMm": 129.43,
+          "yMm": 46.85,
+          "angle": 0
+        },
+        {
+          "ref": "LED20",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 129.43,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "SW21",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "Z",
+          "xMm": 160.39,
+          "yMm": 46.85,
+          "angle": 0
+        },
+        {
+          "ref": "D21",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 166.59,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "LED21",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 160.39,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "SW22",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "X",
+          "xMm": 179.44,
+          "yMm": 46.85,
+          "angle": 0
+        },
+        {
+          "ref": "D22",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 185.64,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "LED22",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 179.44,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "SW23",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "C",
+          "xMm": 198.49,
+          "yMm": 46.85,
+          "angle": 0
+        },
+        {
+          "ref": "D23",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 204.69,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "LED23",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 198.49,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "SW24",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "V",
+          "xMm": 217.54,
+          "yMm": 46.85,
+          "angle": 0
+        },
+        {
+          "ref": "D24",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 223.74,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "LED24",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 217.54,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "SW25",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "B",
+          "xMm": 236.59,
+          "yMm": 46.85,
+          "angle": 0
+        },
+        {
+          "ref": "D25",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 242.79,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "LED25",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 236.59,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "SW26",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "LCTL",
+          "xMm": 119.91,
+          "yMm": 27.8,
+          "angle": 0
+        },
+        {
+          "ref": "D26",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 126.11,
+          "yMm": 22.6,
+          "angle": 0
+        },
+        {
+          "ref": "LED26",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 119.91,
+          "yMm": 22.6,
+          "angle": 0
+        },
+        {
+          "ref": "SW27",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "LGUI",
+          "xMm": 143.72,
+          "yMm": 27.8,
+          "angle": 0
+        },
+        {
+          "ref": "D27",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 149.92,
+          "yMm": 22.6,
+          "angle": 0
+        },
+        {
+          "ref": "LED27",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 143.72,
+          "yMm": 22.6,
+          "angle": 0
+        },
+        {
+          "ref": "SW28",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "LALT",
+          "xMm": 167.53,
+          "yMm": 27.8,
+          "angle": 0
+        },
+        {
+          "ref": "D28",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 173.73,
+          "yMm": 22.6,
+          "angle": 0
+        },
+        {
+          "ref": "LED28",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 167.53,
+          "yMm": 22.6,
+          "angle": 0
+        },
+        {
+          "ref": "SW29",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "SPC_L",
+          "xMm": 210.39,
+          "yMm": 27.8,
+          "angle": 0
+        },
+        {
+          "ref": "D29",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 216.59,
+          "yMm": 22.6,
+          "angle": 0
+        },
+        {
+          "ref": "STAB_SPCL",
+          "deviceKey": "STAB_MX_3U",
+          "value": "3U_STAB",
+          "xMm": 210.39,
+          "yMm": 27.8,
+          "angle": 0
+        },
+        {
+          "ref": "LED29",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 210.39,
+          "yMm": 22.6,
+          "angle": 0
+        },
+        {
+          "ref": "H1",
+          "deviceKey": "MOUNT_M25",
+          "value": "M2.5_GND",
+          "xMm": 98,
+          "yMm": 22,
+          "angle": 0
+        },
+        {
+          "ref": "H2",
+          "deviceKey": "MOUNT_M25",
+          "value": "M2.5_GND",
+          "xMm": 242,
+          "yMm": 22,
+          "angle": 0
+        },
+        {
+          "ref": "H3",
+          "deviceKey": "MOUNT_M25",
+          "value": "M2.5_GND",
+          "xMm": 98,
+          "yMm": 114,
+          "angle": 0
+        },
+        {
+          "ref": "H4",
+          "deviceKey": "MOUNT_M25",
+          "value": "M2.5_GND",
+          "xMm": 242,
+          "yMm": 112,
+          "angle": 0
+        }
+      ],
+      "tracksMm": [
+        {
+          "net": "USB_DP_RAW",
+          "layerId": 1,
+          "x1": 203.25,
+          "y1": 133.2,
+          "x2": 203.05,
+          "y2": 124.7,
+          "widthMil": 8
+        },
+        {
+          "net": "USB_DN_RAW",
+          "layerId": 1,
+          "x1": 203.75,
+          "y1": 133.2,
+          "x2": 204.95,
+          "y2": 124.7,
+          "widthMil": 8
+        },
+        {
+          "net": "USB_DP",
+          "layerId": 1,
+          "x1": 203.05,
+          "y1": 127.3,
+          "x2": 105.25,
+          "y2": 117.29,
+          "widthMil": 8
+        },
+        {
+          "net": "USB_DN",
+          "layerId": 1,
+          "x1": 204.95,
+          "y1": 127.3,
+          "x2": 105.25,
+          "y2": 118.56,
+          "widthMil": 8
+        },
+        {
+          "net": "USB_CC1",
+          "layerId": 1,
+          "x1": 202.25,
+          "y1": 133.2,
+          "x2": 194,
+          "y2": 130,
+          "widthMil": 10
+        },
+        {
+          "net": "USB_CC2",
+          "layerId": 1,
+          "x1": 205.75,
+          "y1": 133.2,
+          "x2": 214,
+          "y2": 130,
+          "widthMil": 10
+        },
+        {
+          "net": "3V3",
+          "layerId": 1,
+          "x1": 139.05,
+          "y1": 129.3,
+          "x2": 105.25,
+          "y2": 132.53,
+          "widthMil": 20
+        },
+        {
+          "net": "VBUS",
+          "layerId": 1,
+          "x1": 201.6,
+          "y1": 133.2,
+          "x2": 204,
+          "y2": 127.3,
+          "widthMil": 20
+        },
+        {
+          "net": "VBUS",
+          "layerId": 1,
+          "x1": 204,
+          "y1": 127.3,
+          "x2": 223.9,
+          "y2": 125.4,
+          "widthMil": 20
+        },
+        {
+          "net": "VBAT_RAW",
+          "layerId": 1,
+          "x1": 223.9,
+          "y1": 130.6,
+          "x2": 233,
+          "y2": 124,
+          "widthMil": 20
+        },
+        {
+          "net": "ROW_0",
+          "layerId": 2,
+          "x1": 122.13,
+          "y1": 98.8,
+          "x2": 141.17,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_0",
+          "layerId": 2,
+          "x1": 141.17,
+          "y1": 98.8,
+          "x2": 160.23,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_0",
+          "layerId": 2,
+          "x1": 160.23,
+          "y1": 98.8,
+          "x2": 179.28,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_0",
+          "layerId": 2,
+          "x1": 179.28,
+          "y1": 98.8,
+          "x2": 198.33,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_0",
+          "layerId": 2,
+          "x1": 198.33,
+          "y1": 98.8,
+          "x2": 217.38,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_0",
+          "layerId": 2,
+          "x1": 217.38,
+          "y1": 98.8,
+          "x2": 236.42,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_1",
+          "layerId": 2,
+          "x1": 126.89,
+          "y1": 79.75,
+          "x2": 150.7,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_1",
+          "layerId": 2,
+          "x1": 150.7,
+          "y1": 79.75,
+          "x2": 169.75,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_1",
+          "layerId": 2,
+          "x1": 169.75,
+          "y1": 79.75,
+          "x2": 188.8,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_1",
+          "layerId": 2,
+          "x1": 188.8,
+          "y1": 79.75,
+          "x2": 207.85,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_1",
+          "layerId": 2,
+          "x1": 207.85,
+          "y1": 79.75,
+          "x2": 226.9,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_2",
+          "layerId": 2,
+          "x1": 129.27,
+          "y1": 60.7,
+          "x2": 155.46,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_2",
+          "layerId": 2,
+          "x1": 155.46,
+          "y1": 60.7,
+          "x2": 174.51,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_2",
+          "layerId": 2,
+          "x1": 174.51,
+          "y1": 60.7,
+          "x2": 193.56,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_2",
+          "layerId": 2,
+          "x1": 193.56,
+          "y1": 60.7,
+          "x2": 212.61,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_2",
+          "layerId": 2,
+          "x1": 212.61,
+          "y1": 60.7,
+          "x2": 231.66,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_3",
+          "layerId": 2,
+          "x1": 134.03,
+          "y1": 41.65,
+          "x2": 164.99,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_3",
+          "layerId": 2,
+          "x1": 164.99,
+          "y1": 41.65,
+          "x2": 184.04,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_3",
+          "layerId": 2,
+          "x1": 184.04,
+          "y1": 41.65,
+          "x2": 203.09,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_3",
+          "layerId": 2,
+          "x1": 203.09,
+          "y1": 41.65,
+          "x2": 222.14,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_3",
+          "layerId": 2,
+          "x1": 222.14,
+          "y1": 41.65,
+          "x2": 241.19,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_4",
+          "layerId": 2,
+          "x1": 124.51,
+          "y1": 22.6,
+          "x2": 148.32,
+          "y2": 22.6,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_4",
+          "layerId": 2,
+          "x1": 148.32,
+          "y1": 22.6,
+          "x2": 172.13,
+          "y2": 22.6,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_4",
+          "layerId": 2,
+          "x1": 172.13,
+          "y1": 22.6,
+          "x2": 214.99,
+          "y2": 22.6,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_0",
+          "layerId": 1,
+          "x1": 110.68,
+          "y1": 106.54,
+          "x2": 115.44,
+          "y2": 87.49,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_0",
+          "layerId": 1,
+          "x1": 115.44,
+          "y1": 87.49,
+          "x2": 117.82,
+          "y2": 68.44,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_0",
+          "layerId": 1,
+          "x1": 117.82,
+          "y1": 68.44,
+          "x2": 122.58,
+          "y2": 49.39,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_0",
+          "layerId": 1,
+          "x1": 122.58,
+          "y1": 49.39,
+          "x2": 113.06,
+          "y2": 30.34,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_1",
+          "layerId": 1,
+          "x1": 129.72,
+          "y1": 106.54,
+          "x2": 139.25,
+          "y2": 87.49,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_1",
+          "layerId": 1,
+          "x1": 139.25,
+          "y1": 87.49,
+          "x2": 144.01,
+          "y2": 68.44,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_1",
+          "layerId": 1,
+          "x1": 144.01,
+          "y1": 68.44,
+          "x2": 153.54,
+          "y2": 49.39,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_1",
+          "layerId": 1,
+          "x1": 153.54,
+          "y1": 49.39,
+          "x2": 136.87,
+          "y2": 30.34,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_2",
+          "layerId": 1,
+          "x1": 148.78,
+          "y1": 106.54,
+          "x2": 158.3,
+          "y2": 87.49,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_2",
+          "layerId": 1,
+          "x1": 158.3,
+          "y1": 87.49,
+          "x2": 163.06,
+          "y2": 68.44,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_2",
+          "layerId": 1,
+          "x1": 163.06,
+          "y1": 68.44,
+          "x2": 172.59,
+          "y2": 49.39,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_2",
+          "layerId": 1,
+          "x1": 172.59,
+          "y1": 49.39,
+          "x2": 160.68,
+          "y2": 30.34,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_3",
+          "layerId": 1,
+          "x1": 167.83,
+          "y1": 106.54,
+          "x2": 177.35,
+          "y2": 87.49,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_3",
+          "layerId": 1,
+          "x1": 177.35,
+          "y1": 87.49,
+          "x2": 182.11,
+          "y2": 68.44,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_3",
+          "layerId": 1,
+          "x1": 182.11,
+          "y1": 68.44,
+          "x2": 191.64,
+          "y2": 49.39,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_3",
+          "layerId": 1,
+          "x1": 191.64,
+          "y1": 49.39,
+          "x2": 203.54,
+          "y2": 30.34,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_4",
+          "layerId": 1,
+          "x1": 186.88,
+          "y1": 106.54,
+          "x2": 196.4,
+          "y2": 87.49,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_4",
+          "layerId": 1,
+          "x1": 196.4,
+          "y1": 87.49,
+          "x2": 201.16,
+          "y2": 68.44,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_4",
+          "layerId": 1,
+          "x1": 201.16,
+          "y1": 68.44,
+          "x2": 210.69,
+          "y2": 49.39,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_5",
+          "layerId": 1,
+          "x1": 205.93,
+          "y1": 106.54,
+          "x2": 215.45,
+          "y2": 87.49,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_5",
+          "layerId": 1,
+          "x1": 215.45,
+          "y1": 87.49,
+          "x2": 220.21,
+          "y2": 68.44,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_5",
+          "layerId": 1,
+          "x1": 220.21,
+          "y1": 68.44,
+          "x2": 229.74,
+          "y2": 49.39,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_1",
+          "layerId": 1,
+          "x1": 123.11,
+          "y1": 109.08,
+          "x2": 125.33,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_2",
+          "layerId": 1,
+          "x1": 142.15,
+          "y1": 109.08,
+          "x2": 144.37,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_3",
+          "layerId": 1,
+          "x1": 161.21,
+          "y1": 109.08,
+          "x2": 163.43,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_4",
+          "layerId": 1,
+          "x1": 180.26,
+          "y1": 109.08,
+          "x2": 182.48,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_5",
+          "layerId": 1,
+          "x1": 199.31,
+          "y1": 109.08,
+          "x2": 201.53,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_6",
+          "layerId": 1,
+          "x1": 218.36,
+          "y1": 109.08,
+          "x2": 220.58,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_7",
+          "layerId": 1,
+          "x1": 237.4,
+          "y1": 109.08,
+          "x2": 239.62,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_8",
+          "layerId": 1,
+          "x1": 127.87,
+          "y1": 90.03,
+          "x2": 130.09,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_9",
+          "layerId": 1,
+          "x1": 151.68,
+          "y1": 90.03,
+          "x2": 153.9,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_10",
+          "layerId": 1,
+          "x1": 170.73,
+          "y1": 90.03,
+          "x2": 172.95,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_11",
+          "layerId": 1,
+          "x1": 189.78,
+          "y1": 90.03,
+          "x2": 192,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_12",
+          "layerId": 1,
+          "x1": 208.83,
+          "y1": 90.03,
+          "x2": 211.05,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_13",
+          "layerId": 1,
+          "x1": 227.88,
+          "y1": 90.03,
+          "x2": 230.1,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_14",
+          "layerId": 1,
+          "x1": 130.25,
+          "y1": 70.98,
+          "x2": 132.47,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_15",
+          "layerId": 1,
+          "x1": 156.44,
+          "y1": 70.98,
+          "x2": 158.66,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_16",
+          "layerId": 1,
+          "x1": 175.49,
+          "y1": 70.98,
+          "x2": 177.71,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_17",
+          "layerId": 1,
+          "x1": 194.54,
+          "y1": 70.98,
+          "x2": 196.76,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_18",
+          "layerId": 1,
+          "x1": 213.59,
+          "y1": 70.98,
+          "x2": 215.81,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_19",
+          "layerId": 1,
+          "x1": 232.64,
+          "y1": 70.98,
+          "x2": 234.86,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_20",
+          "layerId": 1,
+          "x1": 135.01,
+          "y1": 51.93,
+          "x2": 137.23,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_21",
+          "layerId": 1,
+          "x1": 165.97,
+          "y1": 51.93,
+          "x2": 168.19,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_22",
+          "layerId": 1,
+          "x1": 185.02,
+          "y1": 51.93,
+          "x2": 187.24,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_23",
+          "layerId": 1,
+          "x1": 204.07,
+          "y1": 51.93,
+          "x2": 206.29,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_24",
+          "layerId": 1,
+          "x1": 223.12,
+          "y1": 51.93,
+          "x2": 225.34,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_25",
+          "layerId": 1,
+          "x1": 242.17,
+          "y1": 51.93,
+          "x2": 244.39,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_26",
+          "layerId": 1,
+          "x1": 125.49,
+          "y1": 32.88,
+          "x2": 127.71,
+          "y2": 22.6,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_27",
+          "layerId": 1,
+          "x1": 149.3,
+          "y1": 32.88,
+          "x2": 151.52,
+          "y2": 22.6,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_28",
+          "layerId": 1,
+          "x1": 173.11,
+          "y1": 32.88,
+          "x2": 175.33,
+          "y2": 22.6,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_29",
+          "layerId": 1,
+          "x1": 215.97,
+          "y1": 32.88,
+          "x2": 218.19,
+          "y2": 22.6,
+          "widthMil": 10
+        },
+        {
+          "net": "OLED_SCL",
+          "layerId": 1,
+          "x1": 175.27,
+          "y1": 126.5,
+          "x2": 169,
+          "y2": 122.5,
+          "widthMil": 8
+        },
+        {
+          "net": "OLED_SDA",
+          "layerId": 1,
+          "x1": 177.81,
+          "y1": 126.5,
+          "x2": 179,
+          "y2": 122.5,
+          "widthMil": 8
+        },
+        {
+          "net": "CHG_PROG",
+          "layerId": 1,
+          "x1": 220.1,
+          "y1": 125.4,
+          "x2": 217,
+          "y2": 124,
+          "widthMil": 8
+        },
+        {
+          "net": "CHG_STAT",
+          "layerId": 1,
+          "x1": 222.64,
+          "y1": 130.6,
+          "x2": 227,
+          "y2": 124,
+          "widthMil": 8
+        },
+        {
+          "net": "VBAT_ADC",
+          "layerId": 1,
+          "x1": 229,
+          "y1": 119.5,
+          "x2": 239,
+          "y2": 119.5,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_1",
+          "layerId": 2,
+          "x1": 117.53,
+          "y1": 98.8,
+          "x2": 136.57,
+          "y2": 98.8,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_2",
+          "layerId": 2,
+          "x1": 136.57,
+          "y1": 98.8,
+          "x2": 155.63,
+          "y2": 98.8,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_3",
+          "layerId": 2,
+          "x1": 155.63,
+          "y1": 98.8,
+          "x2": 174.68,
+          "y2": 98.8,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_4",
+          "layerId": 2,
+          "x1": 174.68,
+          "y1": 98.8,
+          "x2": 193.73,
+          "y2": 98.8,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_5",
+          "layerId": 2,
+          "x1": 193.73,
+          "y1": 98.8,
+          "x2": 212.78,
+          "y2": 98.8,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_6",
+          "layerId": 2,
+          "x1": 212.78,
+          "y1": 98.8,
+          "x2": 231.82,
+          "y2": 98.8,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_7",
+          "layerId": 2,
+          "x1": 231.82,
+          "y1": 98.8,
+          "x2": 122.29,
+          "y2": 79.75,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_8",
+          "layerId": 2,
+          "x1": 122.29,
+          "y1": 79.75,
+          "x2": 146.1,
+          "y2": 79.75,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_9",
+          "layerId": 2,
+          "x1": 146.1,
+          "y1": 79.75,
+          "x2": 165.15,
+          "y2": 79.75,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_10",
+          "layerId": 2,
+          "x1": 165.15,
+          "y1": 79.75,
+          "x2": 184.2,
+          "y2": 79.75,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_11",
+          "layerId": 2,
+          "x1": 184.2,
+          "y1": 79.75,
+          "x2": 203.25,
+          "y2": 79.75,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_12",
+          "layerId": 2,
+          "x1": 203.25,
+          "y1": 79.75,
+          "x2": 222.3,
+          "y2": 79.75,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_13",
+          "layerId": 2,
+          "x1": 222.3,
+          "y1": 79.75,
+          "x2": 124.67,
+          "y2": 60.7,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_14",
+          "layerId": 2,
+          "x1": 124.67,
+          "y1": 60.7,
+          "x2": 150.86,
+          "y2": 60.7,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_15",
+          "layerId": 2,
+          "x1": 150.86,
+          "y1": 60.7,
+          "x2": 169.91,
+          "y2": 60.7,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_16",
+          "layerId": 2,
+          "x1": 169.91,
+          "y1": 60.7,
+          "x2": 188.96,
+          "y2": 60.7,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_17",
+          "layerId": 2,
+          "x1": 188.96,
+          "y1": 60.7,
+          "x2": 208.01,
+          "y2": 60.7,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_18",
+          "layerId": 2,
+          "x1": 208.01,
+          "y1": 60.7,
+          "x2": 227.06,
+          "y2": 60.7,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_19",
+          "layerId": 2,
+          "x1": 227.06,
+          "y1": 60.7,
+          "x2": 129.43,
+          "y2": 41.65,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_20",
+          "layerId": 2,
+          "x1": 129.43,
+          "y1": 41.65,
+          "x2": 160.39,
+          "y2": 41.65,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_21",
+          "layerId": 2,
+          "x1": 160.39,
+          "y1": 41.65,
+          "x2": 179.44,
+          "y2": 41.65,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_22",
+          "layerId": 2,
+          "x1": 179.44,
+          "y1": 41.65,
+          "x2": 198.49,
+          "y2": 41.65,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_23",
+          "layerId": 2,
+          "x1": 198.49,
+          "y1": 41.65,
+          "x2": 217.54,
+          "y2": 41.65,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_24",
+          "layerId": 2,
+          "x1": 217.54,
+          "y1": 41.65,
+          "x2": 236.59,
+          "y2": 41.65,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_25",
+          "layerId": 2,
+          "x1": 236.59,
+          "y1": 41.65,
+          "x2": 119.91,
+          "y2": 22.6,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_26",
+          "layerId": 2,
+          "x1": 119.91,
+          "y1": 22.6,
+          "x2": 143.72,
+          "y2": 22.6,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_27",
+          "layerId": 2,
+          "x1": 143.72,
+          "y1": 22.6,
+          "x2": 167.53,
+          "y2": 22.6,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_28",
+          "layerId": 2,
+          "x1": 167.53,
+          "y1": 22.6,
+          "x2": 210.39,
+          "y2": 22.6,
+          "widthMil": 8
+        }
+      ],
       "hasOled": true,
       "hasEncoder": false,
       "hasRgb": true,
@@ -2326,6 +4400,2508 @@
           "maxY": 145.5
         }
       },
+      "partsSummary": [
+        {
+          "ref": "U1",
+          "deviceKey": "ESP32_S3_WROOM_1",
+          "value": "ESP32-S3-WROOM-1-N16R8",
+          "xMm": 184,
+          "yMm": 129,
+          "angle": 0
+        },
+        {
+          "ref": "J1",
+          "deviceKey": "TYPE_C_16P",
+          "value": "TYPE-C-31-M-12",
+          "xMm": 108,
+          "yMm": 136,
+          "angle": 0
+        },
+        {
+          "ref": "U2",
+          "deviceKey": "USBLC6_2SC6",
+          "value": "USBLC6-2SC6",
+          "xMm": 108,
+          "yMm": 126,
+          "angle": 0
+        },
+        {
+          "ref": "R1",
+          "deviceKey": "R0603",
+          "value": "5.1k",
+          "xMm": 98,
+          "yMm": 130,
+          "angle": 90
+        },
+        {
+          "ref": "R2",
+          "deviceKey": "R0603",
+          "value": "5.1k",
+          "xMm": 118,
+          "yMm": 130,
+          "angle": 90
+        },
+        {
+          "ref": "U4",
+          "deviceKey": "AP2112K_3V3",
+          "value": "AP2112K-3.3TRG1",
+          "xMm": 146,
+          "yMm": 128,
+          "angle": 0
+        },
+        {
+          "ref": "C1",
+          "deviceKey": "C0603",
+          "value": "10uF",
+          "xMm": 151,
+          "yMm": 132,
+          "angle": 0
+        },
+        {
+          "ref": "C3",
+          "deviceKey": "C0603",
+          "value": "10uF",
+          "xMm": 141,
+          "yMm": 132,
+          "angle": 0
+        },
+        {
+          "ref": "C4",
+          "deviceKey": "C0603",
+          "value": "100nF",
+          "xMm": 172,
+          "yMm": 123,
+          "angle": 0
+        },
+        {
+          "ref": "C5",
+          "deviceKey": "C0603",
+          "value": "1uF",
+          "xMm": 172,
+          "yMm": 119,
+          "angle": 0
+        },
+        {
+          "ref": "R6",
+          "deviceKey": "R0603",
+          "value": "10k",
+          "xMm": 172,
+          "yMm": 127,
+          "angle": 0
+        },
+        {
+          "ref": "R7",
+          "deviceKey": "R0603",
+          "value": "10k",
+          "xMm": 202,
+          "yMm": 119.5,
+          "angle": 0
+        },
+        {
+          "ref": "BTN_BOOT",
+          "deviceKey": "SW_TACT_2P",
+          "value": "BOOT",
+          "xMm": 202,
+          "yMm": 124,
+          "angle": 0
+        },
+        {
+          "ref": "BTN_RST",
+          "deviceKey": "SW_TACT_2P",
+          "value": "RESET",
+          "xMm": 202,
+          "yMm": 132,
+          "angle": 0
+        },
+        {
+          "ref": "R11",
+          "deviceKey": "R0603",
+          "value": "1k",
+          "xMm": 124,
+          "yMm": 120,
+          "angle": 0
+        },
+        {
+          "ref": "D_STAT",
+          "deviceKey": "LED0603",
+          "value": "AMBER_LED",
+          "xMm": 128,
+          "yMm": 120,
+          "angle": 0
+        },
+        {
+          "ref": "U3",
+          "deviceKey": "TP4056_CHARGER",
+          "value": "TP4056",
+          "xMm": 84,
+          "yMm": 128,
+          "angle": 0
+        },
+        {
+          "ref": "R3",
+          "deviceKey": "R0603",
+          "value": "2k",
+          "xMm": 79,
+          "yMm": 124,
+          "angle": 0
+        },
+        {
+          "ref": "R4",
+          "deviceKey": "R0603",
+          "value": "10k",
+          "xMm": 89,
+          "yMm": 124,
+          "angle": 0
+        },
+        {
+          "ref": "J2",
+          "deviceKey": "JST_PH_2P",
+          "value": "LIPO_3V7",
+          "xMm": 64,
+          "yMm": 126,
+          "angle": 0
+        },
+        {
+          "ref": "SW_PWR",
+          "deviceKey": "SW_SLIDE_SPDT",
+          "value": "PWR_SW",
+          "xMm": 46,
+          "yMm": 124,
+          "angle": 0
+        },
+        {
+          "ref": "D_PWR",
+          "deviceKey": "SS34_SCHOTTKY",
+          "value": "SS34",
+          "xMm": 94,
+          "yMm": 121,
+          "angle": 0
+        },
+        {
+          "ref": "Q1",
+          "deviceKey": "SI2301_PMOS",
+          "value": "SI2301",
+          "xMm": 136,
+          "yMm": 124,
+          "angle": 0
+        },
+        {
+          "ref": "R5",
+          "deviceKey": "R0603",
+          "value": "100k",
+          "xMm": 131.5,
+          "yMm": 124,
+          "angle": 0
+        },
+        {
+          "ref": "C2",
+          "deviceKey": "C0603",
+          "value": "10uF",
+          "xMm": 146,
+          "yMm": 123.5,
+          "angle": 0
+        },
+        {
+          "ref": "R8",
+          "deviceKey": "R0603",
+          "value": "100k",
+          "xMm": 59,
+          "yMm": 121.5,
+          "angle": 0
+        },
+        {
+          "ref": "R9",
+          "deviceKey": "R0603",
+          "value": "100k",
+          "xMm": 64,
+          "yMm": 121.5,
+          "angle": 0
+        },
+        {
+          "ref": "C6",
+          "deviceKey": "C0603",
+          "value": "100nF",
+          "xMm": 69,
+          "yMm": 121.5,
+          "angle": 0
+        },
+        {
+          "ref": "Q2",
+          "deviceKey": "SI2301_PMOS",
+          "value": "SI2301",
+          "xMm": 156,
+          "yMm": 120,
+          "angle": 0
+        },
+        {
+          "ref": "R10",
+          "deviceKey": "R0603",
+          "value": "10k",
+          "xMm": 151.5,
+          "yMm": 120,
+          "angle": 0
+        },
+        {
+          "ref": "SW1",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "7",
+          "xMm": 33.52,
+          "yMm": 104,
+          "angle": 0
+        },
+        {
+          "ref": "D1",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 39.72,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "LED1",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 33.52,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "SW2",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "8",
+          "xMm": 52.58,
+          "yMm": 104,
+          "angle": 0
+        },
+        {
+          "ref": "D2",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 58.78,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "LED2",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 52.58,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "SW3",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "9",
+          "xMm": 71.63,
+          "yMm": 104,
+          "angle": 0
+        },
+        {
+          "ref": "D3",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 77.83,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "LED3",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 71.63,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "SW4",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "0",
+          "xMm": 90.67,
+          "yMm": 104,
+          "angle": 0
+        },
+        {
+          "ref": "D4",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 96.87,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "LED4",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 90.67,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "SW5",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "-",
+          "xMm": 109.73,
+          "yMm": 104,
+          "angle": 0
+        },
+        {
+          "ref": "D5",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 115.93,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "LED5",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 109.73,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "SW6",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "=",
+          "xMm": 128.78,
+          "yMm": 104,
+          "angle": 0
+        },
+        {
+          "ref": "D6",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 134.98,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "LED6",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 128.78,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "SW7",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "BSPC",
+          "xMm": 157.35,
+          "yMm": 104,
+          "angle": 0
+        },
+        {
+          "ref": "D7",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 163.55,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "STAB_BSPC",
+          "deviceKey": "STAB_MX_2U",
+          "value": "2U_STAB",
+          "xMm": 157.35,
+          "yMm": 104,
+          "angle": 0
+        },
+        {
+          "ref": "LED7",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 157.35,
+          "yMm": 98.8,
+          "angle": 0
+        },
+        {
+          "ref": "SW8",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "Y",
+          "xMm": 33.52,
+          "yMm": 84.95,
+          "angle": 0
+        },
+        {
+          "ref": "D8",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 39.72,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "LED8",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 33.52,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "SW9",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "U",
+          "xMm": 52.58,
+          "yMm": 84.95,
+          "angle": 0
+        },
+        {
+          "ref": "D9",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 58.78,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "LED9",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 52.58,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "SW10",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "I",
+          "xMm": 71.63,
+          "yMm": 84.95,
+          "angle": 0
+        },
+        {
+          "ref": "D10",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 77.83,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "LED10",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 71.63,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "SW11",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "O",
+          "xMm": 90.67,
+          "yMm": 84.95,
+          "angle": 0
+        },
+        {
+          "ref": "D11",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 96.87,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "LED11",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 90.67,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "SW12",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "P",
+          "xMm": 109.73,
+          "yMm": 84.95,
+          "angle": 0
+        },
+        {
+          "ref": "D12",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 115.93,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "LED12",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 109.73,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "SW13",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "[",
+          "xMm": 128.78,
+          "yMm": 84.95,
+          "angle": 0
+        },
+        {
+          "ref": "D13",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 134.98,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "LED13",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 128.78,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "SW14",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "]",
+          "xMm": 147.82,
+          "yMm": 84.95,
+          "angle": 0
+        },
+        {
+          "ref": "D14",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 154.02,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "LED14",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 147.82,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "SW15",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "\\",
+          "xMm": 171.64,
+          "yMm": 84.95,
+          "angle": 0
+        },
+        {
+          "ref": "D15",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 177.84,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "LED15",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 171.64,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "SW16",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "PGUP",
+          "xMm": 195.45,
+          "yMm": 84.95,
+          "angle": 0
+        },
+        {
+          "ref": "D16",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 201.65,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "LED16",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 195.45,
+          "yMm": 79.75,
+          "angle": 0
+        },
+        {
+          "ref": "SW17",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "H",
+          "xMm": 33.52,
+          "yMm": 65.9,
+          "angle": 0
+        },
+        {
+          "ref": "D17",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 39.72,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "LED17",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 33.52,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "SW18",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "J",
+          "xMm": 52.58,
+          "yMm": 65.9,
+          "angle": 0
+        },
+        {
+          "ref": "D18",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 58.78,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "LED18",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 52.58,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "SW19",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "K",
+          "xMm": 71.63,
+          "yMm": 65.9,
+          "angle": 0
+        },
+        {
+          "ref": "D19",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 77.83,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "LED19",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 71.63,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "SW20",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "L",
+          "xMm": 90.67,
+          "yMm": 65.9,
+          "angle": 0
+        },
+        {
+          "ref": "D20",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 96.87,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "LED20",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 90.67,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "SW21",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": ";",
+          "xMm": 109.73,
+          "yMm": 65.9,
+          "angle": 0
+        },
+        {
+          "ref": "D21",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 115.93,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "LED21",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 109.73,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "SW22",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "'",
+          "xMm": 128.78,
+          "yMm": 65.9,
+          "angle": 0
+        },
+        {
+          "ref": "D22",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 134.98,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "LED22",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 128.78,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "SW23",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "ENT",
+          "xMm": 159.73,
+          "yMm": 65.9,
+          "angle": 0
+        },
+        {
+          "ref": "D23",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 165.93,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "STAB_ENT",
+          "deviceKey": "STAB_MX_2U",
+          "value": "2U_STAB",
+          "xMm": 159.73,
+          "yMm": 65.9,
+          "angle": 0
+        },
+        {
+          "ref": "LED23",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 159.73,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "SW24",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "PGDN",
+          "xMm": 190.69,
+          "yMm": 65.9,
+          "angle": 0
+        },
+        {
+          "ref": "D24",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 196.89,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "LED24",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 190.69,
+          "yMm": 60.7,
+          "angle": 0
+        },
+        {
+          "ref": "SW25",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "N",
+          "xMm": 33.52,
+          "yMm": 46.85,
+          "angle": 0
+        },
+        {
+          "ref": "D25",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 39.72,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "LED25",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 33.52,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "SW26",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "M",
+          "xMm": 52.58,
+          "yMm": 46.85,
+          "angle": 0
+        },
+        {
+          "ref": "D26",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 58.78,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "LED26",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 52.58,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "SW27",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": ",",
+          "xMm": 71.63,
+          "yMm": 46.85,
+          "angle": 0
+        },
+        {
+          "ref": "D27",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 77.83,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "LED27",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 71.63,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "SW28",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": ".",
+          "xMm": 90.67,
+          "yMm": 46.85,
+          "angle": 0
+        },
+        {
+          "ref": "D28",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 96.87,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "LED28",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 90.67,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "SW29",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "/",
+          "xMm": 109.73,
+          "yMm": 46.85,
+          "angle": 0
+        },
+        {
+          "ref": "D29",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 115.93,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "LED29",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 109.73,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "SW30",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "RSHFT",
+          "xMm": 135.92,
+          "yMm": 46.85,
+          "angle": 0
+        },
+        {
+          "ref": "D30",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 142.12,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "LED30",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 135.92,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "SW31",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "UP",
+          "xMm": 162.11,
+          "yMm": 46.85,
+          "angle": 0
+        },
+        {
+          "ref": "D31",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 168.31,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "LED31",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 162.11,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "SW32",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "END",
+          "xMm": 181.16,
+          "yMm": 46.85,
+          "angle": 0
+        },
+        {
+          "ref": "D32",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 187.36,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "LED32",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 181.16,
+          "yMm": 41.65,
+          "angle": 0
+        },
+        {
+          "ref": "SW33",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "SPC_R",
+          "xMm": 59.72,
+          "yMm": 27.8,
+          "angle": 0
+        },
+        {
+          "ref": "D33",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 65.92,
+          "yMm": 22.6,
+          "angle": 0
+        },
+        {
+          "ref": "STAB_SPCR",
+          "deviceKey": "STAB_MX_3U",
+          "value": "3U_STAB",
+          "xMm": 59.72,
+          "yMm": 27.8,
+          "angle": 0
+        },
+        {
+          "ref": "LED33",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 59.72,
+          "yMm": 22.6,
+          "angle": 0
+        },
+        {
+          "ref": "SW34",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "FN_R",
+          "xMm": 104.96,
+          "yMm": 27.8,
+          "angle": 0
+        },
+        {
+          "ref": "D34",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 111.16,
+          "yMm": 22.6,
+          "angle": 0
+        },
+        {
+          "ref": "LED34",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 104.96,
+          "yMm": 22.6,
+          "angle": 0
+        },
+        {
+          "ref": "SW35",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "LEFT",
+          "xMm": 124.01,
+          "yMm": 27.8,
+          "angle": 0
+        },
+        {
+          "ref": "D35",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 130.21,
+          "yMm": 22.6,
+          "angle": 0
+        },
+        {
+          "ref": "LED35",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 124.01,
+          "yMm": 22.6,
+          "angle": 0
+        },
+        {
+          "ref": "SW36",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "DOWN",
+          "xMm": 143.06,
+          "yMm": 27.8,
+          "angle": 0
+        },
+        {
+          "ref": "D36",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 149.26,
+          "yMm": 22.6,
+          "angle": 0
+        },
+        {
+          "ref": "LED36",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 143.06,
+          "yMm": 22.6,
+          "angle": 0
+        },
+        {
+          "ref": "SW37",
+          "deviceKey": "KAILH_MX_HOTSWAP",
+          "value": "RGHT",
+          "xMm": 162.11,
+          "yMm": 27.8,
+          "angle": 0
+        },
+        {
+          "ref": "D37",
+          "deviceKey": "DIODE_1N4148W",
+          "value": "1N4148W",
+          "xMm": 168.31,
+          "yMm": 22.6,
+          "angle": 0
+        },
+        {
+          "ref": "LED37",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 162.11,
+          "yMm": 22.6,
+          "angle": 0
+        },
+        {
+          "ref": "H1",
+          "deviceKey": "MOUNT_M25",
+          "value": "M2.5_GND",
+          "xMm": 26,
+          "yMm": 22,
+          "angle": 0
+        },
+        {
+          "ref": "H2",
+          "deviceKey": "MOUNT_M25",
+          "value": "M2.5_GND",
+          "xMm": 192,
+          "yMm": 22,
+          "angle": 0
+        },
+        {
+          "ref": "H3",
+          "deviceKey": "MOUNT_M25",
+          "value": "M2.5_GND",
+          "xMm": 26,
+          "yMm": 114,
+          "angle": 0
+        },
+        {
+          "ref": "H4",
+          "deviceKey": "MOUNT_M25",
+          "value": "M2.5_GND",
+          "xMm": 204,
+          "yMm": 114,
+          "angle": 0
+        }
+      ],
+      "tracksMm": [
+        {
+          "net": "USB_DP_RAW",
+          "layerId": 1,
+          "x1": 107.25,
+          "y1": 133.2,
+          "x2": 107.05,
+          "y2": 124.7,
+          "widthMil": 8
+        },
+        {
+          "net": "USB_DN_RAW",
+          "layerId": 1,
+          "x1": 107.75,
+          "y1": 133.2,
+          "x2": 108.95,
+          "y2": 124.7,
+          "widthMil": 8
+        },
+        {
+          "net": "USB_DP",
+          "layerId": 1,
+          "x1": 107.05,
+          "y1": 127.3,
+          "x2": 175.25,
+          "y2": 117.29,
+          "widthMil": 8
+        },
+        {
+          "net": "USB_DN",
+          "layerId": 1,
+          "x1": 108.95,
+          "y1": 127.3,
+          "x2": 175.25,
+          "y2": 118.56,
+          "widthMil": 8
+        },
+        {
+          "net": "USB_CC1",
+          "layerId": 1,
+          "x1": 106.25,
+          "y1": 133.2,
+          "x2": 98,
+          "y2": 130,
+          "widthMil": 10
+        },
+        {
+          "net": "USB_CC2",
+          "layerId": 1,
+          "x1": 109.75,
+          "y1": 133.2,
+          "x2": 118,
+          "y2": 130,
+          "widthMil": 10
+        },
+        {
+          "net": "3V3",
+          "layerId": 1,
+          "x1": 145.05,
+          "y1": 129.3,
+          "x2": 175.25,
+          "y2": 132.53,
+          "widthMil": 20
+        },
+        {
+          "net": "VBUS",
+          "layerId": 1,
+          "x1": 105.6,
+          "y1": 133.2,
+          "x2": 108,
+          "y2": 127.3,
+          "widthMil": 20
+        },
+        {
+          "net": "VBUS",
+          "layerId": 1,
+          "x1": 108,
+          "y1": 127.3,
+          "x2": 85.9,
+          "y2": 125.4,
+          "widthMil": 20
+        },
+        {
+          "net": "VBAT_RAW",
+          "layerId": 1,
+          "x1": 85.9,
+          "y1": 130.6,
+          "x2": 63,
+          "y2": 126,
+          "widthMil": 20
+        },
+        {
+          "net": "ROW_0",
+          "layerId": 2,
+          "x1": 38.12,
+          "y1": 98.8,
+          "x2": 57.18,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_0",
+          "layerId": 2,
+          "x1": 57.18,
+          "y1": 98.8,
+          "x2": 76.23,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_0",
+          "layerId": 2,
+          "x1": 76.23,
+          "y1": 98.8,
+          "x2": 95.27,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_0",
+          "layerId": 2,
+          "x1": 95.27,
+          "y1": 98.8,
+          "x2": 114.33,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_0",
+          "layerId": 2,
+          "x1": 114.33,
+          "y1": 98.8,
+          "x2": 133.38,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_0",
+          "layerId": 2,
+          "x1": 133.38,
+          "y1": 98.8,
+          "x2": 161.95,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_1",
+          "layerId": 2,
+          "x1": 38.12,
+          "y1": 79.75,
+          "x2": 57.18,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_1",
+          "layerId": 2,
+          "x1": 57.18,
+          "y1": 79.75,
+          "x2": 76.23,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_1",
+          "layerId": 2,
+          "x1": 76.23,
+          "y1": 79.75,
+          "x2": 95.27,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_1",
+          "layerId": 2,
+          "x1": 95.27,
+          "y1": 79.75,
+          "x2": 114.33,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_1",
+          "layerId": 2,
+          "x1": 114.33,
+          "y1": 79.75,
+          "x2": 133.38,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_1",
+          "layerId": 2,
+          "x1": 133.38,
+          "y1": 79.75,
+          "x2": 152.42,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_1",
+          "layerId": 2,
+          "x1": 152.42,
+          "y1": 79.75,
+          "x2": 176.24,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_1",
+          "layerId": 2,
+          "x1": 176.24,
+          "y1": 79.75,
+          "x2": 200.05,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_2",
+          "layerId": 2,
+          "x1": 38.12,
+          "y1": 60.7,
+          "x2": 57.18,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_2",
+          "layerId": 2,
+          "x1": 57.18,
+          "y1": 60.7,
+          "x2": 76.23,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_2",
+          "layerId": 2,
+          "x1": 76.23,
+          "y1": 60.7,
+          "x2": 95.27,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_2",
+          "layerId": 2,
+          "x1": 95.27,
+          "y1": 60.7,
+          "x2": 114.33,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_2",
+          "layerId": 2,
+          "x1": 114.33,
+          "y1": 60.7,
+          "x2": 133.38,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_2",
+          "layerId": 2,
+          "x1": 133.38,
+          "y1": 60.7,
+          "x2": 164.33,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_2",
+          "layerId": 2,
+          "x1": 164.33,
+          "y1": 60.7,
+          "x2": 195.29,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_3",
+          "layerId": 2,
+          "x1": 38.12,
+          "y1": 41.65,
+          "x2": 57.18,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_3",
+          "layerId": 2,
+          "x1": 57.18,
+          "y1": 41.65,
+          "x2": 76.23,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_3",
+          "layerId": 2,
+          "x1": 76.23,
+          "y1": 41.65,
+          "x2": 95.27,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_3",
+          "layerId": 2,
+          "x1": 95.27,
+          "y1": 41.65,
+          "x2": 114.33,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_3",
+          "layerId": 2,
+          "x1": 114.33,
+          "y1": 41.65,
+          "x2": 140.52,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_3",
+          "layerId": 2,
+          "x1": 140.52,
+          "y1": 41.65,
+          "x2": 166.71,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_3",
+          "layerId": 2,
+          "x1": 166.71,
+          "y1": 41.65,
+          "x2": 185.76,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_4",
+          "layerId": 2,
+          "x1": 64.32,
+          "y1": 22.6,
+          "x2": 109.56,
+          "y2": 22.6,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_4",
+          "layerId": 2,
+          "x1": 109.56,
+          "y1": 22.6,
+          "x2": 128.61,
+          "y2": 22.6,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_4",
+          "layerId": 2,
+          "x1": 128.61,
+          "y1": 22.6,
+          "x2": 147.66,
+          "y2": 22.6,
+          "widthMil": 10
+        },
+        {
+          "net": "ROW_4",
+          "layerId": 2,
+          "x1": 147.66,
+          "y1": 22.6,
+          "x2": 166.71,
+          "y2": 22.6,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_0",
+          "layerId": 1,
+          "x1": 26.67,
+          "y1": 106.54,
+          "x2": 26.67,
+          "y2": 87.49,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_0",
+          "layerId": 1,
+          "x1": 26.67,
+          "y1": 87.49,
+          "x2": 26.67,
+          "y2": 68.44,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_0",
+          "layerId": 1,
+          "x1": 26.67,
+          "y1": 68.44,
+          "x2": 26.67,
+          "y2": 49.39,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_0",
+          "layerId": 1,
+          "x1": 26.67,
+          "y1": 49.39,
+          "x2": 52.87,
+          "y2": 30.34,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_1",
+          "layerId": 1,
+          "x1": 45.73,
+          "y1": 106.54,
+          "x2": 45.73,
+          "y2": 87.49,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_1",
+          "layerId": 1,
+          "x1": 45.73,
+          "y1": 87.49,
+          "x2": 45.73,
+          "y2": 68.44,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_1",
+          "layerId": 1,
+          "x1": 45.73,
+          "y1": 68.44,
+          "x2": 45.73,
+          "y2": 49.39,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_1",
+          "layerId": 1,
+          "x1": 45.73,
+          "y1": 49.39,
+          "x2": 98.11,
+          "y2": 30.34,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_2",
+          "layerId": 1,
+          "x1": 64.78,
+          "y1": 106.54,
+          "x2": 64.78,
+          "y2": 87.49,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_2",
+          "layerId": 1,
+          "x1": 64.78,
+          "y1": 87.49,
+          "x2": 64.78,
+          "y2": 68.44,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_2",
+          "layerId": 1,
+          "x1": 64.78,
+          "y1": 68.44,
+          "x2": 64.78,
+          "y2": 49.39,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_2",
+          "layerId": 1,
+          "x1": 64.78,
+          "y1": 49.39,
+          "x2": 117.16,
+          "y2": 30.34,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_3",
+          "layerId": 1,
+          "x1": 83.82,
+          "y1": 106.54,
+          "x2": 83.82,
+          "y2": 87.49,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_3",
+          "layerId": 1,
+          "x1": 83.82,
+          "y1": 87.49,
+          "x2": 83.82,
+          "y2": 68.44,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_3",
+          "layerId": 1,
+          "x1": 83.82,
+          "y1": 68.44,
+          "x2": 83.82,
+          "y2": 49.39,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_3",
+          "layerId": 1,
+          "x1": 83.82,
+          "y1": 49.39,
+          "x2": 136.21,
+          "y2": 30.34,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_4",
+          "layerId": 1,
+          "x1": 102.88,
+          "y1": 106.54,
+          "x2": 102.88,
+          "y2": 87.49,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_4",
+          "layerId": 1,
+          "x1": 102.88,
+          "y1": 87.49,
+          "x2": 102.88,
+          "y2": 68.44,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_4",
+          "layerId": 1,
+          "x1": 102.88,
+          "y1": 68.44,
+          "x2": 102.88,
+          "y2": 49.39,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_4",
+          "layerId": 1,
+          "x1": 102.88,
+          "y1": 49.39,
+          "x2": 155.26,
+          "y2": 30.34,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_5",
+          "layerId": 1,
+          "x1": 121.93,
+          "y1": 106.54,
+          "x2": 121.93,
+          "y2": 87.49,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_5",
+          "layerId": 1,
+          "x1": 121.93,
+          "y1": 87.49,
+          "x2": 121.93,
+          "y2": 68.44,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_5",
+          "layerId": 1,
+          "x1": 121.93,
+          "y1": 68.44,
+          "x2": 129.07,
+          "y2": 49.39,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_6",
+          "layerId": 1,
+          "x1": 150.5,
+          "y1": 106.54,
+          "x2": 140.97,
+          "y2": 87.49,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_6",
+          "layerId": 1,
+          "x1": 140.97,
+          "y1": 87.49,
+          "x2": 152.88,
+          "y2": 68.44,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_6",
+          "layerId": 1,
+          "x1": 152.88,
+          "y1": 68.44,
+          "x2": 155.26,
+          "y2": 49.39,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_7",
+          "layerId": 1,
+          "x1": 164.79,
+          "y1": 87.49,
+          "x2": 183.84,
+          "y2": 68.44,
+          "widthMil": 10
+        },
+        {
+          "net": "COL_7",
+          "layerId": 1,
+          "x1": 183.84,
+          "y1": 68.44,
+          "x2": 174.31,
+          "y2": 49.39,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_1",
+          "layerId": 1,
+          "x1": 39.1,
+          "y1": 109.08,
+          "x2": 41.32,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_2",
+          "layerId": 1,
+          "x1": 58.16,
+          "y1": 109.08,
+          "x2": 60.38,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_3",
+          "layerId": 1,
+          "x1": 77.21,
+          "y1": 109.08,
+          "x2": 79.43,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_4",
+          "layerId": 1,
+          "x1": 96.25,
+          "y1": 109.08,
+          "x2": 98.47,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_5",
+          "layerId": 1,
+          "x1": 115.31,
+          "y1": 109.08,
+          "x2": 117.53,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_6",
+          "layerId": 1,
+          "x1": 134.36,
+          "y1": 109.08,
+          "x2": 136.58,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_7",
+          "layerId": 1,
+          "x1": 162.93,
+          "y1": 109.08,
+          "x2": 165.15,
+          "y2": 98.8,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_8",
+          "layerId": 1,
+          "x1": 39.1,
+          "y1": 90.03,
+          "x2": 41.32,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_9",
+          "layerId": 1,
+          "x1": 58.16,
+          "y1": 90.03,
+          "x2": 60.38,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_10",
+          "layerId": 1,
+          "x1": 77.21,
+          "y1": 90.03,
+          "x2": 79.43,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_11",
+          "layerId": 1,
+          "x1": 96.25,
+          "y1": 90.03,
+          "x2": 98.47,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_12",
+          "layerId": 1,
+          "x1": 115.31,
+          "y1": 90.03,
+          "x2": 117.53,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_13",
+          "layerId": 1,
+          "x1": 134.36,
+          "y1": 90.03,
+          "x2": 136.58,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_14",
+          "layerId": 1,
+          "x1": 153.4,
+          "y1": 90.03,
+          "x2": 155.62,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_15",
+          "layerId": 1,
+          "x1": 177.22,
+          "y1": 90.03,
+          "x2": 179.44,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_16",
+          "layerId": 1,
+          "x1": 201.03,
+          "y1": 90.03,
+          "x2": 203.25,
+          "y2": 79.75,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_17",
+          "layerId": 1,
+          "x1": 39.1,
+          "y1": 70.98,
+          "x2": 41.32,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_18",
+          "layerId": 1,
+          "x1": 58.16,
+          "y1": 70.98,
+          "x2": 60.38,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_19",
+          "layerId": 1,
+          "x1": 77.21,
+          "y1": 70.98,
+          "x2": 79.43,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_20",
+          "layerId": 1,
+          "x1": 96.25,
+          "y1": 70.98,
+          "x2": 98.47,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_21",
+          "layerId": 1,
+          "x1": 115.31,
+          "y1": 70.98,
+          "x2": 117.53,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_22",
+          "layerId": 1,
+          "x1": 134.36,
+          "y1": 70.98,
+          "x2": 136.58,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_23",
+          "layerId": 1,
+          "x1": 165.31,
+          "y1": 70.98,
+          "x2": 167.53,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_24",
+          "layerId": 1,
+          "x1": 196.27,
+          "y1": 70.98,
+          "x2": 198.49,
+          "y2": 60.7,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_25",
+          "layerId": 1,
+          "x1": 39.1,
+          "y1": 51.93,
+          "x2": 41.32,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_26",
+          "layerId": 1,
+          "x1": 58.16,
+          "y1": 51.93,
+          "x2": 60.38,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_27",
+          "layerId": 1,
+          "x1": 77.21,
+          "y1": 51.93,
+          "x2": 79.43,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_28",
+          "layerId": 1,
+          "x1": 96.25,
+          "y1": 51.93,
+          "x2": 98.47,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_29",
+          "layerId": 1,
+          "x1": 115.31,
+          "y1": 51.93,
+          "x2": 117.53,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_30",
+          "layerId": 1,
+          "x1": 141.5,
+          "y1": 51.93,
+          "x2": 143.72,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_31",
+          "layerId": 1,
+          "x1": 167.69,
+          "y1": 51.93,
+          "x2": 169.91,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_32",
+          "layerId": 1,
+          "x1": 186.74,
+          "y1": 51.93,
+          "x2": 188.96,
+          "y2": 41.65,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_33",
+          "layerId": 1,
+          "x1": 65.3,
+          "y1": 32.88,
+          "x2": 67.52,
+          "y2": 22.6,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_34",
+          "layerId": 1,
+          "x1": 110.54,
+          "y1": 32.88,
+          "x2": 112.76,
+          "y2": 22.6,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_35",
+          "layerId": 1,
+          "x1": 129.59,
+          "y1": 32.88,
+          "x2": 131.81,
+          "y2": 22.6,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_36",
+          "layerId": 1,
+          "x1": 148.64,
+          "y1": 32.88,
+          "x2": 150.86,
+          "y2": 22.6,
+          "widthMil": 10
+        },
+        {
+          "net": "KNET_37",
+          "layerId": 1,
+          "x1": 167.69,
+          "y1": 32.88,
+          "x2": 169.91,
+          "y2": 22.6,
+          "widthMil": 10
+        },
+        {
+          "net": "CHG_PROG",
+          "layerId": 1,
+          "x1": 82.1,
+          "y1": 125.4,
+          "x2": 79,
+          "y2": 124,
+          "widthMil": 8
+        },
+        {
+          "net": "CHG_STAT",
+          "layerId": 1,
+          "x1": 84.64,
+          "y1": 130.6,
+          "x2": 89,
+          "y2": 124,
+          "widthMil": 8
+        },
+        {
+          "net": "VBAT_ADC",
+          "layerId": 1,
+          "x1": 59,
+          "y1": 121.5,
+          "x2": 69,
+          "y2": 121.5,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_1",
+          "layerId": 2,
+          "x1": 33.52,
+          "y1": 98.8,
+          "x2": 52.58,
+          "y2": 98.8,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_2",
+          "layerId": 2,
+          "x1": 52.58,
+          "y1": 98.8,
+          "x2": 71.63,
+          "y2": 98.8,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_3",
+          "layerId": 2,
+          "x1": 71.63,
+          "y1": 98.8,
+          "x2": 90.67,
+          "y2": 98.8,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_4",
+          "layerId": 2,
+          "x1": 90.67,
+          "y1": 98.8,
+          "x2": 109.73,
+          "y2": 98.8,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_5",
+          "layerId": 2,
+          "x1": 109.73,
+          "y1": 98.8,
+          "x2": 128.78,
+          "y2": 98.8,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_6",
+          "layerId": 2,
+          "x1": 128.78,
+          "y1": 98.8,
+          "x2": 157.35,
+          "y2": 98.8,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_7",
+          "layerId": 2,
+          "x1": 157.35,
+          "y1": 98.8,
+          "x2": 33.52,
+          "y2": 79.75,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_8",
+          "layerId": 2,
+          "x1": 33.52,
+          "y1": 79.75,
+          "x2": 52.58,
+          "y2": 79.75,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_9",
+          "layerId": 2,
+          "x1": 52.58,
+          "y1": 79.75,
+          "x2": 71.63,
+          "y2": 79.75,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_10",
+          "layerId": 2,
+          "x1": 71.63,
+          "y1": 79.75,
+          "x2": 90.67,
+          "y2": 79.75,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_11",
+          "layerId": 2,
+          "x1": 90.67,
+          "y1": 79.75,
+          "x2": 109.73,
+          "y2": 79.75,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_12",
+          "layerId": 2,
+          "x1": 109.73,
+          "y1": 79.75,
+          "x2": 128.78,
+          "y2": 79.75,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_13",
+          "layerId": 2,
+          "x1": 128.78,
+          "y1": 79.75,
+          "x2": 147.82,
+          "y2": 79.75,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_14",
+          "layerId": 2,
+          "x1": 147.82,
+          "y1": 79.75,
+          "x2": 171.64,
+          "y2": 79.75,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_15",
+          "layerId": 2,
+          "x1": 171.64,
+          "y1": 79.75,
+          "x2": 195.45,
+          "y2": 79.75,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_16",
+          "layerId": 2,
+          "x1": 195.45,
+          "y1": 79.75,
+          "x2": 33.52,
+          "y2": 60.7,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_17",
+          "layerId": 2,
+          "x1": 33.52,
+          "y1": 60.7,
+          "x2": 52.58,
+          "y2": 60.7,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_18",
+          "layerId": 2,
+          "x1": 52.58,
+          "y1": 60.7,
+          "x2": 71.63,
+          "y2": 60.7,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_19",
+          "layerId": 2,
+          "x1": 71.63,
+          "y1": 60.7,
+          "x2": 90.67,
+          "y2": 60.7,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_20",
+          "layerId": 2,
+          "x1": 90.67,
+          "y1": 60.7,
+          "x2": 109.73,
+          "y2": 60.7,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_21",
+          "layerId": 2,
+          "x1": 109.73,
+          "y1": 60.7,
+          "x2": 128.78,
+          "y2": 60.7,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_22",
+          "layerId": 2,
+          "x1": 128.78,
+          "y1": 60.7,
+          "x2": 159.73,
+          "y2": 60.7,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_23",
+          "layerId": 2,
+          "x1": 159.73,
+          "y1": 60.7,
+          "x2": 190.69,
+          "y2": 60.7,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_24",
+          "layerId": 2,
+          "x1": 190.69,
+          "y1": 60.7,
+          "x2": 33.52,
+          "y2": 41.65,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_25",
+          "layerId": 2,
+          "x1": 33.52,
+          "y1": 41.65,
+          "x2": 52.58,
+          "y2": 41.65,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_26",
+          "layerId": 2,
+          "x1": 52.58,
+          "y1": 41.65,
+          "x2": 71.63,
+          "y2": 41.65,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_27",
+          "layerId": 2,
+          "x1": 71.63,
+          "y1": 41.65,
+          "x2": 90.67,
+          "y2": 41.65,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_28",
+          "layerId": 2,
+          "x1": 90.67,
+          "y1": 41.65,
+          "x2": 109.73,
+          "y2": 41.65,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_29",
+          "layerId": 2,
+          "x1": 109.73,
+          "y1": 41.65,
+          "x2": 135.92,
+          "y2": 41.65,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_30",
+          "layerId": 2,
+          "x1": 135.92,
+          "y1": 41.65,
+          "x2": 162.11,
+          "y2": 41.65,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_31",
+          "layerId": 2,
+          "x1": 162.11,
+          "y1": 41.65,
+          "x2": 181.16,
+          "y2": 41.65,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_32",
+          "layerId": 2,
+          "x1": 181.16,
+          "y1": 41.65,
+          "x2": 59.72,
+          "y2": 22.6,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_33",
+          "layerId": 2,
+          "x1": 59.72,
+          "y1": 22.6,
+          "x2": 104.96,
+          "y2": 22.6,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_34",
+          "layerId": 2,
+          "x1": 104.96,
+          "y1": 22.6,
+          "x2": 124.01,
+          "y2": 22.6,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_35",
+          "layerId": 2,
+          "x1": 124.01,
+          "y1": 22.6,
+          "x2": 143.06,
+          "y2": 22.6,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_36",
+          "layerId": 2,
+          "x1": 143.06,
+          "y1": 22.6,
+          "x2": 162.11,
+          "y2": 22.6,
+          "widthMil": 8
+        }
+      ],
       "hasOled": false,
       "hasEncoder": false,
       "hasRgb": true,
@@ -3270,6 +7846,551 @@
           "maxY": 152.5
         }
       },
+      "partsSummary": [
+        {
+          "ref": "U1",
+          "deviceKey": "ESP32_S3_WROOM_1",
+          "value": "ESP32-S3-WROOM-1-N16R8",
+          "xMm": 46,
+          "yMm": 136,
+          "angle": 0
+        },
+        {
+          "ref": "J1",
+          "deviceKey": "TYPE_C_16P",
+          "value": "TYPE-C-31-M-12",
+          "xMm": 46,
+          "yMm": 10,
+          "angle": 0
+        },
+        {
+          "ref": "U2",
+          "deviceKey": "USBLC6_2SC6",
+          "value": "USBLC6-2SC6",
+          "xMm": 46,
+          "yMm": 16,
+          "angle": 0
+        },
+        {
+          "ref": "R1",
+          "deviceKey": "R0603",
+          "value": "5.1k",
+          "xMm": 37,
+          "yMm": 13,
+          "angle": 0
+        },
+        {
+          "ref": "R2",
+          "deviceKey": "R0603",
+          "value": "5.1k",
+          "xMm": 55,
+          "yMm": 13,
+          "angle": 0
+        },
+        {
+          "ref": "U4",
+          "deviceKey": "AP2112K_3V3",
+          "value": "AP2112K-3.3TRG1",
+          "xMm": 46,
+          "yMm": 60,
+          "angle": 0
+        },
+        {
+          "ref": "C1",
+          "deviceKey": "C0603",
+          "value": "10uF",
+          "xMm": 51,
+          "yMm": 64,
+          "angle": 0
+        },
+        {
+          "ref": "C3",
+          "deviceKey": "C0603",
+          "value": "10uF",
+          "xMm": 41,
+          "yMm": 64,
+          "angle": 0
+        },
+        {
+          "ref": "C4",
+          "deviceKey": "C0603",
+          "value": "100nF",
+          "xMm": 34,
+          "yMm": 130,
+          "angle": 0
+        },
+        {
+          "ref": "C5",
+          "deviceKey": "C0603",
+          "value": "1uF",
+          "xMm": 34,
+          "yMm": 126,
+          "angle": 0
+        },
+        {
+          "ref": "R6",
+          "deviceKey": "R0603",
+          "value": "10k",
+          "xMm": 34,
+          "yMm": 134,
+          "angle": 0
+        },
+        {
+          "ref": "R7",
+          "deviceKey": "R0603",
+          "value": "10k",
+          "xMm": 54,
+          "yMm": 77.5,
+          "angle": 0
+        },
+        {
+          "ref": "BTN_BOOT",
+          "deviceKey": "SW_TACT_2P",
+          "value": "BOOT",
+          "xMm": 54,
+          "yMm": 82,
+          "angle": 0
+        },
+        {
+          "ref": "BTN_RST",
+          "deviceKey": "SW_TACT_2P",
+          "value": "RESET",
+          "xMm": 38,
+          "yMm": 82,
+          "angle": 0
+        },
+        {
+          "ref": "R11",
+          "deviceKey": "R0603",
+          "value": "1k",
+          "xMm": 50,
+          "yMm": 72,
+          "angle": 0
+        },
+        {
+          "ref": "D_STAT",
+          "deviceKey": "LED0603",
+          "value": "AMBER_LED",
+          "xMm": 54,
+          "yMm": 72,
+          "angle": 0
+        },
+        {
+          "ref": "U3",
+          "deviceKey": "TP4056_CHARGER",
+          "value": "TP4056",
+          "xMm": 46,
+          "yMm": 38,
+          "angle": 0
+        },
+        {
+          "ref": "R3",
+          "deviceKey": "R0603",
+          "value": "2k",
+          "xMm": 41,
+          "yMm": 34,
+          "angle": 0
+        },
+        {
+          "ref": "R4",
+          "deviceKey": "R0603",
+          "value": "10k",
+          "xMm": 51,
+          "yMm": 34,
+          "angle": 0
+        },
+        {
+          "ref": "J2",
+          "deviceKey": "JST_PH_2P",
+          "value": "LIPO_3V7",
+          "xMm": 46,
+          "yMm": 27,
+          "angle": 0
+        },
+        {
+          "ref": "SW_PWR",
+          "deviceKey": "SW_SLIDE_SPDT",
+          "value": "PWR_SW",
+          "xMm": 35,
+          "yMm": 30,
+          "angle": 0
+        },
+        {
+          "ref": "D_PWR",
+          "deviceKey": "SS34_SCHOTTKY",
+          "value": "SS34",
+          "xMm": 54,
+          "yMm": 48,
+          "angle": 0
+        },
+        {
+          "ref": "Q1",
+          "deviceKey": "SI2301_PMOS",
+          "value": "SI2301",
+          "xMm": 42,
+          "yMm": 48,
+          "angle": 0
+        },
+        {
+          "ref": "R5",
+          "deviceKey": "R0603",
+          "value": "100k",
+          "xMm": 37.5,
+          "yMm": 48,
+          "angle": 0
+        },
+        {
+          "ref": "C2",
+          "deviceKey": "C0603",
+          "value": "10uF",
+          "xMm": 46,
+          "yMm": 55.5,
+          "angle": 0
+        },
+        {
+          "ref": "R8",
+          "deviceKey": "R0603",
+          "value": "100k",
+          "xMm": 41,
+          "yMm": 22.5,
+          "angle": 0
+        },
+        {
+          "ref": "R9",
+          "deviceKey": "R0603",
+          "value": "100k",
+          "xMm": 46,
+          "yMm": 22.5,
+          "angle": 0
+        },
+        {
+          "ref": "C6",
+          "deviceKey": "C0603",
+          "value": "100nF",
+          "xMm": 51,
+          "yMm": 22.5,
+          "angle": 0
+        },
+        {
+          "ref": "Q2",
+          "deviceKey": "SI2301_PMOS",
+          "value": "SI2301",
+          "xMm": 42,
+          "yMm": 72,
+          "angle": 0
+        },
+        {
+          "ref": "R10",
+          "deviceKey": "R0603",
+          "value": "10k",
+          "xMm": 37.5,
+          "yMm": 72,
+          "angle": 0
+        },
+        {
+          "ref": "ENC1",
+          "deviceKey": "EC11_ENCODER",
+          "value": "EC11E15244G1",
+          "xMm": 46,
+          "yMm": 102,
+          "angle": 0
+        },
+        {
+          "ref": "R_ENCA",
+          "deviceKey": "R0603",
+          "value": "10k",
+          "xMm": 37,
+          "yMm": 107,
+          "angle": 0
+        },
+        {
+          "ref": "R_ENCB",
+          "deviceKey": "R0603",
+          "value": "10k",
+          "xMm": 37,
+          "yMm": 103,
+          "angle": 0
+        },
+        {
+          "ref": "R_ENCSW",
+          "deviceKey": "R0603",
+          "value": "10k",
+          "xMm": 37,
+          "yMm": 99,
+          "angle": 0
+        },
+        {
+          "ref": "LED1",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 57.8,
+          "yMm": 102,
+          "angle": 0
+        },
+        {
+          "ref": "LED2",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 51.9,
+          "yMm": 112.22,
+          "angle": 60
+        },
+        {
+          "ref": "LED3",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 40.1,
+          "yMm": 112.22,
+          "angle": 120
+        },
+        {
+          "ref": "LED4",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 34.2,
+          "yMm": 102,
+          "angle": 180
+        },
+        {
+          "ref": "LED5",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 40.1,
+          "yMm": 91.78,
+          "angle": 240
+        },
+        {
+          "ref": "LED6",
+          "deviceKey": "SK6812_MINI_E",
+          "value": "SK6812MINI-E",
+          "xMm": 51.9,
+          "yMm": 91.78,
+          "angle": 300
+        },
+        {
+          "ref": "H1",
+          "deviceKey": "MOUNT_M25",
+          "value": "M2.5_GND",
+          "xMm": 35,
+          "yMm": 19,
+          "angle": 0
+        },
+        {
+          "ref": "H2",
+          "deviceKey": "MOUNT_M25",
+          "value": "M2.5_GND",
+          "xMm": 57,
+          "yMm": 19,
+          "angle": 0
+        },
+        {
+          "ref": "H3",
+          "deviceKey": "MOUNT_M25",
+          "value": "M2.5_GND",
+          "xMm": 35,
+          "yMm": 88,
+          "angle": 0
+        },
+        {
+          "ref": "H4",
+          "deviceKey": "MOUNT_M25",
+          "value": "M2.5_GND",
+          "xMm": 57,
+          "yMm": 88,
+          "angle": 0
+        }
+      ],
+      "tracksMm": [
+        {
+          "net": "USB_DP_RAW",
+          "layerId": 1,
+          "x1": 45.25,
+          "y1": 7.2,
+          "x2": 45.05,
+          "y2": 14.7,
+          "widthMil": 8
+        },
+        {
+          "net": "USB_DN_RAW",
+          "layerId": 1,
+          "x1": 45.75,
+          "y1": 7.2,
+          "x2": 46.95,
+          "y2": 14.7,
+          "widthMil": 8
+        },
+        {
+          "net": "USB_DP",
+          "layerId": 1,
+          "x1": 45.05,
+          "y1": 17.3,
+          "x2": 37.25,
+          "y2": 124.29,
+          "widthMil": 8
+        },
+        {
+          "net": "USB_DN",
+          "layerId": 1,
+          "x1": 46.95,
+          "y1": 17.3,
+          "x2": 37.25,
+          "y2": 125.56,
+          "widthMil": 8
+        },
+        {
+          "net": "USB_CC1",
+          "layerId": 1,
+          "x1": 44.25,
+          "y1": 7.2,
+          "x2": 37,
+          "y2": 13,
+          "widthMil": 10
+        },
+        {
+          "net": "USB_CC2",
+          "layerId": 1,
+          "x1": 47.75,
+          "y1": 7.2,
+          "x2": 55,
+          "y2": 13,
+          "widthMil": 10
+        },
+        {
+          "net": "3V3",
+          "layerId": 1,
+          "x1": 45.05,
+          "y1": 61.3,
+          "x2": 37.25,
+          "y2": 139.53,
+          "widthMil": 20
+        },
+        {
+          "net": "VBUS",
+          "layerId": 1,
+          "x1": 43.6,
+          "y1": 7.2,
+          "x2": 46,
+          "y2": 17.3,
+          "widthMil": 20
+        },
+        {
+          "net": "VBUS",
+          "layerId": 1,
+          "x1": 46,
+          "y1": 17.3,
+          "x2": 47.9,
+          "y2": 35.4,
+          "widthMil": 20
+        },
+        {
+          "net": "VBAT_RAW",
+          "layerId": 1,
+          "x1": 47.9,
+          "y1": 40.6,
+          "x2": 45,
+          "y2": 27,
+          "widthMil": 20
+        },
+        {
+          "net": "ENC_A",
+          "layerId": 1,
+          "x1": 43.5,
+          "y1": 94.5,
+          "x2": 37,
+          "y2": 107,
+          "widthMil": 8
+        },
+        {
+          "net": "ENC_B",
+          "layerId": 1,
+          "x1": 48.5,
+          "y1": 94.5,
+          "x2": 37,
+          "y2": 103,
+          "widthMil": 8
+        },
+        {
+          "net": "ENC_SW",
+          "layerId": 1,
+          "x1": 43.5,
+          "y1": 109,
+          "x2": 37,
+          "y2": 99,
+          "widthMil": 8
+        },
+        {
+          "net": "CHG_PROG",
+          "layerId": 1,
+          "x1": 44.1,
+          "y1": 35.4,
+          "x2": 41,
+          "y2": 34,
+          "widthMil": 8
+        },
+        {
+          "net": "CHG_STAT",
+          "layerId": 1,
+          "x1": 46.63,
+          "y1": 40.6,
+          "x2": 51,
+          "y2": 34,
+          "widthMil": 8
+        },
+        {
+          "net": "VBAT_ADC",
+          "layerId": 1,
+          "x1": 41,
+          "y1": 22.5,
+          "x2": 51,
+          "y2": 22.5,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_1",
+          "layerId": 2,
+          "x1": 57.8,
+          "y1": 102,
+          "x2": 51.9,
+          "y2": 112.22,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_2",
+          "layerId": 2,
+          "x1": 51.9,
+          "y1": 112.22,
+          "x2": 40.1,
+          "y2": 112.22,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_3",
+          "layerId": 2,
+          "x1": 40.1,
+          "y1": 112.22,
+          "x2": 34.2,
+          "y2": 102,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_4",
+          "layerId": 2,
+          "x1": 34.2,
+          "y1": 102,
+          "x2": 40.1,
+          "y2": 91.78,
+          "widthMil": 8
+        },
+        {
+          "net": "RGB_CHAIN_5",
+          "layerId": 2,
+          "x1": 40.1,
+          "y1": 91.78,
+          "x2": 51.9,
+          "y2": 91.78,
+          "widthMil": 8
+        }
+      ],
       "hasOled": false,
       "hasEncoder": true,
       "hasRgb": true,
@@ -3821,6 +8942,202 @@
           "maxY": 25.5
         }
       },
+      "partsSummary": [
+        {
+          "ref": "U1",
+          "deviceKey": "ESP32_S3_WROOM_1",
+          "value": "ESP32-S3-WROOM-1-N16R8",
+          "xMm": 37,
+          "yMm": 15,
+          "angle": 270
+        },
+        {
+          "ref": "J1",
+          "deviceKey": "TYPE_C_16P",
+          "value": "TYPE-C-31-M-12",
+          "xMm": 8,
+          "yMm": 15,
+          "angle": 90
+        },
+        {
+          "ref": "U2",
+          "deviceKey": "USBLC6_2SC6",
+          "value": "USBLC6-2SC6",
+          "xMm": 15,
+          "yMm": 15,
+          "angle": 0
+        },
+        {
+          "ref": "R1",
+          "deviceKey": "R0603",
+          "value": "5.1k",
+          "xMm": 14,
+          "yMm": 19,
+          "angle": 0
+        },
+        {
+          "ref": "R2",
+          "deviceKey": "R0603",
+          "value": "5.1k",
+          "xMm": 14,
+          "yMm": 11,
+          "angle": 0
+        },
+        {
+          "ref": "U4",
+          "deviceKey": "AP2112K_3V3",
+          "value": "AP2112K-3.3TRG1",
+          "xMm": 26,
+          "yMm": 19,
+          "angle": 0
+        },
+        {
+          "ref": "C1",
+          "deviceKey": "C0603",
+          "value": "10uF",
+          "xMm": 31,
+          "yMm": 23,
+          "angle": 0
+        },
+        {
+          "ref": "C3",
+          "deviceKey": "C0603",
+          "value": "10uF",
+          "xMm": 21,
+          "yMm": 23,
+          "angle": 0
+        },
+        {
+          "ref": "C4",
+          "deviceKey": "C0603",
+          "value": "100nF",
+          "xMm": 25,
+          "yMm": 9,
+          "angle": 0
+        },
+        {
+          "ref": "C5",
+          "deviceKey": "C0603",
+          "value": "1uF",
+          "xMm": 25,
+          "yMm": 6,
+          "angle": 0
+        },
+        {
+          "ref": "R6",
+          "deviceKey": "R0603",
+          "value": "10k",
+          "xMm": 25,
+          "yMm": 12,
+          "angle": 0
+        },
+        {
+          "ref": "R7",
+          "deviceKey": "R0603",
+          "value": "10k",
+          "xMm": 26,
+          "yMm": 6.5,
+          "angle": 0
+        },
+        {
+          "ref": "BTN_BOOT",
+          "deviceKey": "SW_TACT_2P",
+          "value": "BOOT",
+          "xMm": 26,
+          "yMm": 11,
+          "angle": 0
+        },
+        {
+          "ref": "R11",
+          "deviceKey": "R0603",
+          "value": "1k",
+          "xMm": 17,
+          "yMm": 15,
+          "angle": 0
+        },
+        {
+          "ref": "D_STAT",
+          "deviceKey": "LED0603",
+          "value": "AMBER_LED",
+          "xMm": 21,
+          "yMm": 15,
+          "angle": 0
+        }
+      ],
+      "tracksMm": [
+        {
+          "net": "USB_DP_RAW",
+          "layerId": 1,
+          "x1": 7.25,
+          "y1": 12.2,
+          "x2": 14.05,
+          "y2": 13.7,
+          "widthMil": 8
+        },
+        {
+          "net": "USB_DN_RAW",
+          "layerId": 1,
+          "x1": 7.75,
+          "y1": 12.2,
+          "x2": 15.95,
+          "y2": 13.7,
+          "widthMil": 8
+        },
+        {
+          "net": "USB_DP",
+          "layerId": 1,
+          "x1": 14.05,
+          "y1": 16.3,
+          "x2": 28.25,
+          "y2": 3.29,
+          "widthMil": 8
+        },
+        {
+          "net": "USB_DN",
+          "layerId": 1,
+          "x1": 15.95,
+          "y1": 16.3,
+          "x2": 28.25,
+          "y2": 4.56,
+          "widthMil": 8
+        },
+        {
+          "net": "USB_CC1",
+          "layerId": 1,
+          "x1": 6.25,
+          "y1": 12.2,
+          "x2": 14,
+          "y2": 19,
+          "widthMil": 10
+        },
+        {
+          "net": "USB_CC2",
+          "layerId": 1,
+          "x1": 9.75,
+          "y1": 12.2,
+          "x2": 14,
+          "y2": 11,
+          "widthMil": 10
+        },
+        {
+          "net": "3V3",
+          "layerId": 1,
+          "x1": 25.05,
+          "y1": 20.3,
+          "x2": 28.25,
+          "y2": 18.53,
+          "widthMil": 20
+        },
+        {
+          "net": "VBUS",
+          "layerId": 1,
+          "x1": 5.6,
+          "y1": 12.2,
+          "x2": 15,
+          "y2": 16.3,
+          "widthMil": 20
+        }
+      ],
       "hasOled": false,
       "hasEncoder": false,
       "hasRgb": false,

@@ -24,6 +24,17 @@
   <line x1="133" y1="804" x2="145" y2="753.5" stroke="#FACC15" stroke-width="3.6" stroke-linecap="round" opacity="0.82"/>
   <line x1="145" y1="753.5" x2="154.5" y2="663" stroke="#FACC15" stroke-width="3.6" stroke-linecap="round" opacity="0.82"/>
   <line x1="154.5" y1="637" x2="140" y2="705" stroke="#FACC15" stroke-width="3.6" stroke-linecap="round" opacity="0.82"/>
+  <line x1="132.5" y1="367.5" x2="100" y2="305" stroke="#FACC15" stroke-width="1.4" stroke-linecap="round" opacity="0.82"/>
+  <line x1="157.5" y1="367.5" x2="100" y2="325" stroke="#FACC15" stroke-width="1.4" stroke-linecap="round" opacity="0.82"/>
+  <line x1="132.5" y1="295" x2="100" y2="345" stroke="#FACC15" stroke-width="1.4" stroke-linecap="round" opacity="0.82"/>
+  <line x1="135.5" y1="663" x2="120" y2="670" stroke="#FACC15" stroke-width="1.4" stroke-linecap="round" opacity="0.82"/>
+  <line x1="148.17" y1="637" x2="170" y2="670" stroke="#FACC15" stroke-width="1.4" stroke-linecap="round" opacity="0.82"/>
+  <line x1="120" y1="727.5" x2="170" y2="727.5" stroke="#FACC15" stroke-width="1.4" stroke-linecap="round" opacity="0.82"/>
+  <line x1="204" y1="330" x2="174.5" y2="278.9" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" opacity="0.82"/>
+  <line x1="174.5" y1="278.9" x2="115.5" y2="278.9" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" opacity="0.82"/>
+  <line x1="115.5" y1="278.9" x2="86" y2="330" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" opacity="0.82"/>
+  <line x1="86" y1="330" x2="115.5" y2="381.1" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" opacity="0.82"/>
+  <line x1="115.5" y1="381.1" x2="174.5" y2="381.1" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" opacity="0.82"/>
   
   <g transform="translate(145,160) rotate(0)"><rect x="-45.0" y="-63.8" width="90.0" height="127.5" rx="3" fill="#1F2937" stroke="#E5E7EB" stroke-width="1.6"/><rect x="-40.0" y="-27.5" width="80.0" height="87.5" rx="2" fill="#9CA3AF" stroke="#D1D5DB" stroke-width="1"/><path d="M -30.0 -40.0 h 60.0 v -12.5 h -45.0 v -10.0 h 45.0" fill="none" stroke="#FBBF24" stroke-width="2.2"/><text x="0" y="15.0" text-anchor="middle" fill="#111827" font-family="Consolas,monospace" font-size="9.5" font-weight="700">ESP32-S3</text><text x="0" y="31.0" text-anchor="middle" fill="#111827" font-family="Consolas,monospace" font-size="7.5">WROOM-1</text></g>
   <rect x="122.0" y="771.0" width="46.0" height="38.0" rx="1.5" fill="#CBD5E1" stroke="#FDE68A" stroke-width="0.9"/>
@@ -71,5 +82,5 @@
   <circle cx="200" cy="400" r="11.5" fill="#111827" stroke="#FBBF24" stroke-width="2.2"/>
   <rect x="16" y="896" width="258" height="48" rx="8" fill="#111827" stroke="#374151" stroke-width="1.2"/>
   <text x="32" y="918" fill="#FBBF24" font-family="Consolas,monospace" font-size="14" font-weight="700">KeyForge AI | SeraphWand Standalone Magic Wand Wireless Rotary Knob (EC11 + 6-LED Star Halo) (angel_magic_wand)</text>
-  <text x="32" y="936" fill="#9CA3AF" font-family="Consolas,monospace" font-size="11">Size: 30x148mm | 4-Layer ENIG | Keys: 0 | Parts: 44 | Tracks: 10 | Modes: USB-C / BLE 5.0 / 2.4GHz ESP-NOW</text>
+  <text x="32" y="936" fill="#9CA3AF" font-family="Consolas,monospace" font-size="11">Size: 30x148mm | 4-Layer ENIG | Keys: 0 | Parts: 44 | Tracks: 21 | Modes: USB-C / BLE 5.0 / 2.4GHz ESP-NOW</text>
 </svg>

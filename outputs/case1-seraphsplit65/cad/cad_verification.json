@@ -1,123 +1,125 @@
 {
   "projectId": "case1-seraphsplit65",
-  "theme": "maiden_angel_wings_v2_magic_wand",
+  "theme": "maiden_angel_wings_v3_refined",
   "meshes": [
     {
       "file": "seraphsplit65-left_bottom_case.stl",
       "boardId": "seraphsplit65-left",
-      "triangles": 1280,
+      "triangles": 1284,
       "degenerateTriangles": 4,
       "sizeMm": [
         268.15,
         172.98,
-        23.27
+        14.2
       ],
-      "surfaceAreaMm2": 167499.1
+      "surfaceAreaMm2": 161635.5
     },
     {
       "file": "seraphsplit65-left_top_shell.stl",
       "boardId": "seraphsplit65-left",
-      "triangles": 628,
-      "degenerateTriangles": 4,
+      "triangles": 2368,
+      "degenerateTriangles": 12,
       "sizeMm": [
-        266.92,
-        171.78,
-        17.0
+        267.12,
+        171.98,
+        10.75
       ],
-      "surfaceAreaMm2": 87047.4
+      "surfaceAreaMm2": 220209.2
     },
     {
       "file": "seraphsplit65-left_switch_plate.stl",
       "boardId": "seraphsplit65-left",
-      "triangles": 1488,
+      "triangles": 1584,
       "degenerateTriangles": 0,
       "sizeMm": [
         153.6,
         123.6,
         1.5
       ],
-      "surfaceAreaMm2": 22421.2
+      "surfaceAreaMm2": 22686.1
     },
     {
       "file": "seraphsplit65-right_bottom_case.stl",
       "boardId": "seraphsplit65-right",
-      "triangles": 1280,
+      "triangles": 1284,
       "degenerateTriangles": 4,
       "sizeMm": [
         268.15,
         172.98,
-        23.27
+        14.2
       ],
-      "surfaceAreaMm2": 168469.5
+      "surfaceAreaMm2": 162343.9
     },
     {
       "file": "seraphsplit65-right_top_shell.stl",
       "boardId": "seraphsplit65-right",
-      "triangles": 628,
-      "degenerateTriangles": 0,
+      "triangles": 2368,
+      "degenerateTriangles": 8,
       "sizeMm": [
-        266.92,
-        171.78,
-        17.0
+        267.12,
+        171.98,
+        10.75
       ],
-      "surfaceAreaMm2": 89857.9
+      "surfaceAreaMm2": 222645.9
     },
     {
       "file": "seraphsplit65-right_switch_plate.stl",
       "boardId": "seraphsplit65-right",
-      "triangles": 1872,
+      "triangles": 2016,
       "degenerateTriangles": 0,
       "sizeMm": [
         187.6,
         123.6,
         1.5
       ],
-      "surfaceAreaMm2": 27476.1
+      "surfaceAreaMm2": 27873.5
     },
     {
       "file": "seraphsplit65-wand_scepter_shell.stl",
       "boardId": "seraphsplit65-wand",
-      "triangles": 2244,
-      "degenerateTriangles": 8,
+      "triangles": 3168,
+      "degenerateTriangles": 0,
       "sizeMm": [
-        96.78,
-        172.44,
-        17.8
+        92.5,
+        102.25,
+        19.2
       ],
-      "surfaceAreaMm2": 67553.1
+      "surfaceAreaMm2": 12527.3
     },
     {
       "file": "seraphsplit65-wand_star_dial.stl",
       "boardId": "seraphsplit65-wand",
-      "triangles": 256,
+      "triangles": 1280,
       "degenerateTriangles": 0,
       "sizeMm": [
-        24.8,
-        24.8,
-        14.6
+        32.0,
+        32.0,
+        13.55
       ],
-      "surfaceAreaMm2": 2803.9
+      "surfaceAreaMm2": 3827.8
     },
     {
       "file": "seraphsplit65-dongle_feather_shell.stl",
       "boardId": "seraphsplit65-dongle",
-      "triangles": 1260,
+      "triangles": 1602,
       "degenerateTriangles": 4,
       "sizeMm": [
         70.21,
         28.19,
-        12.0
+        14.92
       ],
-      "surfaceAreaMm2": 11819.5
+      "surfaceAreaMm2": 13521.3
     }
   ],
   "glbAssembly": {
     "file": "SeraphSplit65_AngelWings.glb",
-    "sizeBytes": 1673060,
-    "materialGroups": 37
+    "sizeBytes": 2029912,
+    "materialGroups": 42,
+    "totalTriangles": 27750
   },
   "renders": [
     "outputs\\case1-seraphsplit65\\previews\\pcb_angel_wings_hd.png",
+    "outputs\\case1-seraphsplit65\\cad\\cad_3d_inspection_sheet.png",
     "outputs\\case1-seraphsplit65\\cad\\SeraphSplit65_AngelWings.glb"
   ]
 }

@@ -735,6 +735,60 @@ const DEVICE_CATALOG = {
         { num: '1', x: 0, y: 0, width: mm(4.6), height: mm(4.6), hole: mm(2.7) }
       ]
     }
+  },
+
+  STAB_MX_2U: {
+    title: 'CHERRY_STAB_PCB_2U',
+    mpn: 'STAB-PCB-2U',
+    manufacturer: 'Cherry/Durock',
+    lcsc: 'NOT_SMT',
+    packageName: 'MX_STAB_PCB_2U',
+    designator: 'STAB?',
+    description: '2U Cherry MX PCB-Mount Screw-In Stabilizer (23.876mm wire span)',
+    pinoutSource: 'Cherry MX Mechanical Spec: +/-11.938mm X, +6.985mm (3.05mm) / -8.255mm (3.99mm) Y',
+    symbol: buildAutoSymbol('STAB_2U', 'STAB?', [
+      { num: '1', name: 'MECH', type: 'Passive', side: 'L' }
+    ], 15, 20),
+    footprint: {
+      title: 'MX_STAB_PCB_2U',
+      designator: 'STAB?',
+      outline: rectOutlineMil(14.5, 9.0),
+      bodyHalfMm: { w: 14.5, h: 9.0 },
+      silks: [{ path: rectOutlineMil(14.5, 9.0), width: 4 }],
+      pads: [
+        { num: '1', x: mm(-11.938), y: mm(6.985), width: mm(3.6), height: mm(3.6), hole: mm(3.05) },
+        { num: '2', x: mm(11.938), y: mm(6.985), width: mm(3.6), height: mm(3.6), hole: mm(3.05) },
+        { num: '3', x: mm(-11.938), y: mm(-8.255), width: mm(4.4), height: mm(4.4), hole: mm(3.99) },
+        { num: '4', x: mm(11.938), y: mm(-8.255), width: mm(4.4), height: mm(4.4), hole: mm(3.99) }
+      ]
+    }
+  },
+
+  STAB_MX_3U: {
+    title: 'CHERRY_STAB_PCB_3U',
+    mpn: 'STAB-PCB-3U',
+    manufacturer: 'Cherry/Durock',
+    lcsc: 'NOT_SMT',
+    packageName: 'MX_STAB_PCB_3U',
+    designator: 'STAB?',
+    description: '3U Cherry MX PCB-Mount Screw-In Stabilizer (38.10mm wire span for merged split spacebars)',
+    pinoutSource: 'Cherry MX 3U Stabilizer Spec: +/-19.05mm X, +6.985mm (3.05mm) / -8.255mm (3.99mm) Y',
+    symbol: buildAutoSymbol('STAB_3U', 'STAB?', [
+      { num: '1', name: 'MECH', type: 'Passive', side: 'L' }
+    ], 15, 20),
+    footprint: {
+      title: 'MX_STAB_PCB_3U',
+      designator: 'STAB?',
+      outline: rectOutlineMil(22.0, 9.0),
+      bodyHalfMm: { w: 22.0, h: 9.0 },
+      silks: [{ path: rectOutlineMil(22.0, 9.0), width: 4 }],
+      pads: [
+        { num: '1', x: mm(-19.05), y: mm(6.985), width: mm(3.6), height: mm(3.6), hole: mm(3.05) },
+        { num: '2', x: mm(19.05), y: mm(6.985), width: mm(3.6), height: mm(3.6), hole: mm(3.05) },
+        { num: '3', x: mm(-19.05), y: mm(-8.255), width: mm(4.4), height: mm(4.4), hole: mm(3.99) },
+        { num: '4', x: mm(19.05), y: mm(-8.255), width: mm(4.4), height: mm(4.4), hole: mm(3.99) }
+      ]
+    }
   }
 };
 

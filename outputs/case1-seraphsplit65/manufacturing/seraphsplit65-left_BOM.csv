@@ -43,6 +43,7 @@ D,SW17,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Sw
 F,SW18,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
 G,SW19,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
 LSHFT,SW20,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+2U_STAB,STAB_LSHFT,MX_STAB_PCB_2U,STAB-PCB-2U,Cherry/Durock,NOT_SMT,1,2U Cherry MX PCB-Mount Screw-In Stabilizer (23.876mm wire span)
 Z,SW21,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
 X,SW22,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
 C,SW23,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
@@ -52,4 +53,5 @@ LCTL,SW26,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot
 LGUI,SW27,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
 LALT,SW28,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
 SPC_L,SW29,SW_KAILH_MX_HS,CPG151101S11,Kailh,VERIFY_IN_LCSC_BY_MPN,1,Kailh MX Hot-Swap Mechanical Switch Socket (19.05mm grid compatible)
+3U_STAB,STAB_SPCL,MX_STAB_PCB_3U,STAB-PCB-3U,Cherry/Durock,NOT_SMT,1,3U Cherry MX PCB-Mount Screw-In Stabilizer (38.10mm wire span for merged split spacebars)
 M2.5_GND,H1 H2 H3 H4,M2.5_STANDOFF,NPTH-M2.5,Mechanical,NOT_SMT,4,M2.5 Gasket/Standoff Mounting Hole (GND Shield Pad)

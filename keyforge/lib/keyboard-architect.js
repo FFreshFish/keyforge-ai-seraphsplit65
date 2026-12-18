@@ -413,6 +413,17 @@ function architectBoard(boardSpec) {
       pins: { '2': kNet, '1': `ROW_${k.row}` },
       pcb: { xMm: Number((k.xMm + 6.2).toFixed(2)), yMm: Number((k.yMm - 5.2).toFixed(2)), angle: 0 }
     });
+    if (k.widthU >= 2.0) {
+      const stabType = k.widthU >= 3.0 ? 'STAB_MX_3U' : 'STAB_MX_2U';
+      addPart({
+        ref: `STAB_${k.label.replace(/[^A-Z0-9]/g, '')}`,
+        deviceKey: stabType,
+        value: k.widthU >= 3.0 ? '3U_STAB' : '2U_STAB',
+        block: 'MECH',
+        pins: { '1': 'NC', '2': 'NC', '3': 'NC', '4': 'NC' },
+        pcb: { xMm: k.xMm, yMm: k.yMm, angle: 0 }
+      });
+    }
     if (hasRgb) {
       const dinNet = idx === 0 ? 'RGB_DATA' : `RGB_CHAIN_${idx}`;
       const doutNet = idx === keys.length - 1 ? 'NC' : `RGB_CHAIN_${idx + 1}`;
@@ -510,6 +521,30 @@ function architectBoard(boardSpec) {
   keys.forEach((k) => {
     addTrack(`KNET_${k.index}`, 1, k.xMm + 5.58, k.yMm + 5.08, k.xMm + 7.8, k.yMm - 5.2, 10);
   });
+
+  // Peripheral copper routing (OLED I2C pullups, EC11 encoder pullups, VBAT divider, RGB daisy-chain)
+  if (hasOled && p.oled) {
+    addTrack('OLED_SCL', 1, p.oled.x + 1.27, p.oled.y - 3.5, p.oled.x - 5.0, p.oled.y - 7.5, 8);
+    addTrack('OLED_SDA', 1, p.oled.x + 3.81, p.oled.y - 3.5, p.oled.x + 5.0, p.oled.y - 7.5, 8);
+  }
+  if (hasEncoder && p.encoder) {
+    addTrack('ENC_A', 1, p.encoder.x - 2.5, p.encoder.y - 7.5, p.encoder.x - 9.0, p.encoder.y + 5.0, 8);
+    addTrack('ENC_B', 1, p.encoder.x + 2.5, p.encoder.y - 7.5, p.encoder.x - 9.0, p.encoder.y + 1.0, 8);
+    addTrack('ENC_SW', 1, p.encoder.x - 2.5, p.encoder.y + 7.0, p.encoder.x - 9.0, p.encoder.y - 3.0, 8);
+  }
+  if (hasBattery && p.batt && p.charger) {
+    addTrack('CHG_PROG', 1, p.charger.x - 1.9, p.charger.y - 2.6, p.charger.x - 5.0, p.charger.y - 4.0, 8);
+    addTrack('CHG_STAT', 1, p.charger.x + 0.635, p.charger.y + 2.6, p.charger.x + 5.0, p.charger.y - 4.0, 8);
+    addTrack('VBAT_ADC', 1, p.batt.x - 5.0, p.batt.y - 4.5, p.batt.x + 5.0, p.batt.y - 4.5, 8);
+  }
+  if (hasRgb) {
+    const rgbParts = parts.filter((pt) => pt.deviceKey === 'SK6812_MINI_E');
+    for (let i = 0; i < rgbParts.length - 1; i++) {
+      const a = rgbParts[i].pcb;
+      const b = rgbParts[i + 1].pcb;
+      addTrack(`RGB_CHAIN_${i + 1}`, 2, a.xMm, a.yMm, b.xMm, b.yMm, 8);
+    }
+  }
 
   // Build deduplicated BOM and SMT CPL rows
   const bomMap = new Map();

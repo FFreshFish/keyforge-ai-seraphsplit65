@@ -13,15 +13,15 @@
         "errors": [],
         "warnings": [],
         "stats": {
-          "components": 124,
+          "components": 126,
           "nets": 93,
-          "tracks": 85,
+          "tracks": 118,
           "rfKeepoutLayers": 4,
           "outlineVertices": 9
         }
       },
-      "bomUniqueLines": 54,
-      "totalComponents": 124,
+      "bomUniqueLines": 56,
+      "totalComponents": 126,
       "matrix": {
         "rows": 5,
         "cols": 7,
@@ -70,15 +70,15 @@
         "errors": [],
         "warnings": [],
         "stats": {
-          "components": 145,
+          "components": 148,
           "nets": 109,
-          "tracks": 107,
+          "tracks": 146,
           "rfKeepoutLayers": 4,
           "outlineVertices": 9
         }
       },
-      "bomUniqueLines": 60,
-      "totalComponents": 145,
+      "bomUniqueLines": 62,
+      "totalComponents": 148,
       "matrix": {
         "rows": 5,
         "cols": 9,
@@ -131,7 +131,7 @@
         "stats": {
           "components": 44,
           "nets": 30,
-          "tracks": 10,
+          "tracks": 21,
           "rfKeepoutLayers": 4,
           "outlineVertices": 9
         }
