@@ -160,11 +160,47 @@ function buildKeyRows(rowSpecs, originXmm, topRowYmm) {
   return keys;
 }
 
+function buildSymmetricSweptWingOutlineMm(side) {
+  // Single authoritative sculptural swept crispy chicken-wing silhouette modeled
+  // after the iconic sleek right-wing swept wingtip contour (width ~256mm, height ~168mm).
+  // Left wing is the EXACT horizontal mirror (x -> W_REF - x) for true bilateral symmetry!
+  const W_REF = 256.0;
+  // Right-wing control points (inner split edge near x=10, sleek swept wingtip crest rising up-right to x=254, y=166!)
+  const rightCtrl = [
+    [14, 16],     // Inner-bottom rounded corner
+    [66, 9],      // Lower palm belly
+    [136, 11],    // Mid-lower wave
+    [194, 16],    // Under arrow keys
+    [224, 34],    // Lower-right curve
+    [238, 72],    // Rising right flank
+    [248, 118],   // Sweeping outer wingtip ridge
+    [255, 158],   // Iconic swept crispy wingtip apex (upper-right!)
+    [232, 168],   // Upper wingtip crest
+    [186, 156],   // Graceful saddle around EC11 / ESP32-S3 shoulder
+    [124, 150],   // Upper mid-wing arch
+    [56, 146],    // Upper-inner shoulder
+    [16, 134],    // Inner-top corner
+    [8, 96],      // Gently concave inner split waist
+    [13, 62],     // Inner S-curve
+    [8, 34]       // Inner-lower curve
+  ];
+
+  const smoothRight = sampleClosedCatmullRom(rightCtrl, 8);
+  const crispyRight = addCrispyScallops(smoothRight, 1.15, 22);
+
+  if (side === 'right') {
+    return crispyRight;
+  }
+  // Exact horizontal bilateral mirror for Left Wing (preserving CCW orientation by reversing order)
+  return crispyRight.map(([x, y]) => [Number((W_REF - x).toFixed(2)), y]).reverse();
+}
+
 function solveBoardGeometry(boardSpec) {
   const shape = boardSpec.shape || 'macropad_rounded';
 
   if (shape === 'chicken_wing_left') {
-    // Left half of 65% Split (30 standard keys)
+    // Left half of 65% Split (30 standard keys) inside EXACT MIRROR-SYMMETRIC swept chicken wing!
+    // Keys hug the inner right split seam (x ~ 112..242mm) while the sleek crispy wingtip sweeps gracefully UP-LEFT (x ~ 0..75mm)!
     const rowSpecs = [
       { keys: ['ESC', '1', '2', '3', '4', '5', '6'] },
       { keys: [{ label: 'TAB', w: 1.5 }, 'Q', 'W', 'E', 'R', 'T'] },
@@ -180,69 +216,48 @@ function solveBoardGeometry(boardSpec) {
         ]
       }
     ];
-    const originX = 30.0;
+    const originX = 96.0;
     const topRowY = 104.0;
     const keys = buildKeyRows(rowSpecs, originX, topRowY);
-
-    // Sculpted iconic fried chicken wing (Left Wing: curved drumette + ergonomic waist + wingtip)
-    const controlPoints = [
-      [12, 22],
-      [48, 13],
-      [96, 11],
-      [148, 8],
-      [176, 18],
-      [186, 44],
-      [177, 74],
-      [170, 108],
-      [161, 136],
-      [124, 154],
-      [78, 166],
-      [34, 162],
-      [8, 138],
-      [3, 98],
-      [10, 64],
-      [7, 38]
-    ];
-    const smooth = sampleClosedCatmullRom(controlPoints, 8);
-    const outlineMm = addCrispyScallops(smooth, 1.4, 22);
+    const outlineMm = buildSymmetricSweptWingOutlineMm('left');
 
     return {
       shape,
       side: 'left',
-      splayDeg: -6,
+      splayDeg: -8,
       outlineMm,
       outlinePathMil: polyMmToEasyEdaPathMil(outlineMm),
       bboxMm: polygonBBox(outlineMm),
       keys,
       placementsMm: {
-        mcu: { x: 52, y: 136, angle: 0 },        // Antenna protrudes up to y=148.75..155 inside top drumette crest
-        usb: { x: 102, y: 148, angle: 0 },       // Flush near top-center wing ridge
-        esd: { x: 102, y: 137, angle: 0 },
-        cc1: { x: 92, y: 141, angle: 90 },
-        cc2: { x: 112, y: 141, angle: 90 },
-        charger: { x: 124, y: 138, angle: 0 },
-        ldo: { x: 78, y: 135, angle: 0 },
-        pmosPwr: { x: 88, y: 130, angle: 0 },
-        schottky: { x: 114, y: 131, angle: 0 },
-        pmosRgb: { x: 70, y: 125, angle: 0 },
-        batt: { x: 140, y: 134, angle: 0 },
-        pwrSw: { x: 152, y: 132, angle: 0 },
-        rstBtn: { x: 30, y: 134, angle: 0 },
-        bootBtn: { x: 30, y: 125, angle: 0 },
-        oled: { x: 144, y: 121, angle: 0 },      // Nestled in upper-inner wing knuckle bay
-        statLed: { x: 116, y: 123, angle: 0 },
+        mcu: { x: 86, y: 132, angle: 0 },        // Symmetrical ESP32-S3 crest inside upper-left wing shoulder
+        usb: { x: 148, y: 136, angle: 0 },       // Flush upper-inner USB-C edge
+        esd: { x: 148, y: 126, angle: 0 },
+        cc1: { x: 138, y: 130, angle: 90 },
+        cc2: { x: 158, y: 130, angle: 90 },
+        charger: { x: 172, y: 131, angle: 0 },
+        ldo: { x: 118, y: 130, angle: 0 },
+        pmosPwr: { x: 130, y: 124, angle: 0 },
+        schottky: { x: 162, y: 124, angle: 0 },
+        pmosRgb: { x: 110, y: 121, angle: 0 },
+        batt: { x: 192, y: 129, angle: 0 },
+        pwrSw: { x: 208, y: 127, angle: 0 },
+        rstBtn: { x: 64, y: 132, angle: 0 },
+        bootBtn: { x: 64, y: 122, angle: 0 },
+        oled: { x: 58, y: 104, angle: 0 },       // Flush smoked-glass OLED symmetrically opposite right wing's EC11 knob!
+        statLed: { x: 136, y: 119, angle: 0 },
         mountingHoles: [
-          { x: 20, y: 30 },
-          { x: 162, y: 28 },
-          { x: 20, y: 112 },
-          { x: 162, y: 108 }
+          { x: 42, y: 42 },
+          { x: 238, y: 28 },
+          { x: 24, y: 138 },
+          { x: 236, y: 118 }
         ]
       }
     };
   }
 
   if (shape === 'chicken_wing_right') {
-    // Right half of 65% Split (38 standard keys + EC11 Rotary Encoder at top-right!)
+    // Right half of 65% Split (38 standard keys + EC11 Rotary Encoder) inside iconic swept crispy chicken wing!
     const rowSpecs = [
       { keys: ['7', '8', '9', '0', '-', '=', { label: 'BSPC', w: 2.0 }] },
       { keys: ['Y', 'U', 'I', 'O', 'P', '[', ']', { label: '\\', w: 1.5 }, 'PGUP'] },
@@ -262,58 +277,38 @@ function solveBoardGeometry(boardSpec) {
     const originX = 24.0;
     const topRowY = 104.0;
     const keys = buildKeyRows(rowSpecs, originX, topRowY);
-
-    // Mirror-asymmetric iconic fried chicken wing (Right Wing: plump knob joint + swept crispy tip)
-    const controlPoints = [
-      [12, 17],
-      [66, 8],
-      [134, 10],
-      [196, 14],
-      [228, 34],
-      [234, 68],
-      [226, 106],
-      [212, 142],
-      [172, 166],
-      [122, 162],
-      [68, 152],
-      [24, 138],
-      [9, 102],
-      [12, 66],
-      [7, 36]
-    ];
-    const smooth = sampleClosedCatmullRom(controlPoints, 8);
-    const outlineMm = addCrispyScallops(smooth, 1.4, 24);
+    const outlineMm = buildSymmetricSweptWingOutlineMm('right');
 
     return {
       shape,
       side: 'right',
-      splayDeg: 6,
+      splayDeg: 8,
       outlineMm,
       outlinePathMil: polyMmToEasyEdaPathMil(outlineMm),
       bboxMm: polygonBBox(outlineMm),
       keys,
       placementsMm: {
-        mcu: { x: 158, y: 136, angle: 0 },       // Antenna sits in upper-right crispy drumette crest
-        usb: { x: 108, y: 146, angle: 0 },
-        esd: { x: 108, y: 135, angle: 0 },
-        cc1: { x: 98, y: 139, angle: 90 },
-        cc2: { x: 118, y: 139, angle: 90 },
-        charger: { x: 82, y: 136, angle: 0 },
-        ldo: { x: 132, y: 135, angle: 0 },
-        pmosPwr: { x: 122, y: 129, angle: 0 },
-        schottky: { x: 94, y: 129, angle: 0 },
-        pmosRgb: { x: 138, y: 124, angle: 0 },
-        batt: { x: 64, y: 133, angle: 0 },
-        pwrSw: { x: 48, y: 131, angle: 0 },
-        rstBtn: { x: 184, y: 134, angle: 0 },
-        bootBtn: { x: 184, y: 125, angle: 0 },
-        encoder: { x: 196, y: 104, angle: 0 },   // Right beside Backspace on Row 0!
-        statLed: { x: 124, y: 122, angle: 0 },
+        mcu: { x: 170, y: 132, angle: 0 },       // Exact mirror of Left Wing's ESP32-S3!
+        usb: { x: 108, y: 136, angle: 0 },
+        esd: { x: 108, y: 126, angle: 0 },
+        cc1: { x: 98, y: 130, angle: 90 },
+        cc2: { x: 118, y: 130, angle: 90 },
+        charger: { x: 84, y: 131, angle: 0 },
+        ldo: { x: 138, y: 130, angle: 0 },
+        pmosPwr: { x: 126, y: 124, angle: 0 },
+        schottky: { x: 94, y: 124, angle: 0 },
+        pmosRgb: { x: 146, y: 121, angle: 0 },
+        batt: { x: 64, y: 129, angle: 0 },
+        pwrSw: { x: 48, y: 127, angle: 0 },
+        rstBtn: { x: 192, y: 132, angle: 0 },
+        bootBtn: { x: 192, y: 122, angle: 0 },
+        encoder: { x: 198, y: 104, angle: 0 },   // Brushed champagne-gold EC11 knob symmetrically opposite Left Wing's OLED!
+        statLed: { x: 120, y: 119, angle: 0 },
         mountingHoles: [
           { x: 18, y: 28 },
-          { x: 212, y: 30 },
-          { x: 18, y: 114 },
-          { x: 214, y: 116 }
+          { x: 214, y: 42 },
+          { x: 20, y: 118 },
+          { x: 232, y: 138 }
         ]
       }
     };

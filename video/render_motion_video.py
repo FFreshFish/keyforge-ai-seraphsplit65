@@ -237,9 +237,9 @@ def render_act2_macro_cli(f: int, lf: int, macro_hd: Image.Image, fonts: dict) -
 
     lines = [
         (6,   "$ node keyforge/cli.js generate-all", (250, 204, 21)),
-        (22,  "  [geometry]  Sculpting iconic chicken-wing & drumstick outlines", (161, 161, 170)),
-        (36,  "              Left Wing  : 30 MX keys + OLED (184.6 x 160.7 mm)", (228, 228, 231)),
-        (50,  "              Right Wing : 38 MX keys + EC11 (230.4 x 161.7 mm)", (228, 228, 231)),
+        (22,  "  [geometry]  Sculpting bilateral mirror-symmetric swept wings", (161, 161, 170)),
+        (36,  "              Left Wing  : 30 MX keys + OLED (250.0 x 160.0 mm)", (228, 228, 231)),
+        (50,  "              Right Wing : 38 MX keys + EC11 (250.0 x 160.0 mm)", (228, 228, 231)),
         (64,  "              Dongle 2.4 : Mini Drumstick    (56.7 x 28.9 mm)", (228, 228, 231)),
         (82,  "  [architect] ESP32-S3-WROOM-1-N16R8 safe pin synthesis", (161, 161, 170)),
         (96,  "              Blocked Octal PSRAM IO35-37 & Strapping IO0/3/45/46", (125, 211, 252)),
@@ -279,13 +279,13 @@ def render_act3_pcb(f: int, lf: int, pcb_hd: Image.Image, fonts: dict) -> Image.
     if t > 0.65:
         alpha = int(225 * min(1.0, (t - 0.65) / 0.20))
         pulse = (lf % 36) / 36.0
-        for (px, py) in [(265, 295), (1415, 295), (960, 895)]:
+        for (px, py) in [(362, 290), (1536, 290), (960, 895)]:
             r = int(16 + pulse * 68)
             draw.ellipse([px - r, py - r, px + r, py + r], outline=(229, 185, 92, int(alpha * (1 - pulse))), width=2)
-        draw.line([(265, 295), (1415, 295)], fill=(229, 185, 92, int(alpha * 0.72)), width=2)
-        draw.line([(265, 295), (960, 895)], fill=(234, 88, 12, int(alpha * 0.78)), width=2)
-        draw.rounded_rectangle([655, 272, 1185, 318], radius=23, fill=(14, 15, 19, 238), outline=(229, 185, 92, alpha), width=1)
-        draw.text((692, 283), "ESP-NOW 2.4GHz 3-NODE MESH  ·  1–3ms", fill=(250, 247, 242, alpha), font=fonts["mono_b"])
+        draw.line([(362, 290), (1536, 290)], fill=(229, 185, 92, int(alpha * 0.72)), width=2)
+        draw.line([(362, 290), (960, 895)], fill=(234, 88, 12, int(alpha * 0.78)), width=2)
+        draw.rounded_rectangle([685, 267, 1215, 313], radius=23, fill=(14, 15, 19, 238), outline=(229, 185, 92, alpha), width=1)
+        draw.text((722, 278), "ESP-NOW 2.4GHz 3-NODE MESH  ·  1–3ms", fill=(250, 247, 242, alpha), font=fonts["mono_b"])
 
     draw_editorial_footer(draw, f, "03 / 06   VERIFIED .EPRJ3 MATTE OBSIDIAN & ENIG GOLD PCB", fonts, "3 Boards · 294 Parts · 0 DRC")
     return frame

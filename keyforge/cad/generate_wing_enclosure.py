@@ -427,9 +427,9 @@ def render_pcb_blueprint_png(manifest: dict, out_png: Path):
 
     boards = {b["id"]: b for b in manifest["boards"]}
     layout_slots = [
-        ("wingsplit65-left", 84 * SS, 185 * SS, 3.45 * SS, "LEFT WING · 30 KEYS + 0.96\" OLED"),
-        ("wingsplit65-right", 890 * SS, 185 * SS, 3.45 * SS, "RIGHT WING · 38 KEYS + EC11 KNOB"),
-        ("wingsplit65-dongle", 790 * SS, 845 * SS, 4.35 * SS, "DRUMSTICK 2.4G DONGLE"),
+        ("wingsplit65-left", 72 * SS, 195 * SS, 3.30 * SS, "LEFT SWEPT WING · 30 KEYS + 0.96\" OLED"),
+        ("wingsplit65-right", 996 * SS, 195 * SS, 3.30 * SS, "RIGHT SWEPT WING · 38 KEYS + EC11 KNOB"),
+        ("wingsplit65-dongle", 830 * SS, 845 * SS, 4.35 * SS, "DRUMSTICK 2.4G DONGLE"),
     ]
 
     for bid, ox, oy, scale, caption in layout_slots:
@@ -679,12 +679,24 @@ def main():
             else:
                 alpha_tris.append(cap)
 
-        dx, dy, rz = (-cx_b - 118.0, -cy_b - 8.0, 8.0) if board["side"] == "left" else (-cx_b + 126.0, -cy_b - 8.0, -8.0)
+        dx, dy, rz = (-cx_b - 144.0, -cy_b - 12.0, 8.0) if board["side"] == "left" else (-cx_b + 144.0, -cy_b - 12.0, -8.0)
 
-        glb_parts.append({"name": f"{bid}_bottom", "tris": transform_tris(bottom_case, dx, dy, 0.0, rz), "rgba": [0.74, 0.42, 0.13, 1.0], "metallic": 0.16, "roughness": 0.48})
+        # Champagne-gold metallic outer chamfer collar + glowing amber LED underglow diffuser slit
+        champagne_collar = build_ring_extrusion_triangles(
+            offset_polygon(outer_shell_2d, 1.8), outer_shell_2d, 3.2, 16.5,
+            slices=4, crust_amp=0.35, tilt_deg=4.5, top_taper_mm=0.9
+        )
+        underglow_slit = build_ring_extrusion_triangles(
+            offset_polygon(outer_shell_2d, 0.8), offset_polygon(outer_shell_2d, -0.6), 1.4, 3.3,
+            slices=2, crust_amp=0.0, tilt_deg=0.0, top_taper_mm=0.0
+        )
+
+        glb_parts.append({"name": f"{bid}_bottom", "tris": transform_tris(bottom_case, dx, dy, 0.0, rz), "rgba": [0.74, 0.42, 0.13, 1.0], "metallic": 0.16, "roughness": 0.46})
+        glb_parts.append({"name": f"{bid}_underglow_amber", "tris": transform_tris(underglow_slit, dx, dy, 0.0, rz), "rgba": [1.0, 0.68, 0.22, 1.0], "metallic": 0.0, "roughness": 0.2, "emissive": [0.98, 0.56, 0.12]})
+        glb_parts.append({"name": f"{bid}_champagne_rim", "tris": transform_tris(champagne_collar, dx, dy, 0.0, rz), "rgba": [0.87, 0.77, 0.56, 1.0], "metallic": 0.88, "roughness": 0.24})
         glb_parts.append({"name": f"{bid}_pcb_enig", "tris": transform_tris(pcb_slab, dx, dy, 0.0, rz), "rgba": [0.08, 0.085, 0.10, 1.0], "metallic": 0.25, "roughness": 0.55})
         glb_parts.append({"name": f"{bid}_plate_gold", "tris": transform_tris(switch_plate, dx, dy, 13.0, rz), "rgba": [0.88, 0.72, 0.34, 1.0], "metallic": 0.85, "roughness": 0.26})
-        glb_parts.append({"name": f"{bid}_top_bezel", "tris": transform_tris(top_shell, dx, dy, 0.0, rz), "rgba": [0.82, 0.49, 0.17, 1.0], "metallic": 0.18, "roughness": 0.42})
+        glb_parts.append({"name": f"{bid}_top_bezel", "tris": transform_tris(top_shell, dx, dy, 0.0, rz), "rgba": [0.82, 0.49, 0.17, 1.0], "metallic": 0.18, "roughness": 0.40})
         if alpha_tris:
             glb_parts.append({"name": f"{bid}_keys_cream", "tris": transform_tris(np.concatenate(alpha_tris, axis=0), dx, dy, 0.0, rz), "rgba": [0.95, 0.92, 0.86, 1.0], "metallic": 0.02, "roughness": 0.58})
         if mod_tris:
