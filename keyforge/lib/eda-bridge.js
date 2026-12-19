@@ -41,30 +41,55 @@ function detectEasyEdaCli() {
     ? ['lceda-pro.exe', 'easyeda-pro.exe']
     : ['lceda-pro', 'easyeda-pro'];
 
-  // 1. Check PATH
-  const pathDirs = (process.env.PATH || '').split(path.delimiter).filter(Boolean);
-  for (const dir of pathDirs) {
-    for (const cmd of commands) {
-      const full = path.join(dir, cmd);
-      if (fs.existsSync(full)) {
-        candidates.push({ executable: full.replace(/\\/g, '/'), onPath: true });
+  // 0. Check explicit environment overrides (LCEDA_PRO_PATH / EASYEDA_PRO_PATH)
+  const addCandidate = (fullPath, onPath) => {
+    const normalized = fullPath.replace(/\\/g, '/');
+    if (fs.existsSync(fullPath) && !candidates.some((c) => c.executable.toLowerCase() === normalized.toLowerCase())) {
+      candidates.push({ executable: normalized, onPath });
+    }
+  };
+
+  for (const envKey of ['LCEDA_PRO_PATH', 'EASYEDA_PRO_PATH']) {
+    const val = process.env[envKey];
+    if (!val) continue;
+    if (fs.existsSync(val) && fs.statSync(val).isFile()) {
+      addCandidate(val, false);
+    } else {
+      for (const cmd of commands) {
+        addCandidate(path.join(val, cmd), false);
       }
     }
   }
 
-  // 2. Check standard install directories on Windows
+  // 1. Check PATH
+  const pathDirs = (process.env.PATH || '').split(path.delimiter).filter(Boolean);
+  for (const dir of pathDirs) {
+    for (const cmd of commands) {
+      addCandidate(path.join(dir, cmd), true);
+    }
+  }
+
+  // 2. Check standard and custom-drive install directories on Windows
   if (process.platform === 'win32') {
     const bases = [
       process.env.ProgramFiles,
       process.env['ProgramFiles(x86)'],
-      process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Programs')
+      process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Programs'),
+      ...['C:', 'D:', 'E:', 'F:', 'G:', 'H:'].flatMap((drv) => [
+        `${drv}\\`,
+        `${drv}\\Program Files`,
+        `${drv}\\Program Files (x86)`,
+        `${drv}\\Programs`
+      ])
     ].filter(Boolean);
+    const folders = ['lceda-pro', 'LCEDA-Pro', 'easyeda-pro', 'EasyEDA-Pro', 'JLCEDA-Pro', 'JLCEDA Pro'];
+    const subDirs = ['', 'bin', 'app', 'resources'];
     for (const b of bases) {
-      for (const folder of ['lceda-pro', 'LCEDA-Pro', 'easyeda-pro', 'EasyEDA-Pro']) {
-        for (const cmd of commands) {
-          const full = path.join(b, folder, cmd);
-          if (fs.existsSync(full) && !candidates.some((c) => c.executable.toLowerCase() === full.replace(/\\/g, '/').toLowerCase())) {
-            candidates.push({ executable: full.replace(/\\/g, '/'), onPath: false });
+      if (!fs.existsSync(b)) continue;
+      for (const folder of folders) {
+        for (const sub of subDirs) {
+          for (const cmd of commands) {
+            addCandidate(path.join(b, folder, sub, cmd), false);
           }
         }
       }

@@ -17,6 +17,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync, spawnSync } = require('child_process');
 const { validateEprj3Project } = require('../keyforge/lib/eprj3-validator');
+const { detectEasyEdaCli } = require('../keyforge/lib/eda-bridge');
 
 const ROOT = path.resolve(__dirname, '..');
 const OFFICIAL_VALIDATOR = process.env.EASYEDA_OFFICIAL_VALIDATOR ||
@@ -55,6 +56,8 @@ function main() {
     path.join(ROOT, 'outputs/case2-crispypad12/crispypad12'),
     path.join(ROOT, 'outputs/case3-eco-fault-heal/stage3_repaired_verified')
   ];
+  const edaCli = detectEasyEdaCli();
+  let nativeValidatedFiles = 0;
   for (const dir of cleanProjects) {
     const res = validateEprj3Project(dir);
     assert(res.ok && res.errors.length === 0, `KeyForge validator failed on ${dir}: ${JSON.stringify(res.errors)}`);
@@ -62,8 +65,26 @@ function main() {
       const off = spawnSync(process.execPath, [OFFICIAL_VALIDATOR, '--dir', dir], { encoding: 'utf8' });
       assert(off.status === 0, `Official EasyEDA validate.js failed on ${dir}:\n${off.stdout}\n${off.stderr}`);
     }
+    if (edaCli.ok && edaCli.executable) {
+      for (const rel of ['sch/Schematic1/P1.esch2', 'pcb/PCB1.epcb2']) {
+        const target = path.join(dir, rel);
+        const nat = spawnSync(edaCli.executable, ['format', 'validate', '--file', target, '--max-problems', '5'], {
+          encoding: 'utf8',
+          timeout: 20000,
+          windowsHide: true
+        });
+        assert(nat.status === 0, `Native ${edaCli.distribution} format validate crashed on ${target}: ${nat.stderr || nat.stdout}`);
+        const parsed = JSON.parse((nat.stdout || '').trim());
+        assert(parsed.ok && parsed.value && parsed.value.ok && parsed.value.summary.error === 0 && parsed.value.summary.warning === 0,
+          `Native ${edaCli.distribution} format validate found issues on ${target}: ${JSON.stringify(parsed.value && parsed.value.problems)}`);
+        nativeValidatedFiles += 1;
+      }
+    }
   }
-  console.log(`[PASS] Step 2: All ${cleanProjects.length} .eprj3 projects passed KeyForge ERC/DRC + Official EasyEDA validate.js (0 errors)`);
+  const nativeNote = edaCli.ok
+    ? ` + Native ${edaCli.product} v${edaCli.version} format validate (${nativeValidatedFiles}/${cleanProjects.length * 2} files, 0 errors, 0 warnings)`
+    : '';
+  console.log(`[PASS] Step 2: All ${cleanProjects.length} .eprj3 projects passed KeyForge ERC/DRC + Official EasyEDA validate.js${nativeNote}`);
 
   // 3. Verify Case 3 fault injection caught all 4 hardware trap classes & repaired cleanly
   const c3Report = JSON.parse(fs.readFileSync(path.join(ROOT, 'outputs/case3-eco-fault-heal/eco_repair_report.json'), 'utf8'));

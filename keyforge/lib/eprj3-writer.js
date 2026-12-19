@@ -393,8 +393,17 @@ function buildPcbPreamble(v, rng) {
     lastViaInnerDiameter: 12.0078,
     lastViaDiameter: 24.0158,
     snap: true,
+    snapScope: 'ALL_LAYERS',
     routingMode: 'SURROUND',
-    routingCorner: 'L45'
+    routingCorner: 'L45',
+    removeLoop: true,
+    rotatingObject: false,
+    trackFollow: null,
+    stretchTrackMinCorner: 2,
+    preferenceConfig: '',
+    realTimeUpdateUnusedLayers: false,
+    unusedPadRange: 'ALL',
+    pathOptimization4BePushed: 'SINGLE'
   }, 'PREFERENCE', rng);
 
   // Empty NET record (mandatory first NET)
@@ -541,12 +550,13 @@ function writeEprj3Project(arch, outDir) {
     symbolUuid: frameSymUuid, deviceUuid: frameDevUuid, client, ms, source: frameSrc
   }, rng));
   for (const entry of libDocs.values()) {
-    schContainerLines.push(...entry.sym.lines, ...entry.devLines);
+    schContainerLines.push(...entry.sym.lines, ...entry.fp.lines, ...entry.devLines);
   }
 
   const sch = new DocBuilder();
   sch.lines.push(docHeadLine('SCH_PAGE', client, sheetUuid, ms));
   sch.add('META', { title: sheetTitle, schematic: schUuid, source: '', zIndex: 1 }, 'META', rng);
+  sch.add('CANVAS', { originX: 0, originY: 0, yAxisDirection: 'up' }, 'CANVAS', rng);
 
   const frameCompId = rng.uuid16();
   sch.add('ATTR', attrStyled({ x: 1480, y: 80, fontSize: 18, align: 'CENTER_MIDDLE', value: frameSymUuid, key: 'Symbol', parentId: frameCompId, zIndex: 1 }), undefined, rng);
@@ -587,7 +597,7 @@ function writeEprj3Project(arch, outDir) {
   for (const [tx, ty, text] of sectionTitles) {
     sch.add('TEXT', {
       x: tx, y: ty, rotation: 0, color: null, fontFamily: null,
-      fontSize: 14, fontWeight: true, italic: false, underline: false,
+      fontSize: 14, fontWeight: true, italic: false, underline: false, strikeout: false,
       align: 'LEFT_BOTTOM', value: text, fillColor: null,
       zIndex: ++schZ, groupId: '', locked: false, yAxisDirection: 'up'
     }, undefined, rng);
