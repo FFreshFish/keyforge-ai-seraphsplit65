@@ -7,6 +7,7 @@
 
 ## 一、基础立项信息
 - **项目名称**：`KeyForge AI` — 客制化多模无线机械键盘全栈 AI 硬件开发引擎（旗舰案例：SeraphSplit-65 天使之翼 + 独立无线魔法棒旋钮）
+- **开源仓库**：`https://github.com/FFreshFish/keyforge-ai-seraphsplit65`
 - **参赛赛道**：**AI Agent 赛道**（独立 Agent Skill + Workflow + 多模型验证）
 - **对标选题灵感**：许愿式硬件开发 + AI 辅助工程改版（ECO）+ 板壳结构协同助手
 - **开源协议**：MIT License
@@ -24,7 +25,7 @@
 ---
 
 ## 三、嘉立创 EDA CLI API / `.eprj3` 实质接入方式
-1. **原生 `.eprj3` 目录化工程读写**：严格遵循官方 `easyeda/easyeda-eprj3-format` 与 `easyeda/easyeda-eprj3-skill` 规范，原生生成完整目录化工程（`<name>.eprj3`、`sch/Schematic1/Schematic1.ecfg`、`.evar`、`P1.esch2`、`pcb/PCB1.epcb2`），写入规范器件库、原理图连线与网络标签、PCB 板框、全层射频禁止区 `REGION (PROHIBIT)`、Cherry 2U/3U 卫星轴开孔、差分/电源/外设走线及 `D3_ATTRIBUTE` 哑光白沉金工艺属性。全部工程经官方 `validate.js` 校验 **0 errors, 0 warnings**。
+1. **原生 `.eprj3` 目录化工程读写**：严格遵循官方 `easyeda/easyeda-eprj3-format` 与 `easyeda/easyeda-eprj3-skill` 规范，原生生成完整目录化工程（`<name>.eprj3`、`sch/Schematic1/Schematic1.ecfg`、`.evar`、`P1.esch2`、`pcb/PCB1.epcb2`），写入规范器件库、原理图连线与网络标签、PCB 板框、全层射频禁止区 `REGION (PROHIBIT)`、Cherry 2U/3U 卫星轴开孔、差分/电源/外设走线及 `D3_ATTRIBUTE` 哑光白沉金工艺属性。全部 6 套工程（12 份源文件）已实测通过 **嘉立创 EDA 专业版 `v4.1.128.eafc08c8` 原生 `lceda-pro format validate`** 与官方 `validate.js` 双重校验，**0 errors, 0 warnings**。
 2. **嘉立创 EDA 专业版 CLI 桥接驱动**：内置 `keyforge/lib/eda-bridge.js`（对齐 `easyeda/easyeda-cli-skill`），支持自动探测本机 `lceda-pro` / `easyeda-pro` v4.1.70+ 客户端并执行 `doctor`、`open`、`invoke` 会话桥接，拉起客户端进行原生铺铜、立创商城料号绑定与 Gerber 签核导出。
 3. **网表反向驱动嵌入式固件**：`keyforge/lib/firmware-gen.js` 直接解析生成的 `.epcb2` 中 `U1` 的 `PAD_NET` 记录反向生成 `firmware/include/keyforge_pins_*.h`，确保电路板与 C++ 固件引脚定义零漂移。
 

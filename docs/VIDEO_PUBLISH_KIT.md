@@ -40,8 +40,8 @@
 
 【现有限制与开源复现】
 - 本地已完成 6 套 .eprj3 官方格式/ERC/DRC 零错校验、9 组 STL/GLB 校验、4 节点固件协议单测与异常约束拦截；最终铺铜、立创料号绑定与 Gerber 导出需在最新版嘉立创 EDA 专业版客户端中完成，固件烧录需 PlatformIO。
-- 开源仓库地址：<请替换为你的 GitHub 公开仓库 URL>
-- 一键复现命令：git clone <REPO_URL> && npm test
+- 开源仓库地址：https://github.com/FFreshFish/keyforge-ai-seraphsplit65
+- 一键复现命令：git clone https://github.com/FFreshFish/keyforge-ai-seraphsplit65.git && cd keyforge-ai-seraphsplit65 && npm test
 ```
 
 ---

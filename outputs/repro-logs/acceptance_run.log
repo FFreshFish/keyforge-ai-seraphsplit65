@@ -1,15 +1,10 @@
-﻿KeyForge AI Reproducible Acceptance Log
-Timestamp: 2026-12-18 21:49:29 +08:00
-Command: npm test
-ExitCode: 0
-----------------------------------------
-
+﻿
 > keyforge-ai@1.0.0 test
 > node tests/run_all_tests.js
 
 === KeyForge AI Full Acceptance Test Suite ===
 [PASS] Step 1: keyforge/cli.js generate-all succeeded (Case 1 + Case 2 + Case 3)
-[PASS] Step 2: All 6 .eprj3 projects passed KeyForge ERC/DRC + Official EasyEDA validate.js (0 errors)
+[PASS] Step 2: All 6 .eprj3 projects passed KeyForge ERC/DRC + Official EasyEDA validate.js + Native 嘉立创EDA专业版 (JLCEDA Pro) v4.1.128.eafc08c8 format validate (12/12 files, 0 errors, 0 warnings)
 [PASS] Step 3: Case 3 ECO preserved switches, caught all 4 fault classes (7 errors), and self-healed to 0 errors
 [PASS] Step 4: All 9 Angel Wing + Magic Wand binary STL meshes (16954 triangles) + PBR GLB verified
 [PASS] Step 5: All 10 JLCPCB BOM & CPL CSV files verified

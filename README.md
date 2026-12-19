@@ -47,7 +47,7 @@
 
 ```bash
 # 1. 克隆仓库并安装 Python 轻量绘图依赖（Node.js 端零外部依赖）
-git clone <YOUR_GITHUB_REPO_URL>
+git clone https://github.com/FFreshFish/keyforge-ai-seraphsplit65.git
 cd keyforge-ai-seraphsplit65
 pip install numpy pillow
 
@@ -85,8 +85,8 @@ python video/render_angel_video.py --out video/out/KeyForge_SeraphSplit65_AngelW
 - **模型接入方式**：支持 **Agent 宿主**（`Google Antigravity` / `Claude Code` / `Codex` / `Trae` / 嘉立创专用 Agent 加载 [`SKILL.md`](SKILL.md)）、**11 家云端模型 API** 与 **本地 Ollama**。
 - **已验证厂商记录**：详见 [`docs/MODEL_COMPATIBILITY.md`](docs/MODEL_COMPATIBILITY.md) 与实时评测 JSON [`outputs/model-eval-report.json`](outputs/model-eval-report.json)（已记录 `Google Antigravity` 宿主实测通过全部 3 大基准样例与 8 步验收；云端 API 厂商未配置密钥时诚实标注 `SKIPPED_NO_API_KEY`，配置环境变量即可一键实测并追加多厂商兼容性加分）。
 - **现有限制与验证边界**：
-  - 本机离线自动化实测已覆盖 6 套 `.eprj3` 官方格式与 ERC/DRC 零错校验、9 组 3D STL / PBR `.glb` 拓扑校验、4 节点固件协议/CRC16/正交解码/网表引脚安全单测及自然语言异常拦截（存证见 [`outputs/repro-logs/acceptance_run.log`](outputs/repro-logs/acceptance_run.log)）。
-  - BOM 中的立创商城料号统一保留 `VERIFY_IN_LCSC_BY_MPN` 占位（绝不杜撰 `C` 编号）；最终整板铺铜、立创料号一键绑定与 Gerber 导出需在 **嘉立创 EDA 专业版 v4.1.70+** 客户端中完成，固件 `.bin` 烧录与实机射频联调需 **PlatformIO** 与实体打样硬件。
+  - 本机已通过 **嘉立创 EDA 专业版 `v4.1.128.eafc08c8` 原生 CLI `format validate`**（12/12 份 `.esch2`/`.epcb2` 全部 **0 Error / 0 Warning**）以及 `easyeda-eprj3-skill/scripts/validate.js`、自研 ERC/DRC、9 组 3D STL / PBR `.glb` 拓扑校验、4 节点固件协议/CRC16/正交解码/网表引脚安全单测与自然语言异常拦截（存证见 [`outputs/repro-logs/acceptance_run.log`](outputs/repro-logs/acceptance_run.log)）。
+  - BOM 中的立创商城料号统一保留 `VERIFY_IN_LCSC_BY_MPN` 占位（绝不杜撰 `C` 编号）；最终客户端实时铺铜、立创料号一键绑定与 Gerber 导出在打开嘉立创 EDA 专业版后运行 `node keyforge/cli.js eda-sync` 即可完成，固件 `.bin` 烧录与实机射频联调需 **PlatformIO** 与实体打样硬件。
 
 ---
 

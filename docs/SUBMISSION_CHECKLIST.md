@@ -21,23 +21,17 @@
 
 ## 你本人只需完成的 5 个外部操作步骤
 
-### 步骤 1：报名前必做（安装嘉立创 EDA 专业版并测试 CLI）
-- 按 [`docs/CLI_WARMUP_GUIDE.md`](CLI_WARMUP_GUIDE.md) 安装打开最新版嘉立创 EDA 专业版（`https://lceda.cn/page/download`），跑完官方 555 呼吸灯热身提示词并可执行 `npm run eda:detect` 确认本机联调就绪。
+### 步骤 1：报名前必做（确认嘉立创 EDA 专业版 CLI 热身）
+- 已探测到本机安装 **嘉立创 EDA 专业版 `v4.1.128.eafc08c8`**（`G:/lceda-pro/lceda-pro.exe`），全部 6 套 `.eprj3`（12 份 `.esch2`/`.epcb2`）已通过真机原生 `lceda-pro format validate`（0 Error / 0 Warning）。
+- 报名立项前打开桌面客户端并按 [`docs/CLI_WARMUP_GUIDE.md`](CLI_WARMUP_GUIDE.md) 跑通 555 呼吸灯 CLI 热身即可。
 
-### 步骤 2：在 GitHub 新建公开仓库并推送全部连续 Commit
-1. 登录 GitHub，新建一个 **Public（公开）** 空仓库（例如 `keyforge-ai-seraphsplit65`，不要勾选初始化 README / LICENSE，以免冲突）。
-2. 在 `f:\AI\PCB` 目录执行：
-   ```bash
-   git remote add origin https://github.com/<你的GitHub用户名>/keyforge-ai-seraphsplit65.git
-   git branch -M main
-   git push -u origin main
-   git push origin backup/crispy-wingsplit65 --tags
-   ```
-   > 确认评审期间仓库保持 **Public** 可公开访问，GitHub 上能清晰看到全部连续 Commit 历史。
+### 步骤 2：GitHub 公开仓库（已完成创建与推送）
+- [x] 公开仓库地址：`https://github.com/FFreshFish/keyforge-ai-seraphsplit65`
+- [x] 已推送全部连续开发 Commit（`main`）、鸡翅旧版备份分支（`backup/crispy-wingsplit65`）与标签（`v1-crispy-wingsplit65`）。
 
 ### 步骤 3：上传 48 秒纯中文演示视频（B 站 / 抖音 / 开源广场任选）
 1. 上传 [`video/out/KeyForge_SeraphSplit65_AngelWings.mp4`](../video/out/KeyForge_SeraphSplit65_AngelWings.mp4)，封面可选 [`outputs/case1-seraphsplit65/cad/studio_angel_hero.jpg`](../outputs/case1-seraphsplit65/cad/studio_angel_hero.jpg)。
-2. 标题与简介直接从 [`docs/VIDEO_PUBLISH_KIT.md`](VIDEO_PUBLISH_KIT.md) 复制（确保完整保留 **`#嘉立创EDA AI生态热身赛`**，并将简介中的 `<REPO_URL>` 替换为步骤 2 的 GitHub 地址）。
+2. 标题与简介直接从 [`docs/VIDEO_PUBLISH_KIT.md`](VIDEO_PUBLISH_KIT.md) 复制（已预填真实仓库地址与必填 **`#嘉立创EDA AI生态热身赛`** 话题）。
 
 ### 步骤 4：登录官网「报名立项」→「提交作品」
 1. 打开 `https://oshwhub.com/activities/ai-hardware-tool-ecosystem`，用**本人嘉立创账号**点击「报名立项」（选择 **AI Agent 赛道**）。
