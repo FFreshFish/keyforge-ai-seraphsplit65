@@ -1,0 +1,12 @@
+# Enforce LF line endings for JLCEDA Pro / EasyEDA Pro native eprj3 format files
+*.eprj3 text eol=lf
+*.esch2 text eol=lf
+*.epcb2 text eol=lf
+*.ecfg  text eol=lf
+*.evar  text eol=lf
+*.sh    text eol=lf
+*.stl   binary
+*.glb   binary
+*.mp4   binary
+*.png   binary
+*.jpg   binary
